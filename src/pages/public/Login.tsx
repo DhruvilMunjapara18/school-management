@@ -1,4 +1,3 @@
-import React from 'react';
 import { Images } from '../../assets';
 import InputField from '../../components/ui-components/InputField';
 

@@ -1,14 +1,15 @@
-import React, { useState } from 'react'
+
 import { Link } from 'react-router-dom'
 import { Images } from '../../assets'
 import Button from '../../components/ui-components/Button'
 import InputField from '../../components/ui-components/InputField'
 import Table from '../../components/ui-components/Table';
 import Pagination from '../../components/ui-components/Pagination'
+import { useState } from 'react';
 
 const ProductList = () => {
 
-    const Tabledata= [
+    const products= [
         {
             sku: '302012',
             category: 'Bag & Pouch',
@@ -110,16 +111,16 @@ const ProductList = () => {
         },
 
     ];
-    const [currentPage, setCurrentPage] = useState(1);
+    const [currentPage, setCurrentPage] = useState<number>(1);
     const itemsPerPage = 10;
-    const totalPages = Math.ceil(Tabledata.length / itemsPerPage);
-    const paginatedData = Tabledata.slice(
+    const totalPages = Math.ceil(products.length / itemsPerPage);
+    const paginatedData = products.slice(
         (currentPage - 1) * itemsPerPage,   // start page
         currentPage * itemsPerPage            // end page 
     );
 
     const start = (currentPage - 1) * itemsPerPage + 1;
-    const end = Math.min(currentPage * itemsPerPage, Tabledata.length)
+    const end = Math.min(currentPage * itemsPerPage, products.length)
 
     return (
         <>
@@ -152,7 +153,7 @@ const ProductList = () => {
                     <Table data={paginatedData} />
                     <div className='bg-white  rounded-md px-6 py-5  flex justify-between mb-8'>
                         <div className='   '>
-                            <p className='text-[14px] font-[500] text-[#667085]'>Showing {start} - {end} from {Tabledata.length}</p>
+                            <p className='text-[14px] font-[500] text-[#667085]'>Showing {start} - {end} from {products.length}</p>
                         </div>
 
                         {/* pagination */}

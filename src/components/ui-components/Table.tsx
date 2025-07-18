@@ -7,7 +7,7 @@ interface Product {
   category: string;
   stock: number;
   price: string;
-  status: 'Published' | 'Draft' | 'Out of Stock' | 'Low Stock';
+  status: string;
   added: string;
 }
 interface ProductTableProps {

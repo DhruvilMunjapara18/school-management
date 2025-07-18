@@ -1,4 +1,4 @@
-import React from 'react'
+
 import { Link } from 'react-router-dom';
 import { Images } from '../../assets/index';
 import InputField from '../../components/ui-components/InputField';

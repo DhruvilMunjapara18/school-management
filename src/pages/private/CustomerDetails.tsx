@@ -1,4 +1,3 @@
-import React from 'react'
 import { Link } from 'react-router-dom'
 import { Images } from '../../assets'
 import Button from '../../components/ui-components/Button'

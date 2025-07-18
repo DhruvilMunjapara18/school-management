@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+
+body{
+    font-family: 'Inter', sans-serif;
+}
+
+@utility container {
+    max-width: 81.25vw;
+     margin: 0 auto;
+
+}
+

@@ -4,7 +4,7 @@ interface ButtonProps {
   children: React.ReactNode;
   onClick?: () => void;
   type?: 'button' | 'submit' | 'reset';
-  variant?: 'primary' | 'secondary' | 'danger' | 'calender' | 'export';
+  variant?: 'primary' | 'secondary' | 'danger' | 'calender' | 'export' | 'signgoogle';
   className?: string;
   disabled?: boolean;
   icon?: React.ReactNode; 
@@ -27,7 +27,8 @@ const Button: React.FC<ButtonProps> = ({
     secondary: 'bg-[#DEDEFA] text-gray-700 hover:bg-gray-200 border border-gray-300',
     danger: 'bg-red-600 text-white hover:bg-red-700',
     calender: 'bg-[#FFFFFF] text-[#667085]',
-    export : 'bg-[#DEDEFA] text-[#5C59E8]'
+    export : 'bg-[#DEDEFA] text-[#5C59E8]',
+    signgoogle: 'bg-[#ffffff] text-[#383E49] py-2 border border-[#D0D5DD]'
   };
 
   return (
@@ -44,3 +45,5 @@ const Button: React.FC<ButtonProps> = ({
 };
 
 export default Button;
+
+

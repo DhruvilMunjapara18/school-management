@@ -7,6 +7,8 @@ interface InputFieldProps {
   placeholder: string;
   className?: string;
   icon?: string;
+  value?: string;
+  onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
 const InputField: React.FC<InputFieldProps> = ({
@@ -16,6 +18,8 @@ const InputField: React.FC<InputFieldProps> = ({
   placeholder,
   className = '',
   icon,
+  value,
+  onChange,
 }) => {
   return (
     <div>
@@ -25,16 +29,17 @@ const InputField: React.FC<InputFieldProps> = ({
         </label>
       )}
 
-      <div className="flex w-full border py-2 px-2 gap-2 items-center  border-gray-300 rounded-md ">
-        {icon && (         
-          <img src={icon} alt="icon" />
-        )}
-
+      <div className="flex w-full border py-2 px-2 gap-2 items-center border-gray-300 rounded-md">
+        {icon && <img src={icon} alt="icon" />}
+        
         <input
           type={type}
           name={name}
+          value={value}
+          onChange={onChange}
           placeholder={placeholder}
-          className={`w-full border-0 text-sm placeholder:text-gray-400 focus:outline-none focus:ring-0 focus:border-0 ${className}`}
+          className={`w-full  border-0 text-sm placeholder:text-gray-400 focus:outline-none focus:ring-0 focus:border-0 ${className}`}
+          required
         />
       </div>
     </div>
@@ -42,3 +47,4 @@ const InputField: React.FC<InputFieldProps> = ({
 };
 
 export default InputField;
+

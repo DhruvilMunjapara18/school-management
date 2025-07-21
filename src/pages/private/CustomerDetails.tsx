@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Images } from '../../assets'
-import Button from '../../components/ui-components/Button'
-import CustomerCard from '../../components/ui-components/CustomerCard'
+import Button from '../../components/ui/Button'
+import CustomerCard from '../../components/ui/CustomerCard'
 
 const CustomerDetails = () => {
     return (

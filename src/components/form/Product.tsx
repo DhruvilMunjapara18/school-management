@@ -1,11 +1,10 @@
-
 import { Link } from 'react-router-dom';
-import { Images } from '../../assets/index';
-import InputField from '../../components/ui-components/InputField';
-import SelectField from '../../components/ui-components/SelectField';
-import Button from '../../components/ui-components/Button';
+import { Images } from '../../assets';
+import InputField from '../ui/InputField';
+import SelectField from '../ui/SelectField';
+import Button from '../ui/Button';
 
-const form = () => {
+const Product = () => {
     const discountOptions = [
         { label: 'Flat', value: 'flat' },
         { label: 'Percentage', value: 'percentage' },
@@ -16,9 +15,9 @@ const form = () => {
                 <div>
                     <h1 className='text-[24px] font-[500]  text-[#333843]'>Add Product</h1>
                     <div className='breadcrumb flex gap-2'>
-                        <Link to="#" className='text-[14px] text-[#5C59E8] font-[500]'>Dashboard</Link>
+                        <Link to="/dashboard" className='text-[14px] text-[#5C59E8] font-[500]'>Dashboard</Link>
                         <img src={Images.right_arrow} alt="right arrow" />
-                        <Link to="#" className='text-[14px] text-[#5C59E8] font-[500]'>Product List</Link>
+                        <Link to="/product-list" className='text-[14px] text-[#5C59E8] font-[500]'>Product List</Link>
                         <img src={Images.right_arrow} alt="right arrow" />
                         <Link to="#" className='text-[14px] text-[#5C59E8] font-[500]'>Add Product</Link>
                     </div>
@@ -71,4 +70,5 @@ const form = () => {
     )
 }
 
-export default form;
+export default Product;
+

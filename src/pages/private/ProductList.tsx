@@ -1,10 +1,10 @@
 
 import { Link } from 'react-router-dom'
 import { Images } from '../../assets'
-import Button from '../../components/ui-components/Button'
-import InputField from '../../components/ui-components/InputField'
-import Table from '../../components/ui-components/Table';
-import Pagination from '../../components/ui-components/Pagination'
+import Button from '../../components/ui/Button'
+import InputField from '../../components/ui/InputField'
+import Table from '../../components/ui/Table';
+import Pagination from '../../components/ui/Pagination'
 import { useState } from 'react';
 
 const ProductList = () => {

@@ -1,24 +1,27 @@
 
 // import './App.css'
-import {  BrowserRouter as Router, Routes ,Route} from 'react-router-dom';
-import Dashboard_Layout from './layout/Dashboard_Layout';
-import Login from './pages/public/Login';
-import Form_Layout from './layout/Form_Layout';
-import Table_Layout from './layout/Table_Layout';
-import CustomerLayout from './layout/CustomerLayout';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Login from './pages/authpages/Login';
+import PrivateLayout from './pages/authlayout/PrivateLayout';
+import DashBoardCard from './components/common/Dashboard_Card';
+import Product from './components/form/Product';
+import ProductList from './pages/private/ProductList';
+import CustomerDetails from './pages/private/CustomerDetails';
 
 function App() {
-
   return (
     <>
       <Router>
-            <Routes>
-              <Route path='/' element={<Login/>}/> 
-               <Route path="/dashboard" element={<Dashboard_Layout/>} />  
-               <Route path='/form'  element={<Form_Layout/>} /> 
-               <Route path='/table'  element={<Table_Layout/>} /> 
-               <Route path='/customer' element={<CustomerLayout/>} />
-            </Routes>
+        <Routes>
+          <Route path='/login' element={<Login />} />
+          
+          <Route path='/' element={<PrivateLayout />}>
+            <Route path="/dashboard" element={<DashBoardCard />} />
+            <Route path='/product' element={<Product />} />
+            <Route path='/product-list' element={<ProductList />} />
+            <Route path='/customer-details' element={<CustomerDetails />} />
+          </Route>
+        </Routes>
       </Router>
     </>
   )

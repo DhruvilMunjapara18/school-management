@@ -1,5 +1,8 @@
+import { Link } from 'react-router-dom';
 import { Images } from '../../assets';
-import InputField from '../../components/ui-components/InputField';
+import InputField from '../../components/ui/InputField';
+
+
 
 const Login = () => {
      return (
@@ -19,7 +22,7 @@ const Login = () => {
                                    </div>
                                    <h2 className='md:text-[30px] text-[15px] font-semibold text-center'>Log in to your account</h2>
                                    <p className="text-[#667085] md:text-[16px] text-[9px] font-[400] text-center mb-6">Welcome back! Please enter your details.</p>
-                                   <form action="">
+                                   <form >
                                         <div className='mb-[14px]'>
                                              <label htmlFor="email" className=' md:text-sm text-[12px] font-medium mb-[5px]'>Email</label>
                                              {/* <input type="email" placeholder='Enter email' className='w-full px-4 py-2 border rounded-md ' />
@@ -43,7 +46,8 @@ const Login = () => {
                                         </div>
                                    </form>
                                    <p className="text-center mt-8 md:text-sm text-[11px]">
-                                        Don’t have an account? <a href="#" className="text-[#1366D9] hover:underline">Sign up</a>
+                                        Don’t have an account? 
+                                        <Link to="/dashboard" className="text-[#1366D9] hover:underline">Sign up</Link>
                                    </p>
                               </div>
                          </div>

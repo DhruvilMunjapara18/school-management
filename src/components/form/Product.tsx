@@ -1,11 +1,11 @@
 
 import { Link } from 'react-router-dom';
 import { Images } from '../../assets/index';
-import InputField from '../../components/ui-components/InputField';
-import SelectField from '../../components/ui-components/SelectField';
-import Button from '../../components/ui-components/Button';
+import InputField from '../ui/InputField';
+import SelectField from '../ui/SelectField';
+import Button from '../ui/Button';
 
-const form = () => {
+const Product = () => {
     const discountOptions = [
         { label: 'Flat', value: 'flat' },
         { label: 'Percentage', value: 'percentage' },
@@ -71,4 +71,4 @@ const form = () => {
     )
 }
 
-export default form;
+export default Product;

@@ -10,10 +10,10 @@ const PrivateLayout: React.FC = () => {
     <>
       <div className='flex h-screen '>
         <Sidebar sidebarOpen={sidebarOpen} />
-        <div className='w-full flex flex-col flex-1'>
+        <div className='w-full flex flex-col '>
           <Header toggleicon={() => setSideBarOpen(!sidebarOpen)} />
           <main className=' flex-1 overflow-y-auto'>
-             <Outlet/>
+            <Outlet />
           </main>
         </div>
       </div>

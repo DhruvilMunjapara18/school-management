@@ -56,9 +56,9 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
                                                     alt="product_logo"
                                                     className="w-[18px] h-[18px]"
                                                 />
-                                                {sidebarOpen && 'Product'}
+                                                {sidebarOpen && 'Subject'}
                                             </div>
-                                            {sidebarOpen && (
+                                            {/* {sidebarOpen && (
                                                 <img
                                                     src={Images.down_Arrow}
                                                     alt="down_arrow"
@@ -66,7 +66,7 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
                                                     width={12.83}
                                                     className="text-[#667085]"
                                                 />
-                                            )}
+                                            )} */}
                                         </NavLink>
 
                                         {/* order */}
@@ -88,7 +88,7 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
                                                     height={18}
                                                     width={18}
                                                 />
-                                                {sidebarOpen && 'Orders'}
+                                                {sidebarOpen && 'Class'}
                                             </div>
 
 
@@ -137,3 +137,6 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
 }
 
 export default Sidebar
+
+
+

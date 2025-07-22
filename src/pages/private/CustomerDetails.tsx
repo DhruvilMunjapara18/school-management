@@ -24,7 +24,7 @@ const CustomerDetails = () => {
                     </div>
                 </div>
 
-                <div className='pt-6 flex  lg:flex-row  flex-col sm:justify-center sm:items-center lg:items-start gap-6'>
+                <div className='pt-6 flex  xl:flex-row  flex-col  gap-6'>
                     {/* left part profile */}
                     <div className='w-full max-w-[360px]  '>
                         <div className=' border border-[#E0E2E7]  px-2 rounded-[8px]   pt-2 '>

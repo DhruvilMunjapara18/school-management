@@ -9,6 +9,7 @@ export interface Login {
 export interface LoginResponse {
     token: string;
     data: string;
+    message: string;
     status: number;
 }
 

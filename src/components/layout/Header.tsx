@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Images } from '../../assets/index';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { toast } from 'react-toastify';
 
 interface HeaderProps {
     toggleicon: () => void
@@ -8,6 +9,15 @@ interface HeaderProps {
 const Header: React.FC<HeaderProps> = ({ toggleicon }) => {
     const [openProfile, setOpenProfile] = useState(false);
     const [openNotifications, setOpenNotifications] = useState(false);
+    const navigate = useNavigate()
+
+
+    const handleLogout = () => {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        toast.success("Logged out successfully");
+        navigate('/login')
+    }
     return (
         <header className="  w-full ">
             <div className='bg-white px-6 py-4 flex justify-between  shadow-sm  border-gray-400 '>
@@ -112,16 +122,16 @@ const Header: React.FC<HeaderProps> = ({ toggleicon }) => {
                                 Manager
                             </p>
                         </div>
-                        <div className=''>
+                        <div>
                             <button onClick={() => setOpenProfile(!openProfile)}><img src={openProfile ? Images.uparrow : Images.down_Arrow} alt="down arrow" className="w-4 h-4 ml-1 text-center" /></button>
                             {openProfile && (
-                                <div className='absolute top-100% right-4 w-[240px] mt-2 bg-white border-gray-200 rounded-md z-999'>
+                                <div className='absolute top-100% px-3 right-4 w-[240px] mt-2 bg-white border-gray-200 rounded-md z-999'>
                                     <ul className=' py-2 text-sm text-gray-700 w'>
                                         <li className="px-6 py-4 hover:bg-gray-100 cursor-pointer w-full">Profile</li>
                                         <li className="px-6 py-4 hover:bg-gray-100 cursor-pointer">Setting</li>
 
-                                        <Link to="/login">  <div className='flex justify-between items-center hover:bg-gray-100'>
-                                            <li className="px-6 py-4  cursor-pointer">Sign out</li>
+                                        <Link to="/login" onClick={handleLogout}>  <div className='flex justify-between items-center hover:bg-gray-100'>
+                                            <li className="px-6 py-4  cursor-pointer" >Sign out</li>
                                             <img src={Images.logout} alt="logout" width={24} height={24} className='w-4 h-4' />
                                         </div></Link>
                                     </ul>

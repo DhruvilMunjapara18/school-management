@@ -13,7 +13,7 @@ const PrivateLayout: React.FC = () => {
         <div className='w-full flex flex-col '>
           <Header toggleicon={() => setSideBarOpen(!sidebarOpen)} />
           <main className=' flex-1 overflow-y-auto'>
-             <Outlet/>
+            <Outlet />
           </main>
         </div>
       </div>

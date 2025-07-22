@@ -22,7 +22,7 @@ const SelectField: React.FC<SelectFieldProps> = ({
 }) => {
     return (
         <>
-            <div className='w-full'>
+            <div className='w-full '>
                 {label && <label className='block text-sm font-medium text-gray-700 mb-1'></label>}
                 <Select
                     options={options}

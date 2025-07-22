@@ -28,11 +28,11 @@ const CustomerDetails = () => {
                     {/* left part profile */}
                     <div className='w-full max-w-[360px]  '>
                         <div className=' border border-[#E0E2E7]  px-2 rounded-[8px]   pt-2 '>
-                            <div className='flex justify-center items-center relative max-w-[344px] h-[148px]  rounded-md   bg-[#5C59E8] mb-23'>
-                                <img src={Images.userprofile} alt="userprofile" className='w-[164px] h-[164px] absolute top-16' />
+                            <div className='flex justify-center items-center relative  max-w-[344px] h-[148px]  rounded-md  bg-[#5C59E8] mb-23 '>
+                                <img src={Images.userprofile} alt="userprofile" className='w-[164px] h-[164px] absolute top-16 z-10' />
                             </div>
 
-                            <div className='flex  justify-center gap-2 items-center'>
+                             <div className='flex  justify-center gap-2 items-center'>
                                 <h1 className='text-4 font-[500] text-[#333843]'>Linda Blair</h1>
                                 <p className='text-3 text-[#5C59E8] font-[600] bg-[#EFEFFD] rounded-full px-2 py-[3px]'>Premium</p>
                             </div>

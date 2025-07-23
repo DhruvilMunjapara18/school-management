@@ -3,7 +3,7 @@ import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import Login from './pages/authpages/Login';
 import PrivateLayout from './pages/authlayout/PrivateLayout';
-import DashBoardCard from './components/common/Dashboard_Card';
+import DashBoardCard from './components/common/DashboardCard';
 import Product from './components/form/Product';
 import ProductList from './pages/private/ProductList';
 import CustomerDetails from './pages/private/CustomerDetails';

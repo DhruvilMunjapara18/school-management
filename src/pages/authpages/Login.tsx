@@ -29,7 +29,7 @@ const Login = () => {
         toast.success(res?.message || "Login successful");
         navigate("/dashboard");
       }
-    } catch (err:any) {
+    } catch (err: any) {
       const errors = err?.data?.data?.errors;
       if (errors) {
         setError({

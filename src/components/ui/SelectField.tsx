@@ -1,39 +1,46 @@
-import React from 'react'
-import Select from 'react-select'
+import React from 'react';
+import Select from 'react-select';
 
 interface OptionType {
-    label: string;
-    value: string;
+  label: string;
+  value: string;
 }
+
 interface SelectFieldProps {
-    label?: string;
-    options: OptionType[];
-    placeholder?: string;
-    value?: OptionType | null;
-
+  label?: string;
+  options: OptionType[];
+  placeholder?: string;
+  value?: OptionType | null;
+  onChange: (value: OptionType | null) => void;
+  name?: string;
 }
+
 const SelectField: React.FC<SelectFieldProps> = ({
-    label,
-    options,
-    placeholder,
-    value
-
-
+  label,
+  options,
+  placeholder,
+  value,
+  onChange,
+  name,
 }) => {
-    return (
-        <>
-            <div className='w-full '>
-                {label && <label className='block text-sm font-medium text-gray-700 mb-1'></label>}
-                <Select
-                    options={options}
-                    className='react-select-container'
-                    classNamePrefix='react-select'
-                    placeholder={placeholder}
-                    value={value}
-                />
-            </div>
-        </>
-    )
-}
+  return (
+    <div className='w-full'>
+      {label && (
+        <label className='block text-sm font-medium text-gray-700 mb-1'>
+          {label}
+        </label>
+      )}
+      <Select
+        name={name}
+        options={options}
+        className='react-select-container'
+        classNamePrefix='react-select'
+        placeholder={placeholder}
+        value={value}
+        onChange={onChange}
+      />
+    </div>
+  );
+};
 
-export default SelectField
+export default SelectField;

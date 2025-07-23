@@ -59,32 +59,8 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
                       />
                       {sidebarOpen && "Dashboard"}
                     </NavLink>
-
                     <NavLink
-                      to="/product"
-                      className={({ isActive }) =>
-                        `flex flex-row items-center justify-between pr-2 rounded-md text-[14px] py-[10px] ${
-                          sidebarOpen ? "px-3" : "px-4"
-                        } ${
-                          isActive
-                            ? "bg-[#5C59E8] text-white"
-                            : "bg-[#F9f9FC] text-[#667085] hover:bg-[#5C59E8] hover:text-white"
-                        }`
-                      }
-                    >
-                      <div className="flex items-center gap-2">
-                        <img
-                          src={Images.product_logo}
-                          alt="product_logo"
-                          className="w-[18px] h-[18px]"
-                        />
-                        {sidebarOpen && "Subject"}
-                      </div>
-                    </NavLink>
-
-                    {/* order */}
-                    <NavLink
-                      to="/product-list"
+                      to="/classlist"
                       className={({ isActive }) =>
                         `flex items-center justify-between text-[14px] py-[10px] pr-2 rounded-md ${
                           sidebarOpen ? "px-3" : "px-4"
@@ -109,6 +85,28 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
                           2
                         </span>
                       )}
+                    </NavLink>
+
+                    <NavLink
+                      to="/addclass"
+                      className={({ isActive }) =>
+                        `flex flex-row items-center justify-between pr-2 rounded-md text-[14px] py-[10px] ${
+                          sidebarOpen ? "px-3" : "px-4"
+                        } ${
+                          isActive
+                            ? "bg-[#5C59E8] text-white"
+                            : "bg-[#F9f9FC] text-[#667085] hover:bg-[#5C59E8] hover:text-white"
+                        }`
+                      }
+                    >
+                      <div className="flex items-center gap-2">
+                        <img
+                          src={Images.product_logo}
+                          alt="product_logo"
+                          className="w-[18px] h-[18px]"
+                        />
+                        {sidebarOpen && "Subject"}
+                      </div>
                     </NavLink>
 
                     {/* customer */}

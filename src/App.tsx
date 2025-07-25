@@ -9,6 +9,7 @@ import CustomerDetails from "./pages/private/CustomerDetails";
 import PrivateRoute from "./components/route/PrivateRoute";
 import ClassList from "./pages/private/ClassList";
 import AddClass from "./pages/private/AddClass";
+import EditClass from "./pages/private/EditClass";
 
 function App() {
   return (
@@ -22,6 +23,7 @@ function App() {
               <Route path="dashboard" element={<DashBoardCard />} />
               <Route path="addclass" element={<AddClass />} />
               <Route path="classlist" element={<ClassList />} />
+              <Route path={`/classes/edit/:id`} element={<EditClass />} />
               <Route path="customer-details" element={<CustomerDetails />} />
             </Route>
           </Route>

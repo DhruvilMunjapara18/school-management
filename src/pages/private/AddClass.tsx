@@ -54,6 +54,7 @@ const AddClass: React.FC = () => {
       }).unwrap();
       console.log(res);
       toast.success("Class added successfully");
+
       navigate("/classlist");
       console.log(res);
     } catch (error: any) {

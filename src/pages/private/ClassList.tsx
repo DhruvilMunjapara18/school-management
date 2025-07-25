@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Images } from "../../assets";
 import Button from "../../components/ui/Button";
 import InputField from "../../components/ui/InputField";
@@ -8,11 +8,29 @@ import {
   useDeleteClassMutation,
   useGetClassListQuery,
 } from "../../store/class/classApi";
+import { useState } from "react";
+import Pagination from "../../components/ui/Pagination";
 
 const ClassList = () => {
-  const { data, isLoading, refetch } = useGetClassListQuery();
-  console.log(data);
+  const navigate = useNavigate();
+  const [currentPage, setCurrentPage] = useState(1);
+  const [searchText, setSearchText] = useState("");
+
+  const { data, isLoading, refetch } = useGetClassListQuery(
+    {
+      page: currentPage,
+      search: searchText,
+    },
+    {
+      refetchOnMountOrArgChange: true,
+    }
+  );
   const [deleteClass] = useDeleteClassMutation();
+
+  const classItem = data?.data?.items || [];
+  const paginationItem = data?.data?.meta || [];
+  const totalItems = paginationItem?.total;
+  const itemsPerPage = paginationItem.limit;
 
   const handleDelete = (id: number) => {
     Swal.fire({
@@ -25,7 +43,6 @@ const ClassList = () => {
       confirmButtonText: "Yes, delete it!",
     }).then(async (result) => {
       if (result.isConfirmed) {
-        // delete function
         try {
           await deleteClass(id).unwrap();
           Swal.fire("Deleted!", "The class has been deleted.", "success");
@@ -37,10 +54,28 @@ const ClassList = () => {
     });
   };
 
+  const handleEdit = (id: number) => {
+    navigate(`/classes/edit/${id}`);
+  };
+
+  // Filter logic
+  const filterData = classItem.filter((item) =>
+    item.name.toLowerCase().includes(searchText.toLowerCase())
+  );
+  // console.log(filterData.length)
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const paginatedData = filterData.slice(startIndex, startIndex + itemsPerPage);
+
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+  };
+
   return (
-    <div className="bg-[#F9F9FC] h-auto overflow-y-auto">
+    <div className="bg-[#F9F9FC] min-h-screen overflow-y-auto">
       <div className="px-6 pt-8">
         <h1 className="text-[24px] font-[500] text-[#333843]">Class</h1>
+
+        {/* Breadcrumb and Add Button */}
         <div className="flex justify-between items-center">
           <div className="breadcrumb flex items-center gap-2">
             <Link
@@ -51,7 +86,7 @@ const ClassList = () => {
             </Link>
             <img
               src={Images.right_arrow}
-              alt="right arrow"
+              alt="arrow"
               className="w-[6px] h-[10px]"
             />
             <Link
@@ -61,23 +96,24 @@ const ClassList = () => {
               Class List
             </Link>
           </div>
-
-          <div>
-            <Link to="/addclass">
-              <Button variant="primary" icon={Images.add_icon}>
-                Add Class
-              </Button>
-            </Link>
-          </div>
+          <Link to="/addclass">
+            <Button variant="primary" icon={Images.add_icon}>
+              Add Class
+            </Button>
+          </Link>
         </div>
 
         {/* Search and Filter */}
-        <div className="pt-6 flex justify-between">
+        <div className="pt-6 flex justify-between items-center">
           <InputField
             type="text"
             placeholder="Search class..."
-            name="text"
+            name="search"
             icon={Images.search_icon}
+            value={searchText}
+            onChange={(e) => {
+              setSearchText(e.target.value);
+            }}
           />
           <div className="flex gap-2">
             <Button variant="calender" icon={Images.calender_icon}>
@@ -93,35 +129,30 @@ const ClassList = () => {
         <div className="mt-6">
           {isLoading ? (
             <p className="text-gray-500">Loading...</p>
-          ) : (
-            <Table data={data?.data?.items || []} onDelete={handleDelete} />
-          )}
-        </div>
+          ) : classItem.length > 0 ? (
+            <>
+              <Table
+                data={classItem}
+                onDelete={handleDelete}
+                onEdit={handleEdit}
+              />
 
-        {/* Pagination or Footer */}
-        <div className="bg-white rounded-md px-6 py-5 flex justify-between items-center mb-8">
-          <p className="text-[14px] font-[500] text-[#667085]">
-            Showing <span className="text-[#5C59E8]">1</span> to{" "}
-            <span className="text-[#5C59E8]">5</span> of{" "}
-            <span className="text-[#5C59E8]">20</span> results
-          </p>
-          <div className="flex items-center gap-2">
-            <button className="px-3 py-1 border rounded-md text-sm text-gray-500 hover:bg-gray-100">
-              Prev
-            </button>
-            <button className="px-3 py-1 border rounded-md text-sm bg-[#5C59E8] text-white">
-              1
-            </button>
-            <button className="px-3 py-1 border rounded-md text-sm hover:bg-gray-100">
-              2
-            </button>
-            <button className="px-3 py-1 border rounded-md text-sm hover:bg-gray-100">
-              3
-            </button>
-            <button className="px-3 py-1 border rounded-md text-sm text-gray-500 hover:bg-gray-100">
-              Next
-            </button>
-          </div>
+              {/* Pagination */}
+              {totalItems > itemsPerPage && (
+                <div className="">
+                  <Pagination
+                    currentPage={currentPage}
+                    totalPages={paginationItem.totalPages}
+                    onPageChange={handlePageChange}
+                    pageSize={itemsPerPage}
+                    totalItems={paginationItem.total}
+                  />
+                </div>
+              )}
+            </>
+          ) : (
+            <p className="text-gray-500 mt-4">No classes found.</p>
+          )}
         </div>
       </div>
     </div>

@@ -10,11 +10,12 @@ interface Product {
   createdAt: string;
 }
 interface ProductTableProps {
-  data: Product[];
+  data: any[];
   onDelete: (id: number) => void;
+  onEdit: (id:number) => void;
 }
 
-const Table: React.FC<ProductTableProps> = ({ data, onDelete }) => {
+const Table: React.FC<ProductTableProps> = ({ data, onDelete, onEdit }) => {
   // const tableHeader = data.length > 0 ? Object.keys(data[0]) : [];
   const formData = (newDate: string) => {
     const date = new Date(newDate);
@@ -28,8 +29,8 @@ const Table: React.FC<ProductTableProps> = ({ data, onDelete }) => {
   return (
     <div className="mt-6 max-h-[456px] overflow-y-auto">
       <table className="w-full text-sm border border-gray-200 rounded-md overflow-hidden">
-        <thead className="bg-gray-100 text-gray-600  ">
-          <tr className=" ">
+        <thead className="bg-gray-100 text-gray-600 ">
+          <tr>
             <th className="px-[22px] py-[18px] text-left">Id</th>
             <th className="px-[22px] py-[18px] text-left">Name</th>
             <th className="px-[22px] py-[18px] text-left">AcademicYear</th>
@@ -40,8 +41,8 @@ const Table: React.FC<ProductTableProps> = ({ data, onDelete }) => {
         </thead>
         <tbody className="bg-white">
           {data.map((item) => (
-            <tr key={item.id} className="border-t border-gray-200">
-              <td className="px-[30px] py-[30px] text-[#5C59E8] font-[600] text-[14px] cursor-pointer">
+            <tr key={item.id} className="border-t border-[#F0F1F3]">
+              <td className="px-[22px] py-[30px] text-[#5C59E8] font-[600] text-[14px] cursor-pointer">
                 {item.id}
               </td>
               <td className="px-[22px] py-[30px] text-[#667085] font-[600] text-[14px]">
@@ -66,14 +67,14 @@ const Table: React.FC<ProductTableProps> = ({ data, onDelete }) => {
                 {formData(item.createdAt)}
               </td>
               <td className="px-[22px] py-[22px] flex items-center space-x-2">
-                <button>
+                {/* <button>
                   <img
                     src={Images.view_icon}
                     alt=""
                     className="w-[17px] h-[11px] text-gray-500 cursor-pointer "
                   />
-                </button>
-                <button>
+                </button> */}
+                <button onClick={()=>onEdit(item.id)}>
                   <img
                     src={Images.edit_icon}
                     alt=""

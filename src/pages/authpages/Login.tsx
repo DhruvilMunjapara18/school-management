@@ -7,13 +7,18 @@ import { useState, type FormEvent } from "react";
 import Button from "../../components/ui/Button";
 
 const Login = () => {
+  const [error, setError] = useState<FormData>({ email: "", password: " " });
+  const [email, setEmail] = useState<string>("");
+  const [password, setPassword] = useState("");
   const navigate = useNavigate();
   const [login, { isLoading }] = useLoginMutation();
   console.log(isLoading);
 
-  const [error, setError] = useState({ email: "", password: " " });
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  interface FormData{
+      email: string;
+      password: string
+  }
+
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -29,7 +34,7 @@ const Login = () => {
         toast.success(res?.message || "Login successful");
         navigate("/dashboard");
       }
-    } catch (err:any) {
+    } catch (err: any) {
       const errors = err?.data?.data?.errors;
       if (errors) {
         setError({

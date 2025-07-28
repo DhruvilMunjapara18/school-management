@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom'
 import { Images } from '../../assets'
 import Button from '../../components/ui/Button'
-import CustomerCard from '../../components/ui/CustomerCard'
+import UserCard from '../../components/ui/UserCard'
 
-const CustomerDetails = () => {
+const UserDetails = () => {
     return (
         <>
             <div className='bg-[#F9F9FC] px-8 py-6 h-auto '>
@@ -29,7 +29,7 @@ const CustomerDetails = () => {
                     <div className='w-full max-w-[360px]  '>
                         <div className=' border border-[#E0E2E7]  px-2 rounded-[8px]   pt-2 '>
                             <div className='flex justify-center items-center relative  max-w-[344px] h-[148px]  rounded-md  bg-[#5C59E8] mb-23 '>
-                                <img src={Images.userprofile} alt="userprofile" className='w-[164px] h-[164px] absolute top-16 z-10' />
+                                <img src={Images.userprofile} alt="userprofile" className='w-[164px] h-[164px] absolute top-16 z-10 ' />
                             </div>
 
                              <div className='flex  justify-center gap-2 items-center'>
@@ -102,7 +102,7 @@ const CustomerDetails = () => {
                     <div className='flex flex-col gap-3 w-full'>
                         <div className='flex gap-6  lg:flex-row flex-col  '>
                             <div className='w-1/2 sm:w-full'>
-                                <CustomerCard orderId='302011'
+                                <UserCard orderId='302011'
                                     status='Processing'
                                     addedDate='12 Dec 2022'
                                     paymentMethod='visa'
@@ -110,7 +110,7 @@ const CustomerDetails = () => {
                                 />
                             </div>
                             <div className='w-1/2 sm:w-full'>
-                                <CustomerCard orderId='302011'
+                                <UserCard orderId='302011'
                                     status='Processing'
                                     addedDate='12 Dec 2022'
                                     paymentMethod='visa'
@@ -119,7 +119,7 @@ const CustomerDetails = () => {
                             </div>
                         </div>
                         <div className='w-full'>
-                            <CustomerCard orderId='302011'
+                            <UserCard orderId='302011'
                                 status='Processing'
                                 addedDate='12 Dec 2022'
                                 paymentMethod='visa'
@@ -133,4 +133,4 @@ const CustomerDetails = () => {
     )
 }
 
-export default CustomerDetails
+export default UserDetails;

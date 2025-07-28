@@ -7,8 +7,8 @@ interface HeaderProps {
   toggleicon: () => void;
 }
 const Header: React.FC<HeaderProps> = ({ toggleicon }) => {
-  const [openProfile, setOpenProfile] = useState(false);
-  const [openNotifications, setOpenNotifications] = useState(false);
+  const [openProfile, setOpenProfile] = useState<boolean>(false);
+  const [openNotifications, setOpenNotifications] = useState<boolean>(false);
   const navigate = useNavigate();
 
   const userDetails = JSON.parse(localStorage.getItem("user") || "{}");
@@ -34,7 +34,7 @@ const Header: React.FC<HeaderProps> = ({ toggleicon }) => {
               <img
                 src={Images.notifications}
                 alt="notifications"
-                className="w-6 h-6"
+                className="w-6 h-6 cursor-pointer"
               />
               <span className="absolute -top-2 -right-2 w-[18px] h-[18px] bg-red-500 text-white text-[10px] rounded-full flex items-center justify-center">
                 3
@@ -48,7 +48,7 @@ const Header: React.FC<HeaderProps> = ({ toggleicon }) => {
                   <img
                     src={Images.settings}
                     alt="setting_logo"
-                    className="w-4 h-4"
+                    className="w-4 h-4 "
                   />
                 </div>
                 <div className="overflow-y-auto">
@@ -248,7 +248,7 @@ const Header: React.FC<HeaderProps> = ({ toggleicon }) => {
                 <img
                   src={openProfile ? Images.uparrow : Images.down_Arrow}
                   alt="down arrow"
-                  className="w-4 h-4 ml-1 text-center"
+                  className="w-4 h-4 ml-1 text-center cursor-pointer"
                 />
               </button>
               {openProfile && (

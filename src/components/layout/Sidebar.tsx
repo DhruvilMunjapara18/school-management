@@ -45,12 +45,12 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
                       <NavLink
                         to="/dashboard"
                         className={({ isActive }) =>
-                          `flex flex-row gap-2 text-[14px] py-[10px] rounded-md items-center ${
+                          `group flex flex-row gap-2 text-[14px] py-[10px] rounded-md items-center transition-colors duration-200 ${
                             sidebarOpen ? "px-3" : "px-4"
                           } ${
                             isActive
                               ? "bg-[#5C59E8] text-white"
-                              : "bg-[#F9F9FC] text-[#667085] hover:bg-[#5C59E8] hover:text-[#ffffff]"
+                              : "bg-[#F9F9FC] text-[#667085] hover:bg-[#5C59E8] hover:text-white"
                           }`
                         }
                       >
@@ -63,6 +63,18 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
                           alt="dashboard_logo"
                           height={18}
                           width={18}
+                          className="group-hover:hidden"
+                        />
+                        <img
+                          src={Images.dashboard_white}
+                          alt="dashboard_logo_hover"
+                          height={18}
+                          width={18}
+                          className={`hidden group-hover:inline ${
+                            location.pathname.startsWith("/dashboard")
+                              ? "hidden"
+                              : ""
+                          }`}
                         />
                         {sidebarOpen && "Dashboard"}
                       </NavLink>
@@ -117,9 +129,11 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
                         <div className="flex items-center gap-2">
                           <img
                             src={
-                              location.pathname.startsWith("/addclass")
-                                ? Images.subject_white
-                                : Images.subject_black
+                              location.pathname.startsWith("/subject")
+                                ?Images.subject_white
+
+                                : Images.subject_gray
+
                             }
                             alt="product_logo"
                             className="w-[18px] h-[18px]"
@@ -132,7 +146,7 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
                     {/* customer */}
                     <li>
                       <NavLink
-                        to="/users"
+                        to="/user-details"
                         className={({ isActive }) =>
                           `flex items-center gap-2 text-[14px] py-[10px] rounded-md ${
                             sidebarOpen ? "px-3" : "px-4"
@@ -145,7 +159,7 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
                       >
                         <img
                           src={
-                            location.pathname.startsWith("/customer-details")
+                            location.pathname.startsWith("/user-details")
                               ? Images.users_white
                               : Images.user_black
                           }
@@ -171,12 +185,16 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
                         }
                       >
                         <img
-                          src={location.pathname.startsWith("/teacher") ? Images.teacher_white : Images.teacher_black}
+                          src={
+                            location.pathname.startsWith("/teacher")
+                              ? Images.teacher_white
+                              : Images.teacher_black
+                          }
                           alt="teacher_logo"
                           height={18}
                           width={18}
                         />
-                        {sidebarOpen && "Teacher"}
+                        {sidebarOpen && "Class Teacher"}
                       </NavLink>
                     </li>
 
@@ -194,7 +212,11 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
                         }
                       >
                         <img
-                          src={location.pathname.startsWith("/student") ? Images.student_white : Images.student_black}
+                          src={
+                            location.pathname.startsWith("/student")
+                              ? Images.student_white
+                              : Images.student_black
+                          }
                           alt="analytics_logo"
                           height={18}
                           width={18}

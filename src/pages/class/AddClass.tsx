@@ -51,11 +51,14 @@ const AddClass: React.FC = () => {
         name: data.name,
         academicYear: data.academicYear,
       }).unwrap();
-      if (res.status === 200) {
-       
-        toast.success("Class added successfully");
+      if (res.status === 201) {      
+        
+        toast.success(res?.message);
+        navigate("/classlist");
+      }
+      else {
+        toast.error(res?.error)
       }   
-      navigate("/classlist");
         
       console.log(res);
     } catch (error: any) {

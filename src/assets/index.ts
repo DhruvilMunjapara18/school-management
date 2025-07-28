@@ -46,7 +46,7 @@ import shipping_icon from "./img/static/shipping_icon.svg";
 import class_white from "./img/static/class_white.svg";
 import class_gray from "./img/static/class_gray.svg";
 import subject_white from "./img/static/subject_white.svg";
-import subject_black from "./img/static/subject_gray.svg";
+import subject_gray from "./img/static/subject_gray.svg";
 import user_black from "./img/static/user_gray.svg";
 import users_white from "./img/static/user_white.svg";
 import teacher_white from "./img/static/teacher_white.svg";
@@ -105,7 +105,7 @@ export const Images = {
   class_white,
   class_gray,
   subject_white,
-  subject_black,
+  subject_gray,
   user_black,
   users_white,
   teacher_white,

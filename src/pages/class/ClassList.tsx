@@ -53,7 +53,7 @@ const ClassList = () => {
   };
 
   const handleEdit = (id: number) => {
-    navigate(`/classes/edit/${id}`);
+    navigate(`/class/${id}`);
   };
 
   const handlePageChange = (page: number) => {
@@ -116,38 +116,24 @@ const ClassList = () => {
         </div>
 
         {/* Table */}
-        <div className="mt-6 border border-[#F0F1F3] rounded ">
-          {isLoading ? (
-            <div className="flex justify-center items-center space-x-2">
-              <div className="w-5 h-5 border-2 border-gray-600 border-t-transparent rounded-full animate-spin"></div>
-              <span className="text-sm text-gray-500">Loading...</span>
-            </div>
-          ) : classItem.length > 0 ? (
-            <>
-              <Table
-                data={classItem}
-                onDelete={handleDelete}
-                onEdit={handleEdit}
-                isLoading={isFetching}
+        <div className="mt-6 border border-[#F0F1F3] rounded-md overflow-hidden">
+          <Table
+            data={classItem}
+            onDelete={handleDelete}
+            onEdit={handleEdit}
+            isLoading={isLoading || isFetching}
+          />
+
+          {/* Pagination */}
+          {!isLoading && classItem.length > 0 && totalItems > itemsPerPage && (
+            <div className=" border-t border-[#F0F1F3] w-full">
+              <Pagination
+                currentPage={currentPage}
+                totalPages={paginationItem.totalPages}
+                onPageChange={handlePageChange}
+                pageSize={itemsPerPage}
+                totalItems={paginationItem.total}
               />
-
-              {/* Pagination */}
-              {totalItems > itemsPerPage && (
-                <div>
-                  <Pagination
-                    currentPage={currentPage}
-                    totalPages={paginationItem.totalPages}
-                    onPageChange={handlePageChange}
-                    pageSize={itemsPerPage}
-                    totalItems={paginationItem.total}
-                  />
-                </div>
-              )}
-            </>
-          ) : (
-            <div className="flex justify-center items-center">
-
-              <p className="text-gray-500 mt-4 ">No classes found.</p>
             </div>
           )}
         </div>

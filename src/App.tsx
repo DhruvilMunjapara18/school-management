@@ -22,8 +22,8 @@ function App() {
               <Route path="dashboard" element={<DashBoardCard />} />
               <Route path="addclass" element={<AddClass />} />
               <Route path="classlist" element={<ClassList />} />
-              <Route path={`/classes/edit/:id`} element={<EditClass />} />
-              <Route path="customer-details" element={<UserDetails />} />
+              <Route path={`/class/:id`} element={<EditClass />} />
+              <Route path="-details" element={<UserDetails />} />
             </Route>
           </Route>
         </Routes>

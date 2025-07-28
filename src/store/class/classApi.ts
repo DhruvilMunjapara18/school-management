@@ -5,28 +5,35 @@ export interface ClassItem {
   id: string;
   name: string;
   academicYear: string;
-  status: boolean;
+  status: number;
   createdAt: string;
-  data: {
-    name: string;
-    academicYear: string;
-  };
 }
 
-export interface Class {
+export interface ClassRequest {
   name: string;
   academicYear: string;
 }
 
-export interface AddClassResponse {
-  name: string;
-  academicYear: string;
+export interface ClassResponse {
+  status: number;
+  message: string;
+  data: ClassItem;
+  error: string;
+}
+export interface Meta {
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+  hasNextPage: boolean;
+  hasPreviousPage: boolean;
 }
 
 export interface ClassListResponse {
+  status: number;
   data: {
     items: ClassItem[];
-    meta?: any;
+    meta: Meta;
   };
 }
 
@@ -35,7 +42,7 @@ export const createClassApi = createApi({
   baseQuery: authBaseQuery,
   endpoints: (builder) => ({
     // add new class
-    addClass: builder.mutation<any, AddClassResponse>({
+    addClass: builder.mutation<ClassResponse, ClassRequest>({
       query: (Credential) => ({
         url: "/class",
         method: "POST",
@@ -52,7 +59,7 @@ export const createClassApi = createApi({
         url: `/class?page=${page}&limit=10&search=${search}`,
         method: "GET",
       }),
-      keepUnusedDataFor:0
+      keepUnusedDataFor: 0,
     }),
 
     // delete class list
@@ -64,7 +71,10 @@ export const createClassApi = createApi({
     }),
 
     // edit class list
-    editClass: builder.mutation({
+    editClass: builder.mutation<
+      ClassListResponse,
+      { id: string } & ClassRequest
+    >({
       query: ({ id, ...body }) => ({
         url: `/class/${id}`,
         method: "PATCH",
@@ -73,7 +83,7 @@ export const createClassApi = createApi({
     }),
 
     // single get class
-    getSingleClass: builder.query<ClassItem, number>({
+    getSingleClass: builder.query<ClassResponse, string>({
       query: (id) => ({
         url: `/class/${id}`,
         method: "GET",

@@ -115,7 +115,7 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
 
                     <li>
                       <NavLink
-                        to="/subject"
+                        to="/subjectlist"
                         className={({ isActive }) =>
                           `flex flex-row items-center justify-between pr-2 rounded-md text-[14px] py-[10px] ${
                             sidebarOpen ? "px-3" : "px-4"
@@ -129,7 +129,7 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
                         <div className="flex items-center gap-2">
                           <img
                             src={
-                              location.pathname.startsWith("/subject")
+                              location.pathname.startsWith("/subjectlist")
                                 ?Images.subject_white
 
                                 : Images.subject_gray

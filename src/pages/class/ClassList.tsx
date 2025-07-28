@@ -11,6 +11,7 @@ import {
 import { useState } from "react";
 import Pagination from "../../components/ui/Pagination";
 import useDebounce from "../../components/hook/useDebounce";
+import { classListHeader } from "../../utils";
 
 const ClassList = () => {
   const navigate = useNavigate();
@@ -26,11 +27,12 @@ const ClassList = () => {
   const [deleteClass] = useDeleteClassMutation();
 
   const classItem = data?.data?.items || [];
-  const paginationItem = data?.data?.meta || [];
-  const totalItems = paginationItem?.total;
-  const itemsPerPage = paginationItem.limit;
+  const paginationItem = data?.data?.meta || null;
+  const totalItems = paginationItem?.total || 0;
+  const itemsPerPage = paginationItem?.limit || 0;
+  const totalPages = paginationItem?.totalPages || 0;
 
-  const handleDelete = (id: number) => {
+  const handleDelete = (id: number | string) => {
     Swal.fire({
       title: "Are you sure?",
       text: "You are about to delete this class!",
@@ -52,7 +54,7 @@ const ClassList = () => {
     });
   };
 
-  const handleEdit = (id: number) => {
+  const handleEdit = (id: number | string) => {
     navigate(`/class/${id}`);
   };
 
@@ -122,6 +124,7 @@ const ClassList = () => {
             onDelete={handleDelete}
             onEdit={handleEdit}
             isLoading={isLoading || isFetching}
+            fallBackHeader={classListHeader}
           />
 
           {/* Pagination */}
@@ -129,10 +132,10 @@ const ClassList = () => {
             <div className=" border-t border-[#F0F1F3] w-full">
               <Pagination
                 currentPage={currentPage}
-                totalPages={paginationItem.totalPages}
+                totalPages={totalPages}
                 onPageChange={handlePageChange}
                 pageSize={itemsPerPage}
-                totalItems={paginationItem.total}
+                totalItems={totalItems}
               />
             </div>
           )}

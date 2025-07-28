@@ -9,6 +9,9 @@ import PrivateRoute from "./components/route/PrivateRoute";
 import ClassList from "./pages/class/ClassList";
 import AddClass from "./pages/class/AddClass";
 import EditClass from "./pages/class/EditClass";
+import AddSubject from "./pages/subject/AddSubject";
+import SubjectList from "./pages/subject/SubjectList";
+import EditSubject from "./pages/subject/EditSubject";
 
 function App() {
   return (
@@ -20,10 +23,19 @@ function App() {
             <Route path="/" element={<PrivateLayout />}>
               <Route index element={<DashBoardCard />} />
               <Route path="dashboard" element={<DashBoardCard />} />
+
+              {/* class */}
               <Route path="addclass" element={<AddClass />} />
               <Route path="classlist" element={<ClassList />} />
               <Route path={`/class/:id`} element={<EditClass />} />
-              <Route path="-details" element={<UserDetails />} />
+
+              {/* subject */}
+              <Route path="addsubject" element={<AddSubject />} />
+              <Route path="subjectlist" element={<SubjectList />} />
+              <Route path={`/subject/:id`} element={<EditSubject />} />
+              
+              {/* users */}
+              <Route path="user-details" element={<UserDetails />} />
             </Route>
           </Route>
         </Routes>

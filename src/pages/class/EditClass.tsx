@@ -49,7 +49,7 @@ const EditClass: React.FC = () => {
     resolver: yupResolver(schema),
     mode: "onChange",
   });
-  const { data: classData, isLoading } = useGetSingleClassQuery(Number(id));
+  const { data: classData, isLoading } = useGetSingleClassQuery(String(id));
   const [editClass, { isLoading: isUpdating }] = useEditClassMutation();
 
   useEffect(() => {

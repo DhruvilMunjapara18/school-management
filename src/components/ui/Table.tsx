@@ -1,35 +1,23 @@
-// components/ProductTable.tsx
 import React from "react";
 import { Images } from "../../assets";
+import moment from "moment";
 
-interface Product {
-  id: number;
-  name: string;
-  academicYear: string;
-  status: boolean;
-  createdAt: string;
-}
 interface ProductTableProps {
   data: any[];
   onDelete: (id: number) => void;
-  onEdit: (id:number) => void;
+  onEdit: (id: number) => void;
+  isLoading: boolean;
 }
 
-const Table: React.FC<ProductTableProps> = ({ data, onDelete, onEdit }) => {
-  // const tableHeader = data.length > 0 ? Object.keys(data[0]) : [];
+const Table: React.FC<ProductTableProps> = ({ data, onDelete, onEdit ,isLoading}) => {
   const formData = (newDate: string) => {
-    const date = new Date(newDate);
-    return date.toLocaleString("en-GB", {
-      day: "2-digit",
-      month: "short",
-      year: "numeric",
-    });
+    return moment(newDate).format("DD-MM-YY");
   };
 
   return (
-    <div className="mt-6 max-h-[456px] overflow-y-auto">
-      <table className="w-full text-sm border border-gray-200 rounded-md overflow-hidden">
-        <thead className="bg-gray-100 text-gray-600 ">
+    <div className=" max-h-[456px] overflow-y-auto  ">
+      <table className="w-full text-sm border border-[#F0F1F3] rounded-md overflow-hidden">
+        <thead className="bg-[#F9F9FC] border  text-gray-600 ">
           <tr>
             <th className="px-[22px] py-[18px] text-left">Id</th>
             <th className="px-[22px] py-[18px] text-left">Name</th>
@@ -40,7 +28,16 @@ const Table: React.FC<ProductTableProps> = ({ data, onDelete, onEdit }) => {
           </tr>
         </thead>
         <tbody className="bg-white">
-          {data.map((item) => (
+          {
+          isLoading ?  <tr>
+              <td colSpan={6} className="text-center py-10">
+                <div className="flex justify-center items-center space-x-2">
+                  <div className="w-5 h-5 border-2 border-gray-600 border-t-transparent rounded-full animate-spin"></div>
+                  <span className="text-sm text-gray-500">Loading...</span>
+                </div>
+              </td>
+            </tr> :          
+          data.map((item) => (
             <tr key={item.id} className="border-t border-[#F0F1F3]">
               <td className="px-[22px] py-[30px] text-[#5C59E8] font-[600] text-[14px] cursor-pointer">
                 {item.id}
@@ -67,14 +64,14 @@ const Table: React.FC<ProductTableProps> = ({ data, onDelete, onEdit }) => {
                 {formData(item.createdAt)}
               </td>
               <td className="px-[22px] py-[22px] flex items-center space-x-2">
-                {/* <button>
+                <button>
                   <img
                     src={Images.view_icon}
                     alt=""
                     className="w-[17px] h-[11px] text-gray-500 cursor-pointer "
                   />
-                </button> */}
-                <button onClick={()=>onEdit(item.id)}>
+                </button>
+                <button onClick={() => onEdit(item.id)}>
                   <img
                     src={Images.edit_icon}
                     alt=""

@@ -10,21 +10,19 @@ import {
 } from "../../store/class/classApi";
 import { useState } from "react";
 import Pagination from "../../components/ui/Pagination";
+import useDebounce from "../../components/hook/useDebounce";
 
 const ClassList = () => {
   const navigate = useNavigate();
-  const [currentPage, setCurrentPage] = useState(1);
-  const [searchText, setSearchText] = useState("");
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const [searchText, setSearchText] = useState<string>("");
 
-  const { data, isLoading, refetch } = useGetClassListQuery(
-    {
-      page: currentPage,
-      search: searchText,
-    },
-    {
-      refetchOnMountOrArgChange: true,
-    }
-  );
+  const debounceSearchText = useDebounce(searchText, 500);
+
+  const { data, isLoading, refetch, isFetching } = useGetClassListQuery({
+    page: currentPage,
+    search: debounceSearchText,
+  });
   const [deleteClass] = useDeleteClassMutation();
 
   const classItem = data?.data?.items || [];
@@ -58,24 +56,15 @@ const ClassList = () => {
     navigate(`/classes/edit/${id}`);
   };
 
-  // Filter logic
-  const filterData = classItem.filter((item) =>
-    item.name.toLowerCase().includes(searchText.toLowerCase())
-  );
-  // console.log(filterData.length)
-  const startIndex = (currentPage - 1) * itemsPerPage;
-  const paginatedData = filterData.slice(startIndex, startIndex + itemsPerPage);
-
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
   };
 
   return (
-    <div className="bg-[#F9F9FC] min-h-screen overflow-y-auto">
+    <div className="bg-[#F9F9FC] h-screen  ">
       <div className="px-6 pt-8">
         <h1 className="text-[24px] font-[500] text-[#333843]">Class</h1>
-
-        {/* Breadcrumb and Add Button */}
+        {/* Breadcrumb  */}
         <div className="flex justify-between items-center">
           <div className="breadcrumb flex items-center gap-2">
             <Link
@@ -103,7 +92,7 @@ const ClassList = () => {
           </Link>
         </div>
 
-        {/* Search and Filter */}
+        {/* Search  */}
         <div className="pt-6 flex justify-between items-center">
           <InputField
             type="text"
@@ -113,6 +102,7 @@ const ClassList = () => {
             value={searchText}
             onChange={(e) => {
               setSearchText(e.target.value);
+              setCurrentPage(1);
             }}
           />
           <div className="flex gap-2">
@@ -126,20 +116,24 @@ const ClassList = () => {
         </div>
 
         {/* Table */}
-        <div className="mt-6">
+        <div className="mt-6 border border-[#F0F1F3] rounded ">
           {isLoading ? (
-            <p className="text-gray-500">Loading...</p>
+            <div className="flex justify-center items-center space-x-2">
+              <div className="w-5 h-5 border-2 border-gray-600 border-t-transparent rounded-full animate-spin"></div>
+              <span className="text-sm text-gray-500">Loading...</span>
+            </div>
           ) : classItem.length > 0 ? (
             <>
               <Table
                 data={classItem}
                 onDelete={handleDelete}
                 onEdit={handleEdit}
+                isLoading={isFetching}
               />
 
               {/* Pagination */}
               {totalItems > itemsPerPage && (
-                <div className="">
+                <div>
                   <Pagination
                     currentPage={currentPage}
                     totalPages={paginationItem.totalPages}
@@ -151,7 +145,10 @@ const ClassList = () => {
               )}
             </>
           ) : (
-            <p className="text-gray-500 mt-4">No classes found.</p>
+            <div className="flex justify-center items-center">
+
+              <p className="text-gray-500 mt-4 ">No classes found.</p>
+            </div>
           )}
         </div>
       </div>

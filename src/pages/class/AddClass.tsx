@@ -1,4 +1,4 @@
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Images } from "../../assets";
 import InputField from "../../components/ui/InputField";
 import SelectField from "../../components/ui/SelectField";
@@ -7,12 +7,8 @@ import { useForm, Controller } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import type React from "react";
-import {
-  useEditClassMutation,
-  useGetSingleClassQuery,
-} from "../../store/class/classApi";
+import { useAddClassMutation } from "../../store/class/classApi";
 import { toast } from "react-toastify";
-import { useEffect } from "react";
 
 const academicYears = [
   { value: "2020-2021", label: "2020 - 2021" },
@@ -32,52 +28,42 @@ type FormData = {
   academicYear: string;
 };
 const schema = yup.object().shape({
-  name: yup.string().required("Class Name is required"),
-  academicYear: yup.string().required("Academic Year is required"),
+  name: yup.string().required("Class name is required."),
+  academicYear: yup.string().required("Academic year is required."),
 });
 
-const EditClass: React.FC = () => {
-  const { id } = useParams();
+const AddClass: React.FC = () => {
   const navigate = useNavigate();
   const {
     register,
     handleSubmit,
-    reset,
-    setValue,
     control,
     formState: { errors },
   } = useForm<FormData>({
     resolver: yupResolver(schema),
     mode: "onChange",
   });
-  const { data: classData, isLoading } = useGetSingleClassQuery(Number(id));
-  const [editClass, { isLoading: isUpdating }] = useEditClassMutation();
+  const [addClass, { isLoading }] = useAddClassMutation();
 
-  useEffect(() => {
-    if (classData?.data) {
-      setValue("name", classData?.data?.name);
-      setValue("academicYear", classData?.data?.academicYear);
-    }
-    2;
-  }, [classData, setValue]);
-
-  const onSubmit = async (formData: FormData) => {
+  const onSubmit = async (data: FormData) => {
     try {
-      const res = await editClass({
-        id: id || "",
-        name: formData.name,
-        academicYear: formData?.academicYear,
+      const res = await addClass({
+        name: data.name,
+        academicYear: data.academicYear,
       }).unwrap();
-
-      console.log("data", res);
-      toast.success("Class updated successfully");
+      if (res.status === 200) {
+       
+        toast.success("Class added successfully");
+      }   
       navigate("/classlist");
+        
+      console.log(res);
     } catch (error: any) {
       console.error(error);
       toast.error(
         error?.data?.data?.errors?.name[0] ??
           error?.data?.message ??
-          "Failed to update class"
+          "Something went wrong"
       );
     }
   };
@@ -85,7 +71,7 @@ const EditClass: React.FC = () => {
   return (
     <div className="px-6 pt-6 h-screen bg-[#F9F9FC]">
       <div>
-        <h1 className="text-[24px] font-[500] text-[#333843]">Edit Class</h1>
+        <h1 className="text-[24px] font-[500] text-[#333843]">Add Class</h1>
         <div className="breadcrumb flex gap-2">
           <Link
             to="/dashboard"
@@ -105,29 +91,37 @@ const EditClass: React.FC = () => {
             to="/addclass"
             className="text-[14px] text-[#5C59E8] font-[500]"
           >
-            Edit Class
+            Add Class
           </Link>
         </div>
       </div>
-
       <div className="mt-6 ">
         <div className="px-6 py-6 bg-white">
           <form onSubmit={handleSubmit(onSubmit)}>
             <div className="mb-[14px] w-full">
               <label className="font-medium text-2xl">Class Details</label>
             </div>
-
             <div className="flex gap-[14px]">
               {/* Class Name */}
               <div className="w-1/2">
                 <div className="pb-[14px]">
-                  <label className="pb-1">Class Name</label>
+                  <label
+                    className={`pb-1 font-medium ${
+                      errors.name ? "text-red-500" : "text-[#4D5464]"
+                    }`}
+                  >
+                    Class Name*
+                  </label>
                   <InputField
                     {...register("name")}
                     type="text"
                     placeholder="Enter class name"
                     name="name"
+                    onBlur={(e) => {
+                      e.target.value = e.target.value.trim();
+                    }}
                   />
+
                   {errors.name && (
                     <p className="text-red-500 text-sm">
                       {errors.name.message}
@@ -139,7 +133,13 @@ const EditClass: React.FC = () => {
               {/* Academic Year */}
               <div className="w-1/2">
                 <div className="pb-[14px]">
-                  <label className="pb-1">Academic Year</label>
+                  <label
+                    className={`pb-1 font-medium ${
+                      errors.name ? "text-red-500" : "text-[#4D5464]"
+                    }`}
+                  >
+                    Academic Year*
+                  </label>
                   <Controller
                     name="academicYear"
                     control={control}
@@ -167,27 +167,28 @@ const EditClass: React.FC = () => {
 
             {/* Buttons */}
             <div className="flex justify-end items-center mt-[29px] gap-[14px]">
-              <Button
-                className="bg-[#858D9D]"
-                variant="secondary"
-                icon={Images.close_icon}
-                type="reset"
-                onClick={() => reset()}
-              >
-                Cancel
-              </Button>
+              <Link to="/classlist">
+                <Button
+                  className="bg-[#858D9D]"
+                  variant="secondary"
+                  icon={Images.close_icon}
+                  type="reset"
+                >
+                  Cancel
+                </Button>
+              </Link>
               <Button
                 variant="primary"
                 icon={Images.add_icon}
                 type="submit"
-                disabled={isUpdating}
+                disabled={isLoading}
                 className={`${
                   isLoading
                     ? "bg-blue-400 cursor-not-allowed"
                     : "bg-[#1366D9] text-white hover:bg-blue-700"
                 }`}
               >
-                {isUpdating ? "Updating..." : "Update Class"}
+                {isLoading ? "Submitting..." : "Add Class"}
               </Button>
             </div>
           </form>
@@ -197,4 +198,4 @@ const EditClass: React.FC = () => {
   );
 };
 
-export default EditClass;
+export default AddClass;

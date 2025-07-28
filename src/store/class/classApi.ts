@@ -52,6 +52,7 @@ export const createClassApi = createApi({
         url: `/class?page=${page}&limit=10&search=${search}`,
         method: "GET",
       }),
+      keepUnusedDataFor:0
     }),
 
     // delete class list

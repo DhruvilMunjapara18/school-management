@@ -4,12 +4,11 @@ import "react-toastify/dist/ReactToastify.css";
 import Login from "./pages/authpages/Login";
 import PrivateLayout from "./pages/authlayout/PrivateLayout";
 import DashBoardCard from "./components/common/DashboardCard";
-// import Product from './components/form/Product';
-import CustomerDetails from "./pages/private/CustomerDetails";
+import UserDetails from "./pages/private/UserDetails";
 import PrivateRoute from "./components/route/PrivateRoute";
-import ClassList from "./pages/private/ClassList";
-import AddClass from "./pages/private/AddClass";
-import EditClass from "./pages/private/EditClass";
+import ClassList from "./pages/class/ClassList";
+import AddClass from "./pages/class/AddClass";
+import EditClass from "./pages/class/EditClass";
 
 function App() {
   return (
@@ -24,7 +23,7 @@ function App() {
               <Route path="addclass" element={<AddClass />} />
               <Route path="classlist" element={<ClassList />} />
               <Route path={`/classes/edit/:id`} element={<EditClass />} />
-              <Route path="customer-details" element={<CustomerDetails />} />
+              <Route path="customer-details" element={<UserDetails />} />
             </Route>
           </Route>
         </Routes>

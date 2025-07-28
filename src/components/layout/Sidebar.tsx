@@ -1,11 +1,12 @@
 import React from "react";
 import { Images } from "../../assets/index";
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 
 interface SidebarProps {
   sidebarOpen: boolean;
 }
 const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
+  const location = useLocation();
   return (
     <>
       <div className="flex flex-row sticky left-0 ">
@@ -39,126 +40,167 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
               <nav className=" mt-5.5 mx-[18px]  ">
                 <div className="flex flex-col ">
                   <ul className="  flex flex-col gap-2 justify-between  ">
-                    <NavLink
-                      to="/dashboard"
-                      className={({ isActive }) =>
-                        `flex flex-row gap-2 text-[14px] py-[10px] rounded-md items-center ${
-                          sidebarOpen ? "px-3" : "px-4"
-                        } ${
-                          isActive
-                            ? "bg-[#5C59E8] text-white"
-                            : "bg-[#F9f9FC] text-[#667085] hover:bg-[#5C59E8] hover:text-white"
-                        }`
-                      }
-                    >
-                      <img
-                        src={Images.dashboard_logo}
-                        alt="dashboard_logo"
-                        height={18}
-                        width={18}
-                      />
-                      {sidebarOpen && "Dashboard"}
-                    </NavLink>
-                    <NavLink
-                      to="/classlist"
-                      className={({ isActive }) =>
-                        `flex items-center justify-between text-[14px] py-[10px] pr-2 rounded-md ${
-                          sidebarOpen ? "px-3" : "px-4"
-                        } ${
-                          isActive
-                            ? "bg-[#5C59E8] text-white"
-                            : "bg-[#F9f9FC] text-[#667085] hover:bg-[#5C59E8] hover:text-white"
-                        }`
-                      }
-                    >
-                      <div className="flex gap-2 items-center">
-                        <img
-                          src={Images.order_logo}
-                          alt="order_logo"
-                          height={18}
-                          width={18}
-                        />
-                        {sidebarOpen && "Class"}
-                      </div>
-                      {sidebarOpen && (
-                        <span className="bg-[#F04438] w-[19px] h-[19px] rounded-full flex items-center justify-center text-[10px] text-white">
-                          2
-                        </span>
-                      )}
-                    </NavLink>
-
-                    <NavLink
-                      to="/addclass"
-                      className={({ isActive }) =>
-                        `flex flex-row items-center justify-between pr-2 rounded-md text-[14px] py-[10px] ${
-                          sidebarOpen ? "px-3" : "px-4"
-                        } ${
-                          isActive
-                            ? "bg-[#5C59E8] text-white"
-                            : "bg-[#F9f9FC] text-[#667085] hover:bg-[#5C59E8] hover:text-white"
-                        }`
-                      }
-                    >
-                      <div className="flex items-center gap-2">
-                        <img
-                          src={Images.product_logo}
-                          alt="product_logo"
-                          className="w-[18px] h-[18px]"
-                        />
-                        {sidebarOpen && "Subject"}
-                      </div>
-                    </NavLink>
-
-                    {/* customer */}
-                    <NavLink
-                      to="/customer-details"
-                      className={({ isActive }) =>
-                        `flex items-center gap-2 text-[14px] py-[10px] rounded-md ${
-                          sidebarOpen ? "px-3" : "px-4"
-                        } ${
-                          isActive
-                            ? "bg-[#5C59E8] text-white"
-                            : "bg-[#F9f9FC] text-[#667085] hover:bg-[#5C59E8] hover:text-white"
-                        }`
-                      }
-                    >
-                      <img
-                        src={Images.customer_logo}
-                        alt="customer_logo"
-                        height={18}
-                        width={18}
-                      />
-                      {sidebarOpen && "Customers"}
-                    </NavLink>
-
-                    <li className="text-[#667085] bg-[#F9f9FC] hover:bg-[#5C59E8] hover:text-[#ffffff] rounded-md">
-                      <a
-                        href="#"
-                        className="flex flex-row gap-2 text-[14px]  py-[10px]  px-3"
+                    <li>
+                      {" "}
+                      <NavLink
+                        to="/dashboard"
+                        className={({ isActive }) =>
+                          `flex flex-row gap-2 text-[14px] py-[10px] rounded-md items-center ${
+                            sidebarOpen ? "px-3" : "px-4"
+                          } ${
+                            isActive
+                              ? "bg-[#5C59E8] text-white"
+                              : "bg-[#F9F9FC] text-[#667085] hover:bg-[#5C59E8] hover:text-[#ffffff]"
+                          }`
+                        }
                       >
                         <img
-                          src={Images.seller_logo}
-                          alt="seller_logo"
+                          src={
+                            location.pathname.startsWith("/dashboard")
+                              ? Images.dashboard_white
+                              : Images.dashboard_gray
+                          }
+                          alt="dashboard_logo"
                           height={18}
                           width={18}
                         />
-                        {sidebarOpen && "Seller"}
-                      </a>
+                        {sidebarOpen && "Dashboard"}
+                      </NavLink>
+                    </li>
+                    <li>
+                      <NavLink
+                        to="/classlist"
+                        className={({ isActive }) =>
+                          `flex items-center justify-between text-[14px] py-[10px] pr-2 rounded-md ${
+                            sidebarOpen ? "px-3" : "px-4"
+                          } ${
+                            isActive
+                              ? "bg-[#5C59E8] text-white"
+                              : "bg-[#F9f9FC] text-[#667085] hover:bg-[#5C59E8] hover:text-white"
+                          }`
+                        }
+                      >
+                        <div className="flex gap-2 items-center">
+                          <img
+                            src={
+                              location.pathname.startsWith("/classlist")
+                                ? Images.class_white
+                                : Images.class_gray
+                            }
+                            alt="order_logo"
+                            height={18}
+                            width={18}
+                          />
+                          {sidebarOpen && "Class"}
+                        </div>
+                        {sidebarOpen && (
+                          <span className="bg-[#F04438] w-[19px] h-[19px] rounded-full flex items-center justify-center text-[10px] text-white">
+                            2
+                          </span>
+                        )}
+                      </NavLink>
                     </li>
 
-                    <li className="text-[#667085] bg-[#F9f9FC] hover:bg-[#5C59E8] hover:text-[#ffffff] rounded-md">
-                      <a
-                        href="#"
-                        className="flex flex-row gap-2 text-[14px]  py-[10px]  px-3"
+                    <li>
+                      <NavLink
+                        to="/subject"
+                        className={({ isActive }) =>
+                          `flex flex-row items-center justify-between pr-2 rounded-md text-[14px] py-[10px] ${
+                            sidebarOpen ? "px-3" : "px-4"
+                          } ${
+                            isActive
+                              ? "bg-[#5C59E8] text-white"
+                              : "bg-[#F9f9FC] text-[#667085] hover:bg-[#5C59E8] hover:text-white"
+                          }`
+                        }
+                      >
+                        <div className="flex items-center gap-2">
+                          <img
+                            src={
+                              location.pathname.startsWith("/addclass")
+                                ? Images.subject_white
+                                : Images.subject_black
+                            }
+                            alt="product_logo"
+                            className="w-[18px] h-[18px]"
+                          />
+                          {sidebarOpen && "Subject"}
+                        </div>
+                      </NavLink>
+                    </li>
+
+                    {/* customer */}
+                    <li>
+                      <NavLink
+                        to="/users"
+                        className={({ isActive }) =>
+                          `flex items-center gap-2 text-[14px] py-[10px] rounded-md ${
+                            sidebarOpen ? "px-3" : "px-4"
+                          } ${
+                            isActive
+                              ? "bg-[#5C59E8] text-white"
+                              : "bg-[#F9f9FC] text-[#667085] hover:bg-[#5C59E8] hover:text-white"
+                          }`
+                        }
                       >
                         <img
-                          src={Images.analytics_logo}
+                          src={
+                            location.pathname.startsWith("/customer-details")
+                              ? Images.users_white
+                              : Images.user_black
+                          }
+                          alt="customer_logo"
+                          height={18}
+                          width={18}
+                        />
+                        {sidebarOpen && "Users"}
+                      </NavLink>
+                    </li>
+
+                    <li>
+                      <NavLink
+                        to="/teacher"
+                        className={({ isActive }) =>
+                          `flex items-center gap-2 text-[14px] py-[10px] rounded-md ${
+                            sidebarOpen ? "px-3" : "px-4"
+                          } ${
+                            isActive
+                              ? "bg-[#5C59E8] text-white"
+                              : "bg-[#F9f9FC] text-[#667085] hover:bg-[#5C59E8] hover:text-white"
+                          }`
+                        }
+                      >
+                        <img
+                          src={location.pathname.startsWith("/teacher") ? Images.teacher_white : Images.teacher_black}
+                          alt="teacher_logo"
+                          height={18}
+                          width={18}
+                        />
+                        {sidebarOpen && "Teacher"}
+                      </NavLink>
+                    </li>
+
+                    <li>
+                      <NavLink
+                        to="/students"
+                        className={({ isActive }) =>
+                          `flex items-center gap-2 text-[14px] py-[10px] rounded-md ${
+                            sidebarOpen ? "px-3" : "px-4"
+                          } ${
+                            isActive
+                              ? "bg-[#5C59E8] text-white"
+                              : "bg-[#F9f9FC] text-[#667085] hover:bg-[#5C59E8] hover:text-white"
+                          }`
+                        }
+                      >
+                        <img
+                          src={location.pathname.startsWith("/student") ? Images.student_white : Images.student_black}
                           alt="analytics_logo"
                           height={18}
                           width={18}
                         />
-                        {sidebarOpen && "Analytics"}
-                      </a>
+                        {sidebarOpen && "Students"}
+                      </NavLink>
                     </li>
                   </ul>
                 </div>
@@ -167,34 +209,47 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
           </div>
           <div className="flex flex-col  mt-6 mx-[18px] mb-6">
             <ul className="flex flex-col gap-2 justify-between">
-              <li className="text-[#667085] bg-[#F9f9FC] hover:bg-[#5C59E8] hover:text-[#ffffff] rounded-md decoration-0">
-                <a
-                  href="#"
-                  className="flex flex-row gap-2 text-[14px]  py-[10px]  px-3"
-                >
-                  <img
-                    src={Images.support}
-                    alt="analytics_logo"
-                    height={18}
-                    width={18}
-                  />
-                  {sidebarOpen && "Supports"}
-                </a>
-              </li>
-              <li className="text-[#667085] bg-[#F9f9FC] hover:bg-[#5C59E8] hover:text-[#ffffff] rounded-md">
-                <a
-                  href="#"
-                  className="flex flex-row gap-2 text-[14px]  py-[10px]  px-3"
-                >
-                  <img
-                    src={Images.settings}
-                    alt="analytics_logo"
-                    height={18}
-                    width={18}
-                  />
-                  {sidebarOpen && "Settings"}
-                </a>
-              </li>
+              <NavLink
+                to="/supports"
+                className={({ isActive }) =>
+                  `flex items-center gap-2 text-[14px] py-[10px] rounded-md ${
+                    sidebarOpen ? "px-3" : "px-4"
+                  } ${
+                    isActive
+                      ? "bg-[#5C59E8] text-white"
+                      : "bg-[#F9f9FC] text-[#667085] hover:bg-[#5C59E8] hover:text-white"
+                  }`
+                }
+              >
+                <img
+                  src={Images.support}
+                  alt="support_logo"
+                  height={18}
+                  width={18}
+                />
+                {sidebarOpen && "Supports"}
+              </NavLink>
+
+              <NavLink
+                to="/settings"
+                className={({ isActive }) =>
+                  `flex items-center gap-2 text-[14px] py-[10px] rounded-md ${
+                    sidebarOpen ? "px-3" : "px-4"
+                  } ${
+                    isActive
+                      ? "bg-[#5C59E8] text-white"
+                      : "bg-[#F9f9FC] text-[#667085] hover:bg-[#5C59E8] hover:text-white"
+                  }`
+                }
+              >
+                <img
+                  src={Images.analytics_logo}
+                  alt="settings_logo"
+                  height={18}
+                  width={18}
+                />
+                {sidebarOpen && "Settings"}
+              </NavLink>
             </ul>
           </div>
         </div>

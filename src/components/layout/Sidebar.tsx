@@ -8,7 +8,7 @@ interface SidebarProps {
 const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
   return (
     <>
-      <div className="flex flex-row sticky left-0 top-0 ">
+      <div className="flex flex-row sticky left-0 ">
         <div
           className={`${
             sidebarOpen ? "w-[264px]" : "max-w-[90px] "

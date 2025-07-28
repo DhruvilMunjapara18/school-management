@@ -39,7 +39,7 @@ const InputField: React.FC<InputFieldProps> = ({
           onChange={onChange}
           placeholder={placeholder}
           className={`w-full  border-0 text-sm placeholder:text-gray-400 focus:outline-none focus:ring-0 focus:border-0 ${className}`}
-          
+          required
         />
       </div>
     </div>

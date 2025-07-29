@@ -1,6 +1,7 @@
 import React from "react";
 import { Images } from "../../assets/index";
 import { NavLink, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 interface SidebarProps {
   sidebarOpen: boolean;
@@ -15,20 +16,20 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
             sidebarOpen ? "w-[264px]" : "max-w-[90px] "
           } border border-gray-300 h-screen flex flex-col justify-between`}
         >
-          <div className="inner-wrapper-top">
+          <div className="inner-wrapper-top ">
             {/* header */}
             <div className="my-[15px] mx-[20px] w-[224px] ">
               <div className="flex gap-3">
-                <a href="">
+                <Link to="/dashboard">
                   <img
                     src={Images.sidebar_logo}
                     alt="sidebar_logo"
                     height={34}
                     width={34}
                   />
-                </a>
+                </Link>
                 {sidebarOpen && (
-                  <h1 className="md:text-[23px] text-xl text-center">
+                  <h1 className="md:text-[22px] text-xl text-center font-[600]">
                     Bytes Technolab
                   </h1>
                 )}
@@ -45,12 +46,12 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
                       <NavLink
                         to="/dashboard"
                         className={({ isActive }) =>
-                          `group flex flex-row gap-2 text-[14px] py-[10px] rounded-md items-center transition-colors duration-200 ${
+                          ` flex flex-row gap-2 text-[14px] py-[10px] rounded-md items-center  ${
                             sidebarOpen ? "px-3" : "px-4"
                           } ${
                             isActive
                               ? "bg-[#5C59E8] text-white"
-                              : "bg-[#F9F9FC] text-[#667085] hover:bg-[#5C59E8] hover:text-white"
+                              : "bg-[#F9F9FC] text-[#667085] "
                           }`
                         }
                       >
@@ -63,7 +64,6 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
                           alt="dashboard_logo"
                           height={18}
                           width={18}
-                          className="group-hover:hidden"
                         />
                         <img
                           src={Images.dashboard_white}
@@ -88,7 +88,7 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
                           } ${
                             isActive
                               ? "bg-[#5C59E8] text-white"
-                              : "bg-[#F9f9FC] text-[#667085] hover:bg-[#5C59E8] hover:text-white"
+                              : "bg-[#F9f9FC] text-[#667085] "
                           }`
                         }
                       >
@@ -122,7 +122,7 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
                           } ${
                             isActive
                               ? "bg-[#5C59E8] text-white"
-                              : "bg-[#F9f9FC] text-[#667085] hover:bg-[#5C59E8] hover:text-white"
+                              : "bg-[#F9f9FC] text-[#667085]"
                           }`
                         }
                       >
@@ -130,10 +130,8 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
                           <img
                             src={
                               location.pathname.startsWith("/subjectlist")
-                                ?Images.subject_white
-
+                                ? Images.subject_white
                                 : Images.subject_gray
-
                             }
                             alt="product_logo"
                             className="w-[18px] h-[18px]"
@@ -153,7 +151,7 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
                           } ${
                             isActive
                               ? "bg-[#5C59E8] text-white"
-                              : "bg-[#F9f9FC] text-[#667085] hover:bg-[#5C59E8] hover:text-white"
+                              : "bg-[#F9f9FC] text-[#667085] "
                           }`
                         }
                       >
@@ -180,7 +178,7 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
                           } ${
                             isActive
                               ? "bg-[#5C59E8] text-white"
-                              : "bg-[#F9f9FC] text-[#667085] hover:bg-[#5C59E8] hover:text-white"
+                              : "bg-[#F9f9FC] text-[#667085]"
                           }`
                         }
                       >
@@ -207,7 +205,7 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
                           } ${
                             isActive
                               ? "bg-[#5C59E8] text-white"
-                              : "bg-[#F9f9FC] text-[#667085] hover:bg-[#5C59E8] hover:text-white"
+                              : "bg-[#F9f9FC] text-[#667085] "
                           }`
                         }
                       >

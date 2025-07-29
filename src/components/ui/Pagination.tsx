@@ -7,6 +7,8 @@ interface PaginationProps {
   pageSize: number;
   totalItems: number;
   onPageChange: (page: number) => void;
+  hasNextPage: boolean;
+  hasPreviousPage: boolean;
 }
 
 const Pagination: React.FC<PaginationProps> = ({
@@ -15,13 +17,19 @@ const Pagination: React.FC<PaginationProps> = ({
   pageSize,
   totalItems,
   onPageChange,
+  hasNextPage,
+  hasPreviousPage,
 }) => {
   const handlePrevious = () => {
-    if (currentPage > 1) onPageChange(currentPage - 1);
+    if (hasPreviousPage || currentPage > 1) {
+      onPageChange(currentPage - 1);
+    }
   };
 
   const handleNext = () => {
-    if (currentPage < totalPages) onPageChange(currentPage + 1);
+    if (hasNextPage || currentPage < totalPages) {
+      onPageChange(currentPage + 1);
+    }
   };
 
   const startIndex = (currentPage - 1) * pageSize + 1;

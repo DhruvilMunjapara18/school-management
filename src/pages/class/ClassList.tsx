@@ -54,7 +54,12 @@ const ClassList = () => {
     });
   };
 
-  const handleEdit = (id: number | string) => {
+  const handleOnChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const trimValue = e.target.value.trim();
+    setSearchText(trimValue);
+    setCurrentPage(1);
+  };
+  const handleEdit = (id: string) => {
     navigate(`/class/${id}`);
   };
 
@@ -63,7 +68,7 @@ const ClassList = () => {
   };
 
   return (
-    <div className="bg-[#F9F9FC] h-screen  ">
+    <div className="bg-[#F9F9FC] h-screen ">
       <div className="px-6 pt-8">
         <h1 className="text-[24px] font-[500] text-[#333843]">Class</h1>
         {/* Breadcrumb  */}
@@ -102,10 +107,7 @@ const ClassList = () => {
             name="search"
             icon={Images.search_icon}
             value={searchText}
-            onChange={(e) => {
-              setSearchText(e.target.value);
-              setCurrentPage(1);
-            }}
+            onChange={handleOnChange}
           />
           <div className="flex gap-2">
             <Button variant="calender" icon={Images.calender_icon}>
@@ -136,6 +138,8 @@ const ClassList = () => {
                 onPageChange={handlePageChange}
                 pageSize={itemsPerPage}
                 totalItems={totalItems}
+                hasNextPage={paginationItem?.hasNextPage || false}
+                hasPreviousPage={paginationItem?.hasNextPage || false}
               />
             </div>
           )}

@@ -4,7 +4,7 @@ import Button from "../../components/ui/Button";
 import InputField from "../../components/ui/InputField";
 import Table from "../../components/ui/Table";
 import Swal from "sweetalert2";
-import { useState } from "react";
+import React, { useState } from "react";
 import Pagination from "../../components/ui/Pagination";
 import useDebounce from "../../components/hook/useDebounce";
 import {
@@ -27,15 +27,10 @@ const SubjectList = () => {
   const [deleteSUbject] = useDeleteSubjectMutation();
 
   const classItem = data?.data?.items || [];
-  console.log(classItem);
-
-  const paginationItem = data?.data?.meta || {
-    total: 0,
-    limit: 10,
-    totalPages: 1,
-  };
-  const totalItems = paginationItem?.total;
-  const itemsPerPage = paginationItem?.limit;
+  const paginationItem = data?.data?.meta || null;
+  const totalItems = paginationItem?.total || 0;
+  const itemsPerPage = paginationItem?.limit || 0;
+  const totalPages = paginationItem?.totalPages || 0;
 
   const handleDelete = (id: number | string) => {
     Swal.fire({
@@ -59,7 +54,13 @@ const SubjectList = () => {
     });
   };
 
-  const handleEdit = (id: number | string) => {
+  const handleOnChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const trimValue = e.target.value.trim();
+    setSearchText(trimValue);
+    setCurrentPage(1);
+  };
+
+  const handleEdit = (id: string) => {
     navigate(`/subject/${id}`);
   };
 
@@ -107,10 +108,7 @@ const SubjectList = () => {
             name="search"
             icon={Images.search_icon}
             value={searchText}
-            onChange={(e) => {
-              setSearchText(e.target.value);
-              setCurrentPage(1);
-            }}
+            onChange={handleOnChange}
           />
           <div className="flex gap-2">
             <Button variant="calender" icon={Images.calender_icon}>
@@ -137,10 +135,12 @@ const SubjectList = () => {
             <div className=" border-t border-[#F0F1F3] w-full">
               <Pagination
                 currentPage={currentPage}
-                totalPages={paginationItem.totalPages}
+                totalPages={totalPages}
                 onPageChange={handlePageChange}
                 pageSize={itemsPerPage}
-                totalItems={paginationItem.total}
+                totalItems={totalItems}
+                hasNextPage={paginationItem?.hasNextPage || false}
+                hasPreviousPage={paginationItem?.hasNextPage || false}
               />
             </div>
           )}

@@ -9,13 +9,16 @@ import type React from "react";
 import { toast } from "react-toastify";
 import { useAddSubjectMutation } from "../../store/subject/subjectApi";
 
- 
 type FormData = {
   name: string;
   code: string;
 };
 const schema = yup.object().shape({
-  name: yup.string().required("Subject name is required."),
+  name: yup
+    .string()
+    .required("Subject name is required.")
+    .matches(/^[^@#%]+$/, "Special characters like @, #, % are not allowed."),
+
   code: yup.string().required("Code is required."),
 });
 
@@ -44,8 +47,6 @@ const AddSubject: React.FC = () => {
       } else {
         toast.error(res?.error);
       }
-
-      
     } catch (error: any) {
       console.error(error);
       toast.error(

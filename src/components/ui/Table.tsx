@@ -4,8 +4,8 @@ import { Images } from "../../assets";
 
 interface ProductTableProps {
   data: any[];
-  onDelete: (id: number | string) => void;
-  onEdit: (id: number | string) => void;
+  onDelete: (id: string) => void;
+  onEdit: (id: string) => void;
   isLoading: boolean;
   fallBackHeader: string[];
 }
@@ -32,14 +32,14 @@ const Table: React.FC<ProductTableProps> = ({
         <thead className="bg-[#F9F9FC] text-[#667085] sticky top-0 z-10">
           <tr>
             {headerKeys.map((key) => (
-              <th key={key} className="px-6 py-4 text-left capitalize">
+              <th key={key} className="px-6 py-4 capitalize">
                 {key}
               </th>
             ))}
-            <th className="px-6 py-4 text-left">Action</th>
+            <th className="px-6 py-4">Action</th>
           </tr>
         </thead>
-        <tbody className="bg-white">
+        <tbody className="bg-white text-center">
           {isLoading ? (
             <tr>
               <td colSpan={headerKeys.length + 1} className="text-center py-10">
@@ -71,7 +71,7 @@ const Table: React.FC<ProductTableProps> = ({
                         className="px-[22px] py-[30px] text-[#667085] font-[600] text-[14px]"
                       >
                         <span
-                          className={`px-3 py-1 rounded-full text-xs font-medium ${
+                          className={`px-3 py-1 rounded-full text-[14px] font-medium ${
                             value
                               ? "bg-green-100 text-green-700"
                               : "bg-red-100 text-red-700"
@@ -84,7 +84,6 @@ const Table: React.FC<ProductTableProps> = ({
                   }
 
                   const displayValue = formatDate(value);
-
                   return (
                     <td
                       key={key}
@@ -94,7 +93,7 @@ const Table: React.FC<ProductTableProps> = ({
                     </td>
                   );
                 })}
-                <td className="px-[22px] py-[22px] flex items-center space-x-2">
+                <td className="px-[22px] py-[30px] text-center flex justify-center space-x-2">
                   <button>
                     <img
                       src={Images.view_icon}

@@ -1,13 +1,13 @@
 import { Link, useNavigate } from "react-router-dom";
 import { Images } from "../../assets";
-import InputField from "../../components/ui/InputField";
+import InputField from "../../components/ui/form/InputField";
 import Button from "../../components/ui/Button";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import type React from "react";
 import { toast } from "react-toastify";
-import RadioButton from "../../components/ui/RadioButton";
+import RadioButton from "../../components/ui/form/RadioButton";
 import { useAddTeacherMutation } from "../../store/teacher/teacherApi";
 
 type FormData = {
@@ -20,10 +20,15 @@ type FormData = {
   phoneNumber: string;
 };
 const schema = yup.object().shape({
-  firstName: yup.string().required("First name is required.").matches(/^[] $/),
-  lastName: yup.string().required("Last name is required."),
+  firstName: yup
+    .string()
+    .trim()
+    .required("First name is required.")
+    .matches(/^[A-Za-z\s]+$/, "Last name must contain only letters and spaces"),
+  lastName: yup.string().trim().required("Last name is required."),
   email: yup
     .string()
+    .trim()
     .required("Email is required")
     .matches(
       /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9-]+\.[a-z]{2,3}$/,
@@ -31,12 +36,13 @@ const schema = yup.object().shape({
     ),
   password: yup
     .string()
+    .trim()
     .required("Password is required")
     .matches(
       /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&#^(){}[\]\\/|~`<>.,;:'\"+\-=_]).{8,}$/,
       "Must contain 8 characters, 1 uppercase, 1 lowercase, 1 number, and 1 special character"
     ),
-  gender: yup.string().required("Gender is required."),
+  gender: yup.string().trim().required("Gender is required."),
   dob: yup.string().required("DOB is required."),
   phoneNumber: yup
     .string()
@@ -68,7 +74,7 @@ const AddTeacher: React.FC = () => {
       console.log(res);
       if (res.status === 201) {
         toast.success(res?.message);
-        navigate("/subjectlist");
+        navigate("/dashboard");
       } else {
         toast.error(res?.error);
       }
@@ -89,9 +95,9 @@ const AddTeacher: React.FC = () => {
       setError("password", {
         message: error?.data?.data?.errors?.password[0],
       });
-      setError("dob",{
-         message: error?.data?.data?.errors?.dob[0],
-      })
+      setError("dob", {
+        message: error?.data?.data?.errors?.dob[0],
+      });
 
       console.error(error);
       toast.error(
@@ -112,13 +118,6 @@ const AddTeacher: React.FC = () => {
             className="text-[14px] text-[#5C59E8] font-[500]"
           >
             Dashboard
-          </Link>
-          <img src={Images.right_arrow} alt="right arrow" />
-          <Link
-            to="/subjectlist"
-            className="text-[14px] text-[#5C59E8] font-[500]"
-          >
-            Teacher List
           </Link>
           <img src={Images.right_arrow} alt="right arrow" />
           <Link
@@ -219,7 +218,6 @@ const AddTeacher: React.FC = () => {
                   )}
                 </div>
               </div>
-
               {/* password */}
               <div className="w-1/2">
                 <div className="pb-[14px]">
@@ -247,7 +245,6 @@ const AddTeacher: React.FC = () => {
                 </div>
               </div>
             </div>
-
             {/* phone number */}
             <div className="flex gap-[14px]">
               <div className="w-1/2">
@@ -259,7 +256,11 @@ const AddTeacher: React.FC = () => {
                   >
                     PhoneNumber*
                   </label>
-                  <InputField {...register("phoneNumber")} type="tel" />
+                  <InputField
+                    {...register("phoneNumber")}
+                    type="tel"
+                    placeholder="Enter phone number"
+                  />
                   {errors.phoneNumber && (
                     <p className="text-red-500 text-sm">
                       {errors.phoneNumber.message}
@@ -292,7 +293,6 @@ const AddTeacher: React.FC = () => {
                 </div>
               </div>
             </div>
-
             {/* gender */}
             <div className="flex">
               <div className="w-1/2">

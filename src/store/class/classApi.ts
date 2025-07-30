@@ -51,13 +51,11 @@ export const createClassApi = createApi({
     }),
 
     // get class list
-    getClassList: builder.query<
-      ClassListResponse,
-      { page: number; search: string }
-    >({
-      query: ({ page, search }) => ({
-        url: `/class?page=${page}&limit=10&search=${search}`,
+    getClassList: builder.query<ClassListResponse, any>({
+      query: (params) => ({
+        url: "/class",
         method: "GET",
+        params: params,
       }),
       keepUnusedDataFor: 0,
     }),

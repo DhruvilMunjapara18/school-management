@@ -19,13 +19,13 @@ export interface SubjectResponse {
   data: Subject;
   error: string;
 }
-export interface Meta{
-     total: number;
-      page: number;
-      limit: number;
-      totalPages: number;
-      hasNextPage: boolean;
-      hasPreviousPage: boolean;
+export interface Meta {
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+  hasNextPage: boolean;
+  hasPreviousPage: boolean;
 }
 export interface SubjectListResponse {
   status: number;
@@ -49,13 +49,11 @@ export const createSubjectApi = createApi({
     }),
 
     // get subject list
-    getSubjectList: builder.query<
-      SubjectListResponse,
-      { page: number; search: string }
-    >({
-      query: ({ page, search }) => ({
-        url: `/subject?page=${page}&limit=10&search=${search}`,
+    getSubjectList: builder.query<SubjectListResponse, any>({
+      query: (params) => ({
+        url: "/subject",
         method: "GET",
+        params: params,
       }),
       keepUnusedDataFor: 0,
     }),

@@ -1,11 +1,11 @@
 import { Link, useNavigate } from "react-router-dom";
 import { Images } from "../../assets";
 import Button from "../../components/ui/Button";
-import InputField from "../../components/ui/InputField";
-import Table from "../../components/ui/Table";
+import InputField from "../../components/ui/form/InputField";
+import Table from "../../components/ui/table/Table";
 import Swal from "sweetalert2";
 import React, { useState } from "react";
-import Pagination from "../../components/ui/Pagination";
+import Pagination from "../../components/ui/table/Pagination";
 import useDebounce from "../../components/hook/useDebounce";
 import {
   useDeleteSubjectMutation,

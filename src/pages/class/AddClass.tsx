@@ -1,7 +1,7 @@
 import { Link, useNavigate } from "react-router-dom";
 import { Images } from "../../assets";
-import InputField from "../../components/ui/InputField";
-import SelectField from "../../components/ui/SelectField";
+import InputField from "../../components/ui/form/InputField";
+import SelectField from "../../components/ui/form/SelectField";
 import Button from "../../components/ui/Button";
 import { useForm, Controller } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";

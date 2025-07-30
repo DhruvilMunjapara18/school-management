@@ -15,7 +15,8 @@ const RadioButton = React.forwardRef<HTMLInputElement, RadioButtonProps>(
           value={value}
           checked={checked}
           onChange={onChange}
-          className="accent-blue-600"
+          className="accent-blue-600 
+           "
           {...rest}
         />
         <span>{label}</span>

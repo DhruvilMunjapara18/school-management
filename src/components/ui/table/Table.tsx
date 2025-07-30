@@ -1,6 +1,6 @@
 import React from "react";
 import moment from "moment";
-import { Images } from "../../assets";
+import { Images } from "../../../assets";
 
 interface ProductTableProps {
   data: any[];

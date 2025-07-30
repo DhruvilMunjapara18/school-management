@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "react-router-dom";
 import { Images } from "../../assets";
-import InputField from "../../components/ui/InputField";
+import InputField from "../../components/ui/form/InputField";
 import { useLoginMutation } from "../../store/auth/authApi";
 import { toast } from "react-toastify";
 import { useForm } from "react-hook-form";

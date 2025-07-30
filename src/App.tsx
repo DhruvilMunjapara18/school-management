@@ -12,6 +12,7 @@ import EditClass from "./pages/class/EditClass";
 import AddSubject from "./pages/subject/AddSubject";
 import SubjectList from "./pages/subject/SubjectList";
 import EditSubject from "./pages/subject/EditSubject";
+import AddTeacher from "./pages/teacher/AddTeacher";
 
 function App() {
   return (
@@ -33,6 +34,9 @@ function App() {
               <Route path="addsubject" element={<AddSubject />} />
               <Route path="subjectlist" element={<SubjectList />} />
               <Route path={`/subject/:id`} element={<EditSubject />} />
+
+              {/* teacher */}
+              <Route path="addteacher" element={<AddTeacher/>}/>
               
               {/* users */}
               <Route path="user-details" element={<UserDetails />} />

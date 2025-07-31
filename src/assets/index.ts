@@ -55,6 +55,8 @@ import student_white from "./img/static/student_white.svg";
 import student_black from "./img/static/student_gray.svg";
 import dashboard_white from './img/static/dashboard_white.svg';
 import dashboard_gray  from './img/static/dashboard_gray.svg';
+import classteacher_gray from './img/static/class-teacher-gray.svg';
+import classteacher_white from './img/static/class-teacher-white.svg';
 
 export const Images = {
   sidebar_logo,
@@ -113,5 +115,7 @@ export const Images = {
   student_white,
   student_black,
   dashboard_white,
-  dashboard_gray
+  dashboard_gray,
+  classteacher_gray,
+  classteacher_white
 };

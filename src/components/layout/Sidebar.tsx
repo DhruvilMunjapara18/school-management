@@ -198,7 +198,7 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
 
                     <li>
                       <NavLink
-                        to="/students"
+                        to="/studentlist"
                         className={({ isActive }) =>
                           `flex items-center gap-2 text-[14px] py-[10px] rounded-md ${
                             sidebarOpen ? "px-3" : "px-4"
@@ -211,7 +211,7 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
                       >
                         <img
                           src={
-                            location.pathname.startsWith("/student")
+                            location.pathname.startsWith("/studentlist")
                               ? Images.student_white
                               : Images.student_black
                           }
@@ -220,6 +220,58 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
                           width={18}
                         />
                         {sidebarOpen && "Students"}
+                      </NavLink>
+                    </li>
+                    <li>
+                      <NavLink
+                        to="/addclassteacher"
+                        className={({ isActive }) =>
+                          `flex items-center gap-2 text-[14px] py-[10px] rounded-md ${
+                            sidebarOpen ? "px-3" : "px-4"
+                          } ${
+                            isActive
+                              ? "bg-[#5C59E8] text-white"
+                              : "bg-[#F9f9FC] text-[#667085] "
+                          }`
+                        }
+                      >
+                        <img
+                          src={
+                            location.pathname.startsWith("/addclassteacher")
+                              ? Images.classteacher_white
+                              : Images.classteacher_gray
+                          }
+                          alt="analytics_logo"
+                          height={18}
+                          width={18}
+                        />
+                        {sidebarOpen && "Class-teacher"}
+                      </NavLink>
+                    </li>
+                    <li>
+                      <NavLink
+                        to="/addclasssubject"
+                        className={({ isActive }) =>
+                          `flex items-center gap-2 text-[14px] py-[10px] rounded-md ${
+                            sidebarOpen ? "px-3" : "px-4"
+                          } ${
+                            isActive
+                              ? "bg-[#5C59E8] text-white"
+                              : "bg-[#F9f9FC] text-[#667085] "
+                          }`
+                        }
+                      >
+                        <img
+                          src={
+                            location.pathname.startsWith("/addclasssubject")
+                              ? Images.subject_white
+                              : Images.subject_gray
+                          }
+                          alt="analytics_logo"
+                          height={18}
+                          width={18}
+                        />
+                        {sidebarOpen && "Class-subject"}
                       </NavLink>
                     </li>
                   </ul>

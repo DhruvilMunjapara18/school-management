@@ -8,7 +8,7 @@ import * as yup from "yup";
 import type React from "react";
 import { toast } from "react-toastify";
 import RadioButton from "../../components/ui/form/RadioButton";
-import { useAddTeacherMutation } from "../../store/teacher/teacherApi";
+import { useAddStudentMutation } from "../../store/student/studentApi";
 
 type FormData = {
   firstName: string;
@@ -66,11 +66,11 @@ const AddTeacher: React.FC = () => {
     resolver: yupResolver(schema),
     mode: "onChange",
   });
-  const [addTeacher, { isLoading }] = useAddTeacherMutation();
+  const [addstudent, { isLoading }] = useAddStudentMutation();
 
   const onSubmit = async (data: FormData) => {
     try {
-      const res = await addTeacher(data).unwrap();
+      const res = await addstudent(data).unwrap();
       console.log(res);
       if (res.status === 201) {
         toast.success(res?.message);

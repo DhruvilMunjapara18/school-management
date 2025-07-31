@@ -58,6 +58,7 @@ export const userApi = createApi({
         method: "GET",
         params: params,
       }),
+      keepUnusedDataFor:0
     }),
 
     deleteUser: builder.mutation({

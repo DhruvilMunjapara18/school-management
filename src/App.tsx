@@ -15,6 +15,15 @@ import EditSubject from "./pages/subject/EditSubject";
 import AddTeacher from "./pages/teacher/AddTeacher";
 import TeacherList from "./pages/teacher/TeacherList";
 import EditTeacher from "./pages/teacher/EditTeacher";
+import AddStudent from "./pages/student/AddStudent";
+import StudentList from "./pages/student/StudentList";
+import EditStudent from "./pages/student/EditStudent";
+import AddClassTeacher from "./pages/class-teacher/AddClassTeache";
+import ClassTeacherList from "./pages/class-teacher/ClassTeacherList";
+import EditClassTeacher from "./pages/class-teacher/EditClassTeacher";
+import AddClassSubject from "./pages/class-subject/AddClassSubject";
+import ClassSubjectList from "./pages/class-subject/ClassSubjectList";
+import EditClassSubject from "./pages/class-subject/EditClassSubject";
 
 function App() {
   return (
@@ -38,12 +47,25 @@ function App() {
               <Route path={`/subject/:id`} element={<EditSubject />} />
 
               {/* teacher */}
-              <Route path="addteacher" element={<AddTeacher/>}/>
-              <Route path="teacherlist" element={<TeacherList/>}/>
-              <Route path={`/teacher/:id`} element={<EditTeacher/>}/>
+              <Route path="addteacher" element={<AddTeacher />} />
+              <Route path="teacherlist" element={<TeacherList />} />
+              <Route path={`/teacher/:id`} element={<EditTeacher />} />
 
+              {/* student */}
+              <Route path="addstudent" element={<AddStudent />} />
+              <Route path="studentlist" element={<StudentList />} />
+              <Route path={`/student/:id`} element={<EditStudent />} />
 
-              
+              {/* class-teacher */}
+              <Route path="addclassteacher" element={<AddClassTeacher/>} />
+              <Route path="classteacherlist" element={<ClassTeacherList/>} />
+              <Route path={`/classteacher/:id`} element={<EditClassTeacher/>} />
+
+             {/* class-subject */}
+              <Route path="addclasssubject" element={<AddClassSubject/>} />
+              <Route path="classsubjectlist" element={<ClassSubjectList/>} />'
+              <Route path={`/classsubject/:id`} element={<EditClassSubject/>} />
+
               {/* users */}
               <Route path="user-details" element={<UserDetails />} />
             </Route>

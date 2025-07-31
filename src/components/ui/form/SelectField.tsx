@@ -2,8 +2,8 @@ import React from 'react';
 import Select from 'react-select';
 
 interface OptionType {
-  label: string;
-  value: string;
+  label: string | number;
+  value: string | number;
 }
 
 interface SelectFieldProps {

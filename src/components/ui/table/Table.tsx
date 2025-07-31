@@ -1,6 +1,7 @@
 import React from "react";
 import moment from "moment";
 import { Images } from "../../../assets";
+import Pagination from "./Pagination";
 
 interface ProductTableProps {
   data: any[];
@@ -24,7 +25,11 @@ const Table: React.FC<ProductTableProps> = ({
       : value;
   };
 
-  const headerKeys = data.length > 0 ? Object.keys(data[0]) : fallBackHeader;
+  const excludedKeys = ["profilePicture", "dob", "phoneNumber", "role"];
+
+const headerKeys = (data.length > 0 ? Object.keys(data[0]) : fallBackHeader).filter(
+  (key) => !excludedKeys.includes(key)
+);
 
   return (
     <div className="border border-[#F0F1F3] rounded-md max-h-[456px] overflow-y-auto">

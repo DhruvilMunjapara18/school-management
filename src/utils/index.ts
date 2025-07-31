@@ -6,3 +6,5 @@ export const classListHeader = [
   "createdAt",
 ];
 export const subjectListHeader = ["id", "name", "code", "status", "createdAt"];
+
+export const userHeader = ["id", "firstName", "lastName", "email", "gender", "dob", "phoneNumber", "role", "status", "createdAt" ]

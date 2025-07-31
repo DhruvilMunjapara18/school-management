@@ -2,6 +2,7 @@ import { createApi } from "@reduxjs/toolkit/query/react";
 import { authBaseQuery } from "../fetchBaseQueryFunction";
 
 export interface TeacherRequest {
+   
   firstName: string;
   lastName: string;
   email: string;
@@ -21,9 +22,10 @@ export const createTeacherApi = createApi({
                  url: "/user/teacher",
                  method: "POST",
                  body: Credential
-            })
-         })
-     })
+            }),
+         }),
+       
+     }),
 })
 
 

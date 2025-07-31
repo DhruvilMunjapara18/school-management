@@ -171,7 +171,7 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
 
                     <li>
                       <NavLink
-                        to="/addteacher"
+                        to="/teacherlist"
                         className={({ isActive }) =>
                           `flex items-center gap-2 text-[14px] py-[10px] rounded-md ${
                             sidebarOpen ? "px-3" : "px-4"
@@ -184,7 +184,7 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
                       >
                         <img
                           src={
-                            location.pathname.startsWith("/addteacher")
+                            location.pathname.startsWith("/teacherlist")
                               ? Images.teacher_white
                               : Images.teacher_black
                           }
@@ -192,7 +192,7 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
                           height={18}
                           width={18}
                         />
-                        {sidebarOpen && "Class Teacher"}
+                        {sidebarOpen && " Teacher"}
                       </NavLink>
                     </li>
 

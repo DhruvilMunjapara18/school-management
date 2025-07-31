@@ -74,7 +74,7 @@ const AddTeacher: React.FC = () => {
       console.log(res);
       if (res.status === 201) {
         toast.success(res?.message);
-        navigate("/dashboard");
+        navigate("/teacherlist");
       } else {
         toast.error(res?.error);
       }
@@ -111,7 +111,7 @@ const AddTeacher: React.FC = () => {
   return (
     <div className="px-6 pt-6 h-screen bg-[#F9F9FC]">
       <div>
-        <h1 className="text-[24px] font-[500] text-[#333843]">Add Subject</h1>
+        <h1 className="text-[24px] font-[500] text-[#333843]">Add Teacher</h1>
         <div className="breadcrumb flex gap-2">
           <Link
             to="/dashboard"
@@ -120,6 +120,13 @@ const AddTeacher: React.FC = () => {
             Dashboard
           </Link>
           <img src={Images.right_arrow} alt="right arrow" />
+           <Link
+            to="/addsubject"
+            className="text-[14px] text-[#5C59E8] font-[500]"
+          >
+            Teacher List
+          </Link>
+           <img src={Images.right_arrow} alt="right arrow" />   
           <Link
             to="/addsubject"
             className="text-[14px] text-[#5C59E8] font-[500]"

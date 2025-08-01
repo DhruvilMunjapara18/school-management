@@ -8,7 +8,7 @@ import * as yup from "yup";
 import type React from "react";
 import { toast } from "react-toastify";
 import RadioButton from "../../components/ui/form/RadioButton";
-import { useAddStudentMutation } from "../../store/student/studentApi";
+import { useAddTeacherMutation } from "../../store/teacher/teacherApi";
 
 type FormData = {
   firstName: string;
@@ -45,9 +45,9 @@ const schema = yup.object().shape({
   gender: yup.string().trim().required("Gender is required."),
   dob: yup.string().required("DOB is required."),
   phoneNumber: yup
-    .string()
-    .required("Phone number is required.")
-    .matches(/^\+[0-9]{10,14}$/, "Mobile number should be with country code"),
+  .string()
+  .required("Phone number is required.")
+  .matches(/^[0-9]{10}$/, "Phone number must be exactly 10 digits."),
 });
 
 const genderOptions = [
@@ -66,11 +66,11 @@ const AddTeacher: React.FC = () => {
     resolver: yupResolver(schema),
     mode: "onChange",
   });
-  const [addstudent, { isLoading }] = useAddStudentMutation();
+  const [addTeacher, { isLoading }] = useAddTeacherMutation();
 
   const onSubmit = async (data: FormData) => {
     try {
-      const res = await addstudent(data).unwrap();
+      const res = await addTeacher(data).unwrap();
       console.log(res);
       if (res.status === 201) {
         toast.success(res?.message);

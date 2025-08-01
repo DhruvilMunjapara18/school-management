@@ -74,7 +74,7 @@ const AddClassSubject: React.FC = () => {
   };
 
   return (
-    <div className="px-6 pt-6 h-screen bg-[#F9F9FC]">
+    <div className="px-6 pt-6  bg-[#F9F9FC]">
       <div>
         <h1 className="text-[24px] font-[500] text-[#333843]">
           Add Class Subject

@@ -23,8 +23,7 @@ export const createTeacherApi = createApi({
                  method: "POST",
                  body: Credential
             }),
-         }),
-       
+         }),       
      }),
 })
 

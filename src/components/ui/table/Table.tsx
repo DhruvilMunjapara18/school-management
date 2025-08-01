@@ -5,10 +5,19 @@ import Pagination from "./Pagination";
 
 interface ProductTableProps {
   data: any[];
-  onDelete: (id: string) => void;
-  onEdit: (id: string) => void;
+  onDelete: (id: string | number) => void;
+  onEdit: (id: string | number) => void;
   isLoading: boolean;
   fallBackHeader: string[];
+
+  // Pagination Props
+  currentPage: number;
+  totalPages: number;
+  pageSize: number;
+  totalItems: number;
+  onPageChange: (page: number) => void;
+  hasNextPage: boolean;
+  hasPreviousPage: boolean;
 }
 
 const Table: React.FC<ProductTableProps> = ({
@@ -17,22 +26,27 @@ const Table: React.FC<ProductTableProps> = ({
   onEdit,
   fallBackHeader,
   isLoading,
+  currentPage,
+  totalPages,
+  pageSize,
+  totalItems,
+  onPageChange,
+  hasNextPage,
+  hasPreviousPage,
 }) => {
-  const formatDate = (value: any) => {
-    return typeof value === "string" &&
-      moment(value, moment.ISO_8601, true).isValid()
-      ? moment(value).format("DD-MM-YY")
-      : value;
+  const formatDate = (value: any): string => {
+    const date = moment(value);
+    return date.isValid() ? date.format("DD-MM-YY") : "";
   };
 
   const excludedKeys = ["profilePicture", "dob", "phoneNumber", "role"];
 
-const headerKeys = (data.length > 0 ? Object.keys(data[0]) : fallBackHeader).filter(
-  (key) => !excludedKeys.includes(key)
-);
+  const headerKeys = (
+    data.length > 0 ? Object.keys(data[0]) : fallBackHeader
+  ).filter((key) => !excludedKeys.includes(key));
 
   return (
-    <div className="border border-[#F0F1F3] rounded-md max-h-[456px] overflow-y-auto">
+    <div className="border border-[#F0F1F3] rounded-md  overflow-y-auto">
       <table className="w-full text-sm">
         <thead className="bg-[#F9F9FC] text-[#667085] sticky top-0 z-10">
           <tr>
@@ -88,13 +102,12 @@ const headerKeys = (data.length > 0 ? Object.keys(data[0]) : fallBackHeader).fil
                     );
                   }
 
-                  const displayValue = formatDate(value);
                   return (
                     <td
                       key={key}
                       className="px-[22px] py-[30px] text-[#667085] font-[600] text-[14px]"
                     >
-                      {displayValue}
+                      {key === "createdAt" ? formatDate(value) : value}
                     </td>
                   );
                 })}
@@ -106,14 +119,14 @@ const headerKeys = (data.length > 0 ? Object.keys(data[0]) : fallBackHeader).fil
                       className="w-[17px] h-[11px] cursor-pointer"
                     />
                   </button>
-                  <button onClick={() => onEdit(item.id)}>
+                  <button onClick={() => onEdit(item.id || item._id)}>
                     <img
                       src={Images.edit_icon}
                       alt="edit"
                       className="w-[15px] h-[15px] cursor-pointer"
                     />
                   </button>
-                  <button onClick={() => onDelete(item.id)}>
+                  <button onClick={() => onDelete(item.id || item._id)}>
                     <img
                       src={Images.delete_icon}
                       alt="delete"
@@ -126,6 +139,21 @@ const headerKeys = (data.length > 0 ? Object.keys(data[0]) : fallBackHeader).fil
           )}
         </tbody>
       </table>
+
+      {/* Pagination */}
+      {!isLoading && data.length > 0  && (
+        <div className="border-t border-[#F0F1F3] w-full">
+          <Pagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            onPageChange={onPageChange}
+            pageSize={pageSize}
+            totalItems={totalItems}
+            hasNextPage={hasNextPage}
+            hasPreviousPage={hasPreviousPage}
+          />
+        </div>
+      )}
     </div>
   );
 };

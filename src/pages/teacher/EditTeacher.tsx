@@ -31,10 +31,10 @@ const schema = yup.object().shape({
  
   gender: yup.string().trim().required("Gender is required."),
   dob: yup.string().required("DOB is required."),
-  phoneNumber: yup
-    .string()
-    .required("Phone number is required.")
-    .matches(/^\+[0-9]{10,14}$/, "Mobile number should be with country code"),
+ phoneNumber: yup
+  .string()
+  .required("Phone number is required.")
+  .matches(/^[0-9]{10}$/, "Phone number must be exactly 10 digits."),
 });
 
 const genderOptions = [

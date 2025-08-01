@@ -17,9 +17,25 @@ export const createClassSubjectApi = createApi({
                  url: "/class-subject",
                  method: "POST",
                  body: Credential
-             })
+             }),
           }),
+
+          
+
+          editClassSubject: builder.mutation({
+              query: ({id, ...body})=>({
+                 url: `/class-subject/${id}`,
+                 body,
+              })
+          }),
+
+          deleteClassSubject: builder.mutation({
+             query: (id)=>({
+                 url: `/class-subject/${id}`,
+                 method:"DELETE",
+             })
+          })
     })
 })
 
-export const {useAddClassSubjectMutation} = createClassSubjectApi;
+export const {useAddClassSubjectMutation, useEditClassSubjectMutation, useDeleteClassSubjectMutation} = createClassSubjectApi;

@@ -29,7 +29,7 @@ const EditClassSubject: React.FC = () => {
   const { data: classData } = useGetClassListQuery({page:1});
 
   const [addClassSubject, { isLoading }] = useAddClassSubjectMutation();
-
+ 
 
   const classOptions =
     classData?.data?.items?.map((cls: any) => ({

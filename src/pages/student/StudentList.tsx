@@ -5,11 +5,12 @@ import InputField from "../../components/ui/form/InputField";
 import Table from "../../components/ui/table/Table";
 import Swal from "sweetalert2";
 import React, { useState } from "react";
-import Pagination from "../../components/ui/table/Pagination";
 import useDebounce from "../../components/hook/useDebounce";
-
 import { userHeader } from "../../utils";
-import { useDeleteUserMutation, useGetUserQuery } from "../../store/user/userApi";
+import {
+  useDeleteUserMutation,
+  useGetUserQuery,
+} from "../../store/user/userApi";
 
 const StudentList = () => {
   const navigate = useNavigate();
@@ -21,21 +22,19 @@ const StudentList = () => {
   const { data, isLoading, refetch, isFetching } = useGetUserQuery({
     page: currentPage,
     search: debounceSearchText,
+    role: "student",
+    limit: 10
+  
   });
 
   const [deleteUser] = useDeleteUserMutation();
 
-  
-  const classItem = data?.data?.items?.filter(
-    (user: any) => user.role === "student"
-  ) || [];
-  console.log(classItem);
-  
-
+  const classItem = data?.data?.items || [];
   const paginationItem = data?.data?.meta || null;
   const totalItems = paginationItem?.total || 0;
   const itemsPerPage = paginationItem?.limit || 0;
   const totalPages = paginationItem?.totalPages || 0;
+
 
   const handleDelete = (id: number | string) => {
     Swal.fire({
@@ -65,7 +64,7 @@ const StudentList = () => {
     setCurrentPage(1);
   };
 
-  const handleEdit = (id: string) => {
+  const handleEdit = (id: string | number) => {
     navigate(`/student/${id}`);
   };
 
@@ -81,15 +80,22 @@ const StudentList = () => {
         {/* Breadcrumb  */}
         <div className="flex justify-between items-center">
           <div className="breadcrumb flex items-center gap-2">
-            <Link to="/dashboard" className="text-[14px] text-[#5C59E8] font-[500]">
+            <Link
+              to="/dashboard"
+              className="text-[14px] text-[#5C59E8] font-[500]"
+            >
               Dashboard
             </Link>
-            <img src={Images.right_arrow} alt="arrow" className="w-[6px] h-[10px]" />
+            <img
+              src={Images.right_arrow}
+              alt="arrow"
+              className="w-[6px] h-[10px]"
+            />
             <span className="text-[14px] text-[#5C59E8] font-[500]">
               Student List
             </span>
           </div>
-          <Link to="/addteacher">
+          <Link to="/addstudent">
             <Button variant="primary" icon={Images.add_icon}>
               Add Student
             </Button>
@@ -124,22 +130,14 @@ const StudentList = () => {
             onEdit={handleEdit}
             isLoading={isLoading || isFetching}
             fallBackHeader={userHeader}
+            currentPage={currentPage}
+            totalPages={totalPages}
+            onPageChange={handlePageChange}
+            pageSize={itemsPerPage}
+            totalItems={totalItems}
+            hasNextPage={paginationItem?.hasNextPage || false}
+            hasPreviousPage={paginationItem?.hasPreviousPage || false}
           />
-
-          {/* Pagination */}
-          {/* {!isLoading && classItem.length > 0 && totalItems > itemsPerPage && (
-            <div className="border-t border-[#F0F1F3] w-full">
-              <Pagination
-                currentPage={currentPage}
-                totalPages={totalPages}
-                onPageChange={handlePageChange}
-                pageSize={itemsPerPage}
-                totalItems={totalItems}
-                hasNextPage={paginationItem?.hasNextPage || false}
-                hasPreviousPage={paginationItem?.hasPreviousPage || false}
-              />
-            </div>
-          )} */}
         </div>
       </div>
     </div>

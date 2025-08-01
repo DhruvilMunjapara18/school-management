@@ -10,6 +10,9 @@ export interface StudentRequest {
   gender: string;
   dob: string;
   phoneNumber: string;
+  admissionNo: string;
+  address:string;
+  parentName: string;
 }
 
 

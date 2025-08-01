@@ -9,7 +9,6 @@ import {
   useGetClassListQuery,
 } from "../../store/class/classApi";
 import { useState } from "react";
-import Pagination from "../../components/ui/table/Pagination";
 import useDebounce from "../../components/hook/useDebounce";
 import { classListHeader } from "../../utils";
 
@@ -23,13 +22,14 @@ const ClassList = () => {
   const { data, isLoading, refetch, isFetching } = useGetClassListQuery({
     page: currentPage,
     search: debounceSearchText,
+    limit:10
   });
   const [deleteClass] = useDeleteClassMutation();
 
   const classItem = data?.data?.items || [];
   const paginationItem = data?.data?.meta || null;
   const totalItems = paginationItem?.total || 0;
-  const itemsPerPage = paginationItem?.limit || 0;
+  const itemsPerPage = paginationItem?.limit || 10;
   const totalPages = paginationItem?.totalPages || 0;
 
   const handleDelete = (id: number | string) => {
@@ -59,7 +59,7 @@ const ClassList = () => {
     setSearchText(trimValue);
     setCurrentPage(1);
   };
-  const handleEdit = (id: string) => {
+  const handleEdit = (id: string | number) => {
     navigate(`/class/${id}`);
   };
 
@@ -68,7 +68,7 @@ const ClassList = () => {
   };
 
   return (
-    <div className="bg-[#F9F9FC] h-screen ">
+    <div className="bg-[#F9F9FC] ">
       <div className="px-6 pt-8">
         <h1 className="text-[24px] font-[500] text-[#333843]">Class</h1>
         {/* Breadcrumb  */}
@@ -127,22 +127,14 @@ const ClassList = () => {
             onEdit={handleEdit}
             isLoading={isLoading || isFetching}
             fallBackHeader={classListHeader}
+            currentPage={currentPage}
+            totalPages={totalPages}
+            onPageChange={handlePageChange}
+            pageSize={itemsPerPage ?? 10}
+            totalItems={totalItems}
+            hasNextPage={paginationItem?.hasNextPage || false}
+            hasPreviousPage={paginationItem?.hasPreviousPage || false}
           />
-
-          {/* Pagination */}
-          {!isLoading && classItem.length > 0 && totalItems > itemsPerPage && (
-            <div className=" border-t border-[#F0F1F3] w-full">
-              <Pagination
-                currentPage={currentPage}
-                totalPages={totalPages}
-                onPageChange={handlePageChange}
-                pageSize={itemsPerPage}
-                totalItems={totalItems}
-                hasNextPage={paginationItem?.hasNextPage || false}
-                hasPreviousPage={paginationItem?.hasNextPage || false}
-              />
-            </div>
-          )}
         </div>
       </div>
     </div>

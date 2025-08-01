@@ -5,11 +5,12 @@ import InputField from "../../components/ui/form/InputField";
 import Table from "../../components/ui/table/Table";
 import Swal from "sweetalert2";
 import React, { useState } from "react";
-import Pagination from "../../components/ui/table/Pagination";
 import useDebounce from "../../components/hook/useDebounce";
-
-import { userHeader } from "../../utils";
-import { useDeleteUserMutation, useGetUserQuery } from "../../store/user/userApi";
+import { classTeacherHeader} from "../../utils";
+import {
+  useDeleteClassTeacherMutation,
+  useGetClassTeacherQuery,
+} from "../../store/class-teacher/classTeacherApi";
 
 const ClassTeacherList = () => {
   const navigate = useNavigate();
@@ -18,23 +19,18 @@ const ClassTeacherList = () => {
 
   const debounceSearchText = useDebounce(searchText, 500);
 
-  const { data, isLoading, refetch, isFetching } = useGetUserQuery({
+  const { data, isLoading, refetch, isFetching } = useGetClassTeacherQuery({
     page: currentPage,
     search: debounceSearchText,
+    limit: 10,
   });
 
-  const [deleteUser] = useDeleteUserMutation();
+  const [deletClassTeacher] = useDeleteClassTeacherMutation();
 
-  
-  const classItem = data?.data?.items?.filter(
-    (user: any) => user.role === "student"
-  ) || [];
-  console.log(classItem);
-  
-
+  const classItem = data?.data?.items || [];
   const paginationItem = data?.data?.meta || null;
   const totalItems = paginationItem?.total || 0;
-  const itemsPerPage = paginationItem?.limit || 0;
+  const itemsPerPage = paginationItem?.limit || 10;
   const totalPages = paginationItem?.totalPages || 0;
 
   const handleDelete = (id: number | string) => {
@@ -49,7 +45,7 @@ const ClassTeacherList = () => {
     }).then(async (result) => {
       if (result.isConfirmed) {
         try {
-          await deleteUser(id).unwrap();
+          await deletClassTeacher(id).unwrap();
           Swal.fire("Deleted!", "The teacher has been deleted.", "success");
           refetch();
         } catch (error) {
@@ -65,8 +61,8 @@ const ClassTeacherList = () => {
     setCurrentPage(1);
   };
 
-  const handleEdit = (id: string) => {
-    navigate(`/student/${id}`);
+  const handleEdit = (id: string | number) => {
+    navigate(`/classteacher/${id}`);
   };
 
   const handlePageChange = (page: number) => {
@@ -74,24 +70,33 @@ const ClassTeacherList = () => {
   };
 
   return (
-    <div className="bg-[#F9F9FC] min-h-screen">
+    <div className="bg-[#F9F9FC]">
       <div className="px-6 pt-8">
-        <h1 className="text-[24px] font-[500] text-[#333843]">Student List</h1>
+        <h1 className="text-[24px] font-[500] text-[#333843]">
+          Class Teacher List
+        </h1>
 
         {/* Breadcrumb  */}
         <div className="flex justify-between items-center">
           <div className="breadcrumb flex items-center gap-2">
-            <Link to="/dashboard" className="text-[14px] text-[#5C59E8] font-[500]">
+            <Link
+              to="/dashboard"
+              className="text-[14px] text-[#5C59E8] font-[500]"
+            >
               Dashboard
             </Link>
-            <img src={Images.right_arrow} alt="arrow" className="w-[6px] h-[10px]" />
+            <img
+              src={Images.right_arrow}
+              alt="arrow"
+              className="w-[6px] h-[10px]"
+            />
             <span className="text-[14px] text-[#5C59E8] font-[500]">
-              Student List
+              Class Teacher List
             </span>
           </div>
-          <Link to="/addteacher">
+          <Link to="/addclassteacher">
             <Button variant="primary" icon={Images.add_icon}>
-              Add Student
+              Add Class Teacher
             </Button>
           </Link>
         </div>
@@ -100,7 +105,7 @@ const ClassTeacherList = () => {
         <div className="pt-6 flex justify-between items-center">
           <InputField
             type="text"
-            placeholder="Search Student..."
+            placeholder="Search class teacher..."
             name="search"
             icon={Images.search_icon}
             value={searchText}
@@ -117,30 +122,22 @@ const ClassTeacherList = () => {
         </div>
 
         {/* Table */}
-        {/* <div className="mt-6 border border-[#F0F1F3] rounded-md overflow-hidden">
+        <div className="mt-6 border border-[#F0F1F3] rounded-md overflow-hidden">
           <Table
             data={classItem}
             onDelete={handleDelete}
             onEdit={handleEdit}
             isLoading={isLoading || isFetching}
-            fallBackHeader={userHeader}
-          /> */}
-
-          {/* Pagination */}
-          {/* {!isLoading && classItem.length > 0 && totalItems > itemsPerPage && (
-            <div className="border-t border-[#F0F1F3] w-full">
-              <Pagination
-                currentPage={currentPage}
-                totalPages={totalPages}
-                onPageChange={handlePageChange}
-                pageSize={itemsPerPage}
-                totalItems={totalItems}
-                hasNextPage={paginationItem?.hasNextPage || false}
-                hasPreviousPage={paginationItem?.hasPreviousPage || false}
-              />
-            </div>
-          )} */}
-        {/* </div> */}
+            fallBackHeader={classTeacherHeader}
+            currentPage={currentPage}
+            totalPages={totalPages}
+            onPageChange={handlePageChange}
+            pageSize={itemsPerPage ?? 10}
+            totalItems={totalItems}
+            hasNextPage={paginationItem?.hasNextPage || false}
+            hasPreviousPage={paginationItem?.hasPreviousPage || false}
+          />
+        </div>
       </div>
     </div>
   );

@@ -16,7 +16,6 @@ type FormData = {
   userId: number;
 };
 
-
 const schema = yup.object().shape({
   classId: yup.number().required("Class is required"),
   userId: yup.number().required("Teacher is required"),
@@ -26,18 +25,15 @@ const AddClassTeacher: React.FC = () => {
   const navigate = useNavigate();
 
   const { data: userData } = useGetUserQuery({ page: 1 });
-  const { data: classData } = useGetClassListQuery({page:1});
+  const { data: classData } = useGetClassListQuery({ page: 1 });
 
   const [addClassTeacher, { isLoading }] = useAddClassTeacherMutation();
-
 
   const classOptions =
     classData?.data?.items?.map((cls: any) => ({
       label: cls.name,
       value: Number(cls.id),
     })) || [];
-
-
 
   const teacherOptions =
     userData?.data?.items
@@ -59,8 +55,8 @@ const AddClassTeacher: React.FC = () => {
   const onSubmit = async (data: FormData) => {
     try {
       const res = await addClassTeacher(data).unwrap();
-      console.log(res,"addclassteacher");
-      
+      console.log(res, "addclassteacher");
+
       if (res.status === 201) {
         toast.success(res?.message);
         navigate("/classteacherlist");
@@ -76,7 +72,7 @@ const AddClassTeacher: React.FC = () => {
   };
 
   return (
-    <div className="px-6 pt-6 h-screen bg-[#F9F9FC]">
+    <div className="px-6 pt-6  bg-[#F9F9FC]">
       <div>
         <h1 className="text-[24px] font-[500] text-[#333843]">
           Add Class Teacher
@@ -106,7 +102,10 @@ const AddClassTeacher: React.FC = () => {
         <div className="px-6 py-6 bg-white">
           <form onSubmit={handleSubmit(onSubmit)}>
             <div className="mb-[14px] w-full">
-              <label className="font-medium text-2xl">Teacher Details</label>
+              <label className="font-medium text-2xl">
+                {" "}
+                Class Teacher Details
+              </label>
             </div>
 
             <div className="flex gap-[14px]">

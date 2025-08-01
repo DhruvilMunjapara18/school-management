@@ -5,11 +5,13 @@ import InputField from "../../components/ui/form/InputField";
 import Table from "../../components/ui/table/Table";
 import Swal from "sweetalert2";
 import React, { useState } from "react";
-import Pagination from "../../components/ui/table/Pagination";
 import useDebounce from "../../components/hook/useDebounce";
 
 import { userHeader } from "../../utils";
-import { useDeleteUserMutation, useGetUserQuery } from "../../store/user/userApi";
+import {
+  useDeleteUserMutation,
+  useGetUserQuery,
+} from "../../store/user/userApi";
 
 const ClassSubjectList = () => {
   const navigate = useNavigate();
@@ -25,12 +27,9 @@ const ClassSubjectList = () => {
 
   const [deleteUser] = useDeleteUserMutation();
 
-  
-  const classItem = data?.data?.items?.filter(
-    (user: any) => user.role === "student"
-  ) || [];
+  const classItem =
+    data?.data?.items?.filter((user: any) => user.role === "student") || [];
   console.log(classItem);
-  
 
   const paginationItem = data?.data?.meta || null;
   const totalItems = paginationItem?.total || 0;
@@ -65,8 +64,8 @@ const ClassSubjectList = () => {
     setCurrentPage(1);
   };
 
-  const handleEdit = (id: string) => {
-    navigate(`/student/${id}`);
+  const handleEdit = (id: string | number) => {
+    navigate(`/class-subject/${id}`);
   };
 
   const handlePageChange = (page: number) => {
@@ -74,17 +73,24 @@ const ClassSubjectList = () => {
   };
 
   return (
-    <div className="bg-[#F9F9FC] min-h-screen">
+    <div className="bg-[#F9F9FC] ">
       <div className="px-6 pt-8">
-        <h1 className="text-[24px] font-[500] text-[#333843]">Student List</h1>
+        <h1 className="text-[24px] font-[500] text-[#333843]">Class Subject List</h1>
 
         {/* Breadcrumb  */}
         <div className="flex justify-between items-center">
           <div className="breadcrumb flex items-center gap-2">
-            <Link to="/dashboard" className="text-[14px] text-[#5C59E8] font-[500]">
+            <Link
+              to="/dashboard"
+              className="text-[14px] text-[#5C59E8] font-[500]"
+            >
               Dashboard
             </Link>
-            <img src={Images.right_arrow} alt="arrow" className="w-[6px] h-[10px]" />
+            <img
+              src={Images.right_arrow}
+              alt="arrow"
+              className="w-[6px] h-[10px]"
+            />
             <span className="text-[14px] text-[#5C59E8] font-[500]">
               Class Subject List
             </span>
@@ -100,7 +106,7 @@ const ClassSubjectList = () => {
         <div className="pt-6 flex justify-between items-center">
           <InputField
             type="text"
-            placeholder="Search Student..."
+            placeholder="Search Class Subject..."
             name="search"
             icon={Images.search_icon}
             value={searchText}
@@ -117,30 +123,22 @@ const ClassSubjectList = () => {
         </div>
 
         {/* Table */}
-        {/* <div className="mt-6 border border-[#F0F1F3] rounded-md overflow-hidden">
+        <div className="mt-6 border border-[#F0F1F3] rounded-md overflow-hidden">
           <Table
             data={classItem}
             onDelete={handleDelete}
             onEdit={handleEdit}
             isLoading={isLoading || isFetching}
             fallBackHeader={userHeader}
-          /> */}
-
-          {/* Pagination */}
-          {/* {!isLoading && classItem.length > 0 && totalItems > itemsPerPage && (
-            <div className="border-t border-[#F0F1F3] w-full">
-              <Pagination
-                currentPage={currentPage}
-                totalPages={totalPages}
-                onPageChange={handlePageChange}
-                pageSize={itemsPerPage}
-                totalItems={totalItems}
-                hasNextPage={paginationItem?.hasNextPage || false}
-                hasPreviousPage={paginationItem?.hasPreviousPage || false}
-              />
-            </div>
-          )} */}
-        {/* </div> */}
+            currentPage={currentPage}
+            totalPages={totalPages}
+            onPageChange={handlePageChange}
+            pageSize={itemsPerPage}
+            totalItems={totalItems}
+            hasNextPage={paginationItem?.hasNextPage || false}
+            hasPreviousPage={paginationItem?.hasPreviousPage || false}
+          />
+        </div>
       </div>
     </div>
   );

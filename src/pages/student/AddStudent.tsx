@@ -8,7 +8,6 @@ import * as yup from "yup";
 import type React from "react";
 import { toast } from "react-toastify";
 import RadioButton from "../../components/ui/form/RadioButton";
-import { useAddTeacherMutation } from "../../store/teacher/teacherApi";
 import { useAddStudentMutation } from "../../store/student/studentApi";
 
 type FormData = {
@@ -19,6 +18,9 @@ type FormData = {
   gender: string;
   dob: string;
   phoneNumber: string;
+  admissionNo: string;
+  address: string;
+  parentName: string;
 };
 const schema = yup.object().shape({
   firstName: yup
@@ -48,7 +50,10 @@ const schema = yup.object().shape({
   phoneNumber: yup
     .string()
     .required("Phone number is required.")
-    .matches(/^\+[0-9]{10,14}$/, "Mobile number should be with country code"),
+    .matches(/^[0-9]{10}$/, "Phone number must be exactly 10 digits."),
+  admissionNo: yup.string().required("admissionNo is required"),
+  address: yup.string().required("address  is required"),
+  parentName: yup.string().required("parentsName is required"),
 });
 
 const genderOptions = [
@@ -121,13 +126,13 @@ const AddStudent: React.FC = () => {
             Dashboard
           </Link>
           <img src={Images.right_arrow} alt="right arrow" />
-           <Link
+          <Link
             to="/addsubject"
             className="text-[14px] text-[#5C59E8] font-[500]"
           >
             Student List
           </Link>
-           <img src={Images.right_arrow} alt="right arrow" />   
+          <img src={Images.right_arrow} alt="right arrow" />
           <Link
             to="/addsubject"
             className="text-[14px] text-[#5C59E8] font-[500]"
@@ -140,7 +145,7 @@ const AddStudent: React.FC = () => {
         <div className="px-6 py-6 bg-white">
           <form onSubmit={handleSubmit(onSubmit)}>
             <div className="mb-[14px] w-full">
-              <label className="font-medium text-2xl">Teacher Details</label>
+              <label className="font-medium text-2xl">Student Details</label>
             </div>
             <div className="flex gap-[14px]">
               {/* first name */}
@@ -301,8 +306,85 @@ const AddStudent: React.FC = () => {
                 </div>
               </div>
             </div>
-            {/* gender */}
-            <div className="flex">
+
+            {/* addmission */}
+            <div className="flex gap-[14px]">
+              <div className="w-1/2">
+                <div className="pb-[14px]">
+                  <label
+                    className={`pb-1 font-medium ${
+                      errors.admissionNo ? "text-red-500" : "text-[#4D5464]"
+                    }`}
+                  >
+                    AddmissionNo*
+                  </label>
+                  <InputField
+                    {...register("admissionNo")}
+                    type="tel"
+                    placeholder="Enter addmissionNo"
+                  />
+                  {errors.admissionNo && (
+                    <p className="text-red-500 text-sm">
+                      {errors.admissionNo.message}
+                    </p>
+                  )}
+                </div>
+              </div>
+              {/* address*/}
+              <div className="w-1/2">
+                <div className="pb-[14px]">
+                  <label
+                    className={`pb-1 font-medium ${
+                      errors.address ? "text-red-500" : "text-[#4D5464]"
+                    }`}
+                  >
+                    Address*
+                  </label>
+                  <InputField
+                    {...register("address")}
+                    type="text"
+                    placeholder="Enter address"
+                    name="dob"
+                    onBlur={(e) => {
+                      e.target.value = e.target.value.trim();
+                    }}
+                  />
+                  {errors.address && (
+                    <p className="text-red-500 text-sm">
+                      {errors.address.message}
+                    </p>
+                  )}
+                </div>
+              </div>
+            </div>
+            {/* parentname */}
+            <div className="flex gap-[14px]">
+              <div className="w-1/2">
+                <div className="pb-[14px]">
+                  <label
+                    className={`pb-1 font-medium ${
+                      errors.parentName ? "text-red-500" : "text-[#4D5464]"
+                    }`}
+                  >
+                    ParentName*
+                  </label>
+                  <InputField
+                    {...register("address")}
+                    type="text"
+                    placeholder="Enter parentName"
+                    name="dob"
+                    onBlur={(e) => {
+                      e.target.value = e.target.value.trim();
+                    }}
+                  />
+                  {errors.parentName && (
+                    <p className="text-red-500 text-sm">
+                      {errors.parentName.message}
+                    </p>
+                  )}
+                </div>
+              </div>
+              {/* gender */}
               <div className="w-1/2">
                 <div className="pb-[14px]">
                   <label

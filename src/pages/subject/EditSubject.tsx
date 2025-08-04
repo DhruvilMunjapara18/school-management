@@ -34,15 +34,15 @@ const EditSubject: React.FC = () => {
     resolver: yupResolver(schema),
     mode: "onChange",
   });
-  const { data: classData, isLoading } = useGetSingleSubjectQuery(String(id));
+  const { data: subjectData, isLoading } = useGetSingleSubjectQuery(String(id));
   const [editSubject, { isLoading: isUpdating }] = useEditSubjectMutation();
 
   useEffect(() => {
-    if (classData?.data) {
-      setValue("name", classData?.data?.name);
-      setValue("code", classData?.data?.code);
+    if (subjectData?.data) {
+      setValue("name", subjectData?.data?.name);
+      setValue("code", subjectData?.data?.code);
     }
-  }, [classData, setValue]);
+  }, [subjectData, setValue]);
 
   const onSubmit = async (formData: FormData) => {
     try {
@@ -65,6 +65,17 @@ const EditSubject: React.FC = () => {
       );
     }
   };
+
+   if (isLoading || !subjectData?.data) {
+    return (
+      <div className="flex  items-center justify-center h-40">
+        <div className="flex flex-row  gap-2 items-center">
+          <div className="w-6 h-6 border-2  border-gray-500 border-t-transparent rounded-full animate-spin"></div>
+          <p className="mt-2 text-sm text-gray-500">Loading...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="px-6 pt-6 h-screen bg-[#F9F9FC]">

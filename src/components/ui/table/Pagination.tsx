@@ -36,7 +36,7 @@ const Pagination: React.FC<PaginationProps> = ({
   const endIndex = Math.min(startIndex + pageSize - 1, totalItems);
 
   return (
-    <div className="flex   justify-between items-center space-y-2 px-[22px] py-[22px]   bg-[#ffffff] border-[#F0F1F3] ">
+    <div className="flex justify-between items-center gap-2 px-[22px] py-[22px]   bg-[#ffffff] border-[#F0F1F3] ">
       <div className="flex justify-center items-center">
         <p className="text-sm text-gray-600">
           Showing <span className="font-medium">{startIndex}</span> -{" "}

@@ -90,9 +90,15 @@ const EditClassTeacher: React.FC = () => {
 
 
   if (isLoading || !classTeacherData?.data) {
-    return <p className="p-6 text-gray-500">Loading ...</p>;
+    return (
+      <div className="flex  items-center justify-center h-40">
+        <div className="flex flex-row  gap-2 items-center">
+          <div className="w-6 h-6 border-2  border-gray-500 border-t-transparent rounded-full animate-spin"></div>
+          <p className="mt-2 text-sm text-gray-500">Loading...</p>
+        </div>
+      </div>
+    );
   }
-
   return (
     <div className="px-6 pt-6 h-screen bg-[#F9F9FC]">
       <div>

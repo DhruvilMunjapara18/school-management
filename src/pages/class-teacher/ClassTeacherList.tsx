@@ -28,11 +28,7 @@ const ClassTeacherList = () => {
   const [deletClassTeacher] = useDeleteClassTeacherMutation();
 
   const classItem = data?.data?.items || [];
-  const paginationItem = data?.data?.meta || null;
-  const totalItems = paginationItem?.total || 0;
-  const itemsPerPage = paginationItem?.limit || 10;
-  const totalPages = paginationItem?.totalPages || 0;
-
+  
   const handleDelete = (id: number | string) => {
     Swal.fire({
       title: "Are you sure?",
@@ -68,6 +64,8 @@ const ClassTeacherList = () => {
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
   };
+
+  
 
   return (
     <div className="bg-[#F9F9FC]">
@@ -130,12 +128,12 @@ const ClassTeacherList = () => {
             isLoading={isLoading || isFetching}
             fallBackHeader={classTeacherHeader}
             currentPage={currentPage}
-            totalPages={totalPages}
+            totalPages={data?.data?.meta?.totalPages || 0}
             onPageChange={handlePageChange}
-            pageSize={itemsPerPage ?? 10}
-            totalItems={totalItems}
-            hasNextPage={paginationItem?.hasNextPage || false}
-            hasPreviousPage={paginationItem?.hasPreviousPage || false}
+            pageSize={data?.data?.meta?.limit || 10}
+            totalItems={data?.data?.meta?.total || 0}
+            hasNextPage={data?.data?.meta?.hasNextPage || false}
+            hasPreviousPage={data?.data?.meta?.hasPreviousPage || false}
           />
         </div>
       </div>

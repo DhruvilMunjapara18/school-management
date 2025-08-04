@@ -55,18 +55,18 @@ const EditStudent: React.FC = () => {
     resolver: yupResolver(schema),
     mode: "onChange",
   });
-  const { data: teacherData, isLoading } = useGetSingleUserQuery(String(id));
+  const { data: studentData, isLoading } = useGetSingleUserQuery(String(id));
   const [editUser, { isLoading: isUpdating }] = useEditUserMutation();
 
   useEffect(() => {
-    if (teacherData?.data) {
-      setValue("firstName", teacherData?.data?.firstName);
-      setValue("lastName", teacherData?.data?.lastName);
-      setValue("gender", teacherData?.data?.gender);
-      setValue("dob", teacherData?.data?.dob);
-      setValue("phoneNumber", teacherData?.data?.phoneNumber);
+    if (studentData?.data) {
+      setValue("firstName", studentData?.data?.firstName);
+      setValue("lastName", studentData?.data?.lastName);
+      setValue("gender", studentData?.data?.gender);
+      setValue("dob", studentData?.data?.dob);
+      setValue("phoneNumber", studentData?.data?.phoneNumber);
     }
-  }, [teacherData, setValue]);
+  }, [studentData, setValue]);
 
   const onSubmit = async (formData: FormData) => {
     try {
@@ -106,6 +106,17 @@ const EditStudent: React.FC = () => {
       );
     }
   };
+
+   if (isLoading || !studentData?.data) {
+    return (
+      <div className="flex  items-center justify-center h-40">
+        <div className="flex flex-row  gap-2 items-center">
+          <div className="w-6 h-6 border-2  border-gray-500 border-t-transparent rounded-full animate-spin"></div>
+          <p className="mt-2 text-sm text-gray-500">Loading...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="px-6 pt-6 h-screen bg-[#F9F9FC]">

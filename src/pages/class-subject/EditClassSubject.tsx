@@ -16,7 +16,6 @@ type FormData = {
   subjectId: number;
 };
 
-
 const schema = yup.object().shape({
   classId: yup.number().required("Class is required"),
   subjectId: yup.number().required("Subject is required"),
@@ -26,10 +25,9 @@ const EditClassSubject: React.FC = () => {
   const navigate = useNavigate();
 
   const { data: subjectData } = useGetSubjectListQuery({ page: 1 });
-  const { data: classData } = useGetClassListQuery({page:1});
+  const { data: classData } = useGetClassListQuery({ page: 1 });
 
   const [addClassSubject, { isLoading }] = useAddClassSubjectMutation();
- 
 
   const classOptions =
     classData?.data?.items?.map((cls: any) => ({
@@ -37,13 +35,11 @@ const EditClassSubject: React.FC = () => {
       value: cls.id,
     })) || [];
 
-
-
   const subjectOptions =
     subjectData?.data?.items?.map((subject: any) => ({
-        label: `${subject.name} `,
-        value: subject.id,
-      })) || [];
+      label: `${subject.name} `,
+      value: subject.id,
+    })) || [];
 
   const {
     control,
@@ -57,8 +53,8 @@ const EditClassSubject: React.FC = () => {
   const onSubmit = async (data: FormData) => {
     try {
       const res = await addClassSubject(data).unwrap();
-      console.log(res,"addclasstea");
-      
+      console.log(res, "addclasstea");
+
       if (res.status === 201) {
         toast.success(res?.message);
         navigate("/classsubjectlist");
@@ -104,7 +100,9 @@ const EditClassSubject: React.FC = () => {
         <div className="px-6 py-6 bg-white">
           <form onSubmit={handleSubmit(onSubmit)}>
             <div className="mb-[14px] w-full">
-              <label className="font-medium text-2xl">Class Subject Details</label>
+              <label className="font-medium text-2xl">
+                Class Subject Details
+              </label>
             </div>
 
             <div className="flex gap-[14px]">
@@ -142,7 +140,6 @@ const EditClassSubject: React.FC = () => {
                 </div>
               </div>
 
-              {/* Teacher (User ID) Select */}
               <div className="w-1/2">
                 <div className="pb-[14px]">
                   <label

@@ -46,7 +46,7 @@ const Table: React.FC<ProductTableProps> = ({
   ).filter((key) => !excludedKeys.includes(key));
 
   return (
-    <div className="border border-[#F0F1F3] rounded-md  overflow-y-auto">
+    <div className="border border-[#F0F1F3] rounded-md  overflow-x-auto ">
       <table className="w-full text-sm">
         <thead className="bg-[#F9F9FC] text-[#667085] sticky top-0 z-10">
           <tr>
@@ -119,14 +119,14 @@ const Table: React.FC<ProductTableProps> = ({
                       className="w-[17px] h-[11px] cursor-pointer"
                     />
                   </button>
-                  <button onClick={() => onEdit(item.id || item._id)}>
+                  <button onClick={() => onEdit(item.id)}>
                     <img
                       src={Images.edit_icon}
                       alt="edit"
                       className="w-[15px] h-[15px] cursor-pointer"
                     />
                   </button>
-                  <button onClick={() => onDelete(item.id || item._id)}>
+                  <button onClick={() => onDelete(item.id)}>
                     <img
                       src={Images.delete_icon}
                       alt="delete"
@@ -141,8 +141,8 @@ const Table: React.FC<ProductTableProps> = ({
       </table>
 
       {/* Pagination */}
-      {!isLoading && data.length > 0  && (
-        <div className="border-t border-[#F0F1F3] w-full">
+      {!isLoading && data.length > 0 && (
+        <div className="border-t border-[#F0F1F3] ">
           <Pagination
             currentPage={currentPage}
             totalPages={totalPages}

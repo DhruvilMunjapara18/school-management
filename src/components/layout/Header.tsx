@@ -21,7 +21,7 @@ const Header: React.FC<HeaderProps> = ({ toggleicon }) => {
   };
   return (
     <header className="  w-full ">
-      <div className="bg-white px-6 py-4 flex justify-between sticky top-0 z-99 shadow-sm  border-gray-400 ">
+      <div className="bg-white px-6 py-4 flex justify-between sticky top-0 z-999 shadow-sm  border-gray-400 ">
         {/* Left */}
         <div className="cursor-pointer flex items-center" onClick={toggleicon}>
           <img src={Images.humburger} alt="hamburger" className="w-6 h-6" />

@@ -7,9 +7,9 @@ const PrivateLayout: React.FC = () => {
   const [sidebarOpen, setSideBarOpen] = useState<boolean>(true);
   return (
     <>
-      <div className="flex  h-screen">
+      <div className="flex  h-screen ">
         <Sidebar sidebarOpen={sidebarOpen} />
-        <div className="w-full flex flex-col ">
+        <div className="w-full flex flex-col overflow-auto">
           <Header toggleicon={() => setSideBarOpen(!sidebarOpen)} />
           <main className=" flex-1 overflow-y-auto">
             <Outlet />

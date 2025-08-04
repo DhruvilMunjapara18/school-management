@@ -9,6 +9,7 @@ import type React from "react";
 import { toast } from "react-toastify";
 import RadioButton from "../../components/ui/form/RadioButton";
 import { useAddStudentMutation } from "../../store/student/studentApi";
+import TextareaField from "../../components/ui/form/TextAreaField";
 
 type FormData = {
   firstName: string;
@@ -51,9 +52,9 @@ const schema = yup.object().shape({
     .string()
     .required("Phone number is required.")
     .matches(/^[0-9]{10}$/, "Phone number must be exactly 10 digits."),
-  admissionNo: yup.string().required("admissionNo is required"),
-  address: yup.string().required("address  is required"),
-  parentName: yup.string().required("parentsName is required"),
+  admissionNo: yup.string().required("AdmissionNo is required"),
+  address: yup.string().required("Address  is required"),
+  parentName: yup.string().required("ParentsName is required"),
 });
 
 const genderOptions = [
@@ -335,34 +336,6 @@ const AddStudent: React.FC = () => {
                 <div className="pb-[14px]">
                   <label
                     className={`pb-1 font-medium ${
-                      errors.address ? "text-red-500" : "text-[#4D5464]"
-                    }`}
-                  >
-                    Address*
-                  </label>
-                  <InputField
-                    {...register("address")}
-                    type="text"
-                    placeholder="Enter address"
-                    name="dob"
-                    onBlur={(e) => {
-                      e.target.value = e.target.value.trim();
-                    }}
-                  />
-                  {errors.address && (
-                    <p className="text-red-500 text-sm">
-                      {errors.address.message}
-                    </p>
-                  )}
-                </div>
-              </div>
-            </div>
-            {/* parentname */}
-            <div className="flex gap-[14px]">
-              <div className="w-1/2">
-                <div className="pb-[14px]">
-                  <label
-                    className={`pb-1 font-medium ${
                       errors.parentName ? "text-red-500" : "text-[#4D5464]"
                     }`}
                   >
@@ -384,8 +357,32 @@ const AddStudent: React.FC = () => {
                   )}
                 </div>
               </div>
-              {/* gender */}
+            </div>
+            {/* parentname */}
+            <div className="flex gap-[14px]">
               <div className="w-1/2">
+                <div className="pb-[14px]">
+                  <label
+                    className={`pb-1 font-medium ${
+                      errors.address ? "text-red-500" : "text-[#4D5464]"
+                    }`}
+                  >
+                    Address*
+                  </label>
+                  <TextareaField
+                    placeholder="Enter address..."
+                    name="address"
+                    cols={5}
+                  />
+                  {errors.address && (
+                    <p className="text-red-500 text-sm">
+                      {errors.address.message}
+                    </p>
+                  )}
+                </div>
+              </div>
+              {/* gender */}
+              <div className="w-1/2 mt-2">
                 <div className="pb-[14px]">
                   <label
                     className={`pb-1 font-medium ${

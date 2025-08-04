@@ -30,11 +30,6 @@ const StudentList = () => {
   const [deleteUser] = useDeleteUserMutation();
 
   const classItem = data?.data?.items || [];
-  const paginationItem = data?.data?.meta || null;
-  const totalItems = paginationItem?.total || 0;
-  const itemsPerPage = paginationItem?.limit || 0;
-  const totalPages = paginationItem?.totalPages || 0;
-
 
   const handleDelete = (id: number | string) => {
     Swal.fire({
@@ -131,12 +126,12 @@ const StudentList = () => {
             isLoading={isLoading || isFetching}
             fallBackHeader={userHeader}
             currentPage={currentPage}
-            totalPages={totalPages}
+            totalPages={data?.data?.meta?.totalPages || 0}
             onPageChange={handlePageChange}
-            pageSize={itemsPerPage}
-            totalItems={totalItems}
-            hasNextPage={paginationItem?.hasNextPage || false}
-            hasPreviousPage={paginationItem?.hasPreviousPage || false}
+            pageSize={data?.data?.meta?.limit || 10}
+            totalItems={data?.data?.meta?.total || 0}
+            hasNextPage={data?.data?.meta?.hasNextPage || false}
+            hasPreviousPage={data?.data?.meta?.hasPreviousPage || false}
           />
         </div>
       </div>

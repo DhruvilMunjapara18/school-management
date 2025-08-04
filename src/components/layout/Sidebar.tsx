@@ -10,7 +10,7 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
   const location = useLocation();
   return (
     <>
-      <div className="flex flex-row sticky left-0 ">
+      <div className="flex flex-row sticky left-0  z-99">
         <div
           className={`${
             sidebarOpen ? "w-[264px]" : "max-w-[90px] "
@@ -105,11 +105,6 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
                           />
                           {sidebarOpen && "Class"}
                         </div>
-                        {sidebarOpen && (
-                          <span className="bg-[#F04438] w-[19px] h-[19px] rounded-full flex items-center justify-center text-[10px] text-white">
-                            2
-                          </span>
-                        )}
                       </NavLink>
                     </li>
 
@@ -245,7 +240,7 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
                           height={18}
                           width={18}
                         />
-                        {sidebarOpen && "Class-teacher"}
+                        {sidebarOpen && "Class-Teacher"}
                       </NavLink>
                     </li>
                     <li>
@@ -271,7 +266,7 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
                           height={18}
                           width={18}
                         />
-                        {sidebarOpen && "Class-subject"}
+                        {sidebarOpen && "Class-Subject"}
                       </NavLink>
                     </li>
                   </ul>

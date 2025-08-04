@@ -27,7 +27,7 @@ const InputField = React.forwardRef<HTMLInputElement, InputFieldProps>(
     };
 
     return (
-      <div>
+      <div className="focus-within:ring-blue-500">
         {label && (
           <label
             htmlFor={name}
@@ -36,7 +36,7 @@ const InputField = React.forwardRef<HTMLInputElement, InputFieldProps>(
             {label}
           </label>
         )}
-        <div className="flex w-full border py-2 px-2 gap-2 items-center border-gray-300 rounded-md">
+        <div className="flex w-full gap-2 items-center py-2 px-2 border-gray-300  rounded-md border text-sm placeholder:text-gray-400 focus:outline-none   focus-within:border-blue-500 focus:ring-blue-500">
           {icon && <img src={icon} alt="icon" />}
           <input
             ref={ref}
@@ -46,7 +46,7 @@ const InputField = React.forwardRef<HTMLInputElement, InputFieldProps>(
             onBlur={handleBlur}
             onFocus={onFocus}
             placeholder={placeholder}
-            className={`w-full border-0 text-sm placeholder:text-gray-400 focus:outline-none focus:ring-0 ${className}`}
+            className={`w-full  border-0 outline-none  ${className}`}
             {...rest}
           />
         </div>

@@ -24,6 +24,9 @@ import EditClassTeacher from "./pages/class-teacher/EditClassTeacher";
 import AddClassSubject from "./pages/class-subject/AddClassSubject";
 import ClassSubjectList from "./pages/class-subject/ClassSubjectList";
 import EditClassSubject from "./pages/class-subject/EditClassSubject";
+import AddTeacherSubject from "./pages/teacher-subject/AddTeacherSubject";
+import TeacherSubjectList from "./pages/teacher-subject/TeacherSubjectList";
+import EditTeacherSubject from "./pages/teacher-subject/EditTeacherSubject";
 
 function App() {
   return (
@@ -66,10 +69,16 @@ function App() {
               <Route path="classsubjectlist" element={<ClassSubjectList/>} />'
               <Route path={`/classsubject/:id`} element={<EditClassSubject/>} />
 
+              {/* teacher-subject */}
+              <Route path="addteachersubject" element={<AddTeacherSubject/>} />
+              <Route path="teachersubjectlist" element={<TeacherSubjectList/>} />
+              <Route path={`/teachersubject/:id`} element={<EditTeacherSubject/>} />
+
               {/* users */}
               <Route path="user-details" element={<UserDetails />} />
             </Route>
           </Route>
+
         </Routes>
       </Router>
       <ToastContainer

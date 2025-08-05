@@ -7,6 +7,7 @@ import { userApi } from './user/userApi';
 import { createStudentApi } from './student/studentApi';
 import { createClassTeacherApi } from './class-teacher/classTeacherApi';
 import { createClassSubjectApi } from './class-subject/classSubjectApi';
+import { createTeacherSubjectApi } from './teacher-subject/teacherSubjectApi';
 
 export const store = configureStore({
   reducer: {
@@ -18,10 +19,11 @@ export const store = configureStore({
       [userApi.reducerPath]: userApi.reducer,
       [createClassTeacherApi.reducerPath]: createClassTeacherApi.reducer,
       [createClassSubjectApi.reducerPath]: createClassSubjectApi.reducer,
+      [createTeacherSubjectApi.reducerPath]: createTeacherSubjectApi.reducer,
     
   },
   middleware: (getDefaultMiddleware) => 
-    getDefaultMiddleware().concat(authApi.middleware).concat(createClassApi.middleware).concat(createSubjectApi.middleware).concat(createTeacherApi.middleware).concat(userApi.middleware).concat(createStudentApi.middleware).concat(createClassTeacherApi.middleware).concat(createClassSubjectApi.middleware)
+    getDefaultMiddleware().concat(authApi.middleware).concat(createClassApi.middleware).concat(createSubjectApi.middleware).concat(createTeacherApi.middleware).concat(userApi.middleware).concat(createStudentApi.middleware).concat(createClassTeacherApi.middleware).concat(createClassSubjectApi.middleware).concat(createTeacherSubjectApi.middleware)
 })
 
 export type RootState = ReturnType<typeof store.getState>;

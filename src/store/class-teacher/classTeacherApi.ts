@@ -71,7 +71,7 @@ export const createClassTeacherApi = createApi({
      }),
 
     //  edit
-     editClassTeacher: builder.mutation<ClassTeacherListResponse, {id:string} & ClassTeacherRequest>({
+     editClassTeacher: builder.mutation<ClassTeacherResponse, {id:string} & ClassTeacherRequest>({
          query:({id, ...body})=>({
             url: `/class-teacher/${id}`,
             method:"PATCH",

@@ -30,9 +30,12 @@ const EditClassTeacher: React.FC = () => {
 
   const { data: userData } = useGetUserQuery({ page: 1 });
   const { data: classData } = useGetClassListQuery({ page: 1 });
-  const { data: classTeacherData, isLoading } = useGetSingleClassTeacherQuery(String(id));
+  const { data: classTeacherData, isLoading } = useGetSingleClassTeacherQuery(
+    String(id)
+  );
 
-  const [editClassTeacher, { isLoading: isUpdating }] = useEditClassTeacherMutation();
+  const [editClassTeacher, { isLoading: isUpdating }] =
+    useEditClassTeacherMutation();
 
   const {
     control,
@@ -44,18 +47,17 @@ const EditClassTeacher: React.FC = () => {
     mode: "onChange",
   });
 
-
   useEffect(() => {
     if (classTeacherData?.data) {
-      setValue("classId", Number(classTeacherData.data.classId));
-      setValue("userId", Number(classTeacherData.data.userId));
+      setValue("classId", (classTeacherData.data.classId));
+      setValue("userId", (classTeacherData.data.userId));
     }
   }, [classTeacherData, setValue]);
 
   const classOptions =
     classData?.data?.items?.map((cls: any) => ({
       label: cls.name,
-      value: Number(cls.id), 
+      value: Number(cls.id),
     })) || [];
 
   const teacherOptions =
@@ -63,7 +65,7 @@ const EditClassTeacher: React.FC = () => {
       ?.filter((user: any) => user.role === "teacher")
       ?.map((teacher: any) => ({
         label: `${teacher.firstName} ${teacher.lastName}`,
-        value: Number(teacher.id), 
+        value: Number(teacher.id),
       })) || [];
 
   const onSubmit = async (data: FormData) => {
@@ -88,7 +90,6 @@ const EditClassTeacher: React.FC = () => {
     }
   };
 
-
   if (isLoading || !classTeacherData?.data) {
     return (
       <div className="flex  items-center justify-center h-40">
@@ -102,13 +103,27 @@ const EditClassTeacher: React.FC = () => {
   return (
     <div className="px-6 pt-6 h-screen bg-[#F9F9FC]">
       <div>
-        <h1 className="text-[24px] font-[500] text-[#333843]">Edit Class Teacher</h1>
+        <h1 className="text-[24px] font-[500] text-[#333843]">
+          Edit Class Teacher
+        </h1>
         <div className="breadcrumb flex gap-2">
-          <Link to="/dashboard" className="text-[14px] text-[#5C59E8] font-[500]">Dashboard</Link>
+          <Link
+            to="/dashboard"
+            className="text-[14px] text-[#5C59E8] font-[500]"
+          >
+            Dashboard
+          </Link>
           <img src={Images.right_arrow} alt="arrow" />
-          <Link to="/classteacherlist" className="text-[14px] text-[#5C59E8] font-[500]">Class Teacher List</Link>
+          <Link
+            to="/classteacherlist"
+            className="text-[14px] text-[#5C59E8] font-[500]"
+          >
+            Class Teacher List
+          </Link>
           <img src={Images.right_arrow} alt="arrow" />
-          <span className="text-[14px] text-[#5C59E8] font-[500]">Edit Class Teacher</span>
+          <span className="text-[14px] text-[#5C59E8] font-[500]">
+            Edit Class Teacher
+          </span>
         </div>
       </div>
 
@@ -123,7 +138,13 @@ const EditClassTeacher: React.FC = () => {
               {/* Class Dropdown */}
               <div className="w-1/2">
                 <div className="pb-[14px]">
-                  <label className={`pb-1 font-medium ${errors.classId ? "text-red-500" : "text-[#4D5464]"}`}>Class ID*</label>
+                  <label
+                    className={`pb-1 font-medium ${
+                      errors.classId ? "text-red-500" : "text-[#4D5464]"
+                    }`}
+                  >
+                    Class ID*
+                  </label>
                   <Controller
                     name="classId"
                     control={control}
@@ -131,13 +152,19 @@ const EditClassTeacher: React.FC = () => {
                       <SelectField
                         options={classOptions}
                         placeholder="Select Class"
-                        value={classOptions.find((opt) => opt.value === field.value) || null}
+                        value={
+                          classOptions.find(
+                            (opt) => opt.value === field.value
+                          ) || null
+                        }
                         onChange={(selected) => field.onChange(selected?.value)}
                       />
                     )}
                   />
                   {errors.classId && (
-                    <p className="text-red-500 text-sm">{errors.classId.message}</p>
+                    <p className="text-red-500 text-sm">
+                      {errors.classId.message}
+                    </p>
                   )}
                 </div>
               </div>
@@ -145,7 +172,13 @@ const EditClassTeacher: React.FC = () => {
               {/* Teacher Dropdown */}
               <div className="w-1/2">
                 <div className="pb-[14px]">
-                  <label className={`pb-1 font-medium ${errors.userId ? "text-red-500" : "text-[#4D5464]"}`}>Teacher ID*</label>
+                  <label
+                    className={`pb-1 font-medium ${
+                      errors.userId ? "text-red-500" : "text-[#4D5464]"
+                    }`}
+                  >
+                    Teacher ID*
+                  </label>
                   <Controller
                     name="userId"
                     control={control}
@@ -153,19 +186,27 @@ const EditClassTeacher: React.FC = () => {
                       <SelectField
                         options={teacherOptions}
                         placeholder="Select Teacher"
-                        value={teacherOptions.find((opt) => opt.value === field.value) || null}
+                        value={
+                          teacherOptions.find(
+                            (opt) => opt.value === field.value
+                          ) || null
+                        }
                         onChange={(selected) => field.onChange(selected?.value)}
                       />
                     )}
                   />
                   {errors.userId && (
-                    <p className="text-red-500 text-sm">{errors.userId.message}</p>
+                    <p className="text-red-500 text-sm">
+                      {errors.userId.message}
+                    </p>
                   )}
                 </div>
               </div>
             </div>
 
             {/* Buttons */}
+           
+           
             <div className="flex justify-end items-center mt-[29px] gap-[14px]">
               <Link to="/classteacherlist">
                 <Button

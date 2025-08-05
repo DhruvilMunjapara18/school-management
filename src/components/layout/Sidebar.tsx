@@ -245,7 +245,7 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
                     </li>
                     <li>
                       <NavLink
-                        to="/addclasssubject"
+                        to="/classsubjectlist"
                         className={({ isActive }) =>
                           `flex items-center gap-2 text-[14px] py-[10px] rounded-md ${
                             sidebarOpen ? "px-3" : "px-4"
@@ -258,7 +258,7 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
                       >
                         <img
                           src={
-                            location.pathname.startsWith("/addclasssubject")
+                            location.pathname.startsWith("/classsubjectlist")
                               ? Images.subject_white
                               : Images.subject_gray
                           }
@@ -267,6 +267,32 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
                           width={18}
                         />
                         {sidebarOpen && "Class-Subject"}
+                      </NavLink>
+                    </li>
+                     <li>
+                      <NavLink
+                        to="/classsubjectlist"
+                        className={({ isActive }) =>
+                          `flex items-center gap-2 text-[14px] py-[10px] rounded-md ${
+                            sidebarOpen ? "px-3" : "px-4"
+                          } ${
+                            isActive
+                              ? "bg-[#5C59E8] text-white"
+                              : "bg-[#F9f9FC] text-[#667085] "
+                          }`
+                        }
+                      >
+                        <img
+                          src={
+                            location.pathname.startsWith("/classsubjectlist")
+                              ? Images.subject_white
+                              : Images.subject_gray
+                          }
+                          alt="analytics_logo"
+                          height={18}
+                          width={18}
+                        />
+                        {sidebarOpen && "Teacher-Subject"}
                       </NavLink>
                     </li>
                   </ul>

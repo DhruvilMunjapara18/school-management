@@ -38,10 +38,9 @@ const AddClassSubject: React.FC = () => {
     })) || [];
 
 
-
   const subjectOptions =
     subjectData?.data?.items?.map((subject: any) => ({
-        label: `${subject.name} `,
+        label: subject.name,
         value: Number(subject.id),
       })) || [];
 
@@ -179,7 +178,7 @@ const AddClassSubject: React.FC = () => {
 
             {/* Buttons */}
             <div className="flex justify-end items-center mt-[29px] gap-[14px]">
-              <Link to="/classteacherlist">
+              <Link to="/classsubjectlist">
                 <Button
                   className="bg-[#858D9D]"
                   variant="secondary"

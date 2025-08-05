@@ -11,3 +11,5 @@ export const userHeader = ["id", "firstName", "lastName", "email", "gender", "do
 
 
 export const classTeacherHeader = ["id", "classId", "UserId", "className", "academicYear", "firstName", "lastName", "status", "createdAt"]
+
+export const classSubjectHeader = ["id", "classId", "subjectIs", "className", "academicYear", "subjectName", "subjectCode", "stattus", "createdAt"]

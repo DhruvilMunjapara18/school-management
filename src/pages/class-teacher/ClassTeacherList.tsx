@@ -6,7 +6,7 @@ import Table from "../../components/ui/table/Table";
 import Swal from "sweetalert2";
 import React, { useState } from "react";
 import useDebounce from "../../components/hook/useDebounce";
-import { classTeacherHeader} from "../../utils";
+import { classSubjectHeader} from "../../utils";
 import {
   useDeleteClassTeacherMutation,
   useGetClassTeacherQuery,
@@ -126,7 +126,7 @@ const ClassTeacherList = () => {
             onDelete={handleDelete}
             onEdit={handleEdit}
             isLoading={isLoading || isFetching}
-            fallBackHeader={classTeacherHeader}
+            fallBackHeader={classSubjectHeader}
             currentPage={currentPage}
             totalPages={data?.data?.meta?.totalPages || 0}
             onPageChange={handlePageChange}

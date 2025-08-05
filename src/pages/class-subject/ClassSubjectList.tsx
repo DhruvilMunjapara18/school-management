@@ -6,12 +6,8 @@ import Table from "../../components/ui/table/Table";
 import Swal from "sweetalert2";
 import React, { useState } from "react";
 import useDebounce from "../../components/hook/useDebounce";
-
 import { userHeader } from "../../utils";
-import {
-  useDeleteUserMutation,
-  useGetUserQuery,
-} from "../../store/user/userApi";
+import { useDeleteClassSubjectMutation, useGetClassSubjectQuery } from "../../store/class-subject/classSubjectApi";
 
 const ClassSubjectList = () => {
   const navigate = useNavigate();
@@ -20,22 +16,17 @@ const ClassSubjectList = () => {
 
   const debounceSearchText = useDebounce(searchText, 500);
 
-  const { data, isLoading, refetch, isFetching } = useGetUserQuery({
+  const { data, isLoading, refetch, isFetching } = useGetClassSubjectQuery({
     page: currentPage,
     search: debounceSearchText,
   });
+  console.log(data);
+  
 
-  const [deleteUser] = useDeleteUserMutation();
+  const [deleteClassSubject] = useDeleteClassSubjectMutation();
 
-  const classItem =
-    data?.data?.items?.filter((user: any) => user.role === "student") || [];
-  console.log(classItem);
-
-  const paginationItem = data?.data?.meta || null;
-  const totalItems = paginationItem?.total || 0;
-  const itemsPerPage = paginationItem?.limit || 0;
-  const totalPages = paginationItem?.totalPages || 0;
-
+  const classSUbjectItem = data?.data?.items || [];
+  
   const handleDelete = (id: number | string) => {
     Swal.fire({
       title: "Are you sure?",
@@ -48,7 +39,7 @@ const ClassSubjectList = () => {
     }).then(async (result) => {
       if (result.isConfirmed) {
         try {
-          await deleteUser(id).unwrap();
+          await deleteClassSubject(id).unwrap();
           Swal.fire("Deleted!", "The teacher has been deleted.", "success");
           refetch();
         } catch (error) {
@@ -65,7 +56,7 @@ const ClassSubjectList = () => {
   };
 
   const handleEdit = (id: string | number) => {
-    navigate(`/class-subject/${id}`);
+    navigate(`/classsubject/${id}`);
   };
 
   const handlePageChange = (page: number) => {
@@ -95,7 +86,7 @@ const ClassSubjectList = () => {
               Class Subject List
             </span>
           </div>
-          <Link to="/addteacher">
+          <Link to="/addclasssubject">
             <Button variant="primary" icon={Images.add_icon}>
               Add Class Subject
             </Button>
@@ -108,7 +99,7 @@ const ClassSubjectList = () => {
             type="text"
             placeholder="Search Class Subject..."
             name="search"
-            icon={Images.search_icon}
+            icon={Images.search_icon}                                                         
             value={searchText}
             onChange={handleOnChange}
           />
@@ -125,18 +116,18 @@ const ClassSubjectList = () => {
         {/* Table */}
         <div className="mt-6 border border-[#F0F1F3] rounded-md overflow-hidden">
           <Table
-            data={classItem}
+            data={classSUbjectItem}
             onDelete={handleDelete}
             onEdit={handleEdit}
             isLoading={isLoading || isFetching}
             fallBackHeader={userHeader}
             currentPage={currentPage}
-            totalPages={totalPages}
+            totalPages={data?.data?.meta?.totalPages || 0}
             onPageChange={handlePageChange}
-            pageSize={itemsPerPage}
-            totalItems={totalItems}
-            hasNextPage={paginationItem?.hasNextPage || false}
-            hasPreviousPage={paginationItem?.hasPreviousPage || false}
+            pageSize={data?.data?.meta?.limit || 10}
+            totalItems={data?.data?.meta?.total || 0}
+            hasNextPage={data?.data?.meta?.hasNextPage || false}
+            hasPreviousPage={data?.data?.meta?.hasPreviousPage || false}
           />
         </div>
       </div>

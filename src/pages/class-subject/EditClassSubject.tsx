@@ -1,5 +1,5 @@
-import React from "react";
-import { Link, useNavigate } from "react-router-dom";
+import React, { useEffect } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { Images } from "../../assets";
 import Button from "../../components/ui/Button";
 import { Controller, useForm } from "react-hook-form";
@@ -8,7 +8,7 @@ import * as yup from "yup";
 import { toast } from "react-toastify";
 import SelectField from "../../components/ui/form/SelectField";
 import { useGetClassListQuery } from "../../store/class/classApi";
-import { useAddClassSubjectMutation } from "../../store/class-subject/classSubjectApi";
+import {  useEditClassSubjectMutation, useGetSingleClassSubjectQuery } from "../../store/class-subject/classSubjectApi";
 import { useGetSubjectListQuery } from "../../store/subject/subjectApi";
 
 type FormData = {
@@ -22,12 +22,15 @@ const schema = yup.object().shape({
 });
 
 const EditClassSubject: React.FC = () => {
+  const { id } = useParams();
   const navigate = useNavigate();
 
   const { data: subjectData } = useGetSubjectListQuery({ page: 1 });
   const { data: classData } = useGetClassListQuery({ page: 1 });
+  const {data:classSubjectData, isLoading} = useGetSingleClassSubjectQuery(String(id))
 
-  const [addClassSubject, { isLoading }] = useAddClassSubjectMutation();
+  const [editClassSubject, { isLoading: isUpdating }] =
+      useEditClassSubjectMutation();
 
   const classOptions =
     classData?.data?.items?.map((cls: any) => ({
@@ -44,18 +47,30 @@ const EditClassSubject: React.FC = () => {
   const {
     control,
     handleSubmit,
+    setValue,
     formState: { errors },
   } = useForm<FormData>({
     resolver: yupResolver(schema),
     mode: "onChange",
   });
 
+  useEffect(() => {
+      if (classSubjectData?.data) {
+        setValue("classId", classSubjectData.data.classId);
+        setValue("subjectId", classSubjectData.data.subjectId);
+      }
+    }, [classSubjectData, setValue]);
+
   const onSubmit = async (data: FormData) => {
     try {
-      const res = await addClassSubject(data).unwrap();
+      const res = await editClassSubject({
+         id: id || "",
+         classId: data.classId,
+         subjectId: data.subjectId
+      }).unwrap();
       console.log(res, "addclasstea");
 
-      if (res.status === 201) {
+      if (res.status === 200) {
         toast.success(res?.message);
         navigate("/classsubjectlist");
       } else {
@@ -68,12 +83,22 @@ const EditClassSubject: React.FC = () => {
       );
     }
   };
+   if (isLoading || !classSubjectData?.data) {
+    return (
+      <div className="flex  items-center justify-center h-40">
+        <div className="flex flex-row  gap-2 items-center">
+          <div className="w-6 h-6 border-2  border-gray-500 border-t-transparent rounded-full animate-spin"></div>
+          <p className="mt-2 text-sm text-gray-500">Loading...</p>
+        </div>
+      </div>  
+    );
+  }
 
   return (
     <div className="px-6 pt-6 h-screen bg-[#F9F9FC]">
       <div>
         <h1 className="text-[24px] font-[500] text-[#333843]">
-          Add Class Subject
+          Edit Class Subject
         </h1>
         <div className="breadcrumb flex gap-2">
           <Link
@@ -91,7 +116,7 @@ const EditClassSubject: React.FC = () => {
           </Link>
           <img src={Images.right_arrow} alt="arrow" />
           <span className="text-[14px] text-[#5C59E8] font-[500]">
-            Add Class Subject
+            Edit Class Subject
           </span>
         </div>
       </div>
@@ -176,7 +201,7 @@ const EditClassSubject: React.FC = () => {
 
             {/* Buttons */}
             <div className="flex justify-end items-center mt-[29px] gap-[14px]">
-              <Link to="/classteacherlist">
+              <Link to="/classsubjectlist">
                 <Button
                   className="bg-[#858D9D]"
                   variant="secondary"
@@ -190,14 +215,14 @@ const EditClassSubject: React.FC = () => {
                 variant="primary"
                 icon={Images.add_icon}
                 type="submit"
-                disabled={isLoading}
+                disabled={isUpdating}
                 className={`${
-                  isLoading
+                  isUpdating
                     ? "bg-blue-400 cursor-not-allowed"
                     : "bg-[#1366D9] text-white hover:bg-blue-700"
                 }`}
               >
-                {isLoading ? "Submitting..." : "Add Class Subject"}
+                {isUpdating ? "Updating..." : "Update Class Subject"}
               </Button>
             </div>
           </form>

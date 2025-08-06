@@ -33,35 +33,34 @@ const AddTeacherSubject: React.FC = () => {
 
   const [addTeacherSubject, { isLoading }] = useAddTeacherSubjectMutation();
 
- const classOptions = useMemo(() => {
-  return (
-    classData?.data?.items?.map((cls: any) => ({
-      label: cls.name,
-      value: Number(cls.id),
-    })) || []
-  );
-}, [classData?.data?.items]);
-
- const subjectOptions = useMemo(() => {
-  return (
-    subjectData?.data?.items?.map((subject: any) => ({
-      label: subject.name,
-      value: Number(subject.id),
-    })) || []
-  );
-}, [subjectData?.data?.items]);
-
-
-const teacherOptions = useMemo(() => {
-  return (
-    userData?.data?.items
-      ?.filter((user: any) => user.role === "teacher")
-      .map((user: any) => ({
-        label: `${user.firstName} ${user.lastName}`,
-        value: Number(user.id),
+  const classOptions = useMemo(() => {
+    return (
+      classData?.data?.items?.map((cls: any) => ({
+        label: cls.name,
+        value: Number(cls.id),
       })) || []
-  );
-}, [userData?.data?.items]);
+    );
+  }, [classData?.data?.items]);
+
+  const subjectOptions = useMemo(() => {
+    return (
+      subjectData?.data?.items?.map((subject: any) => ({
+        label: subject.name,
+        value: Number(subject.id),
+      })) || []
+    );
+  }, [subjectData?.data?.items]);
+
+  const teacherOptions = useMemo(() => {
+    return (
+      userData?.data?.items
+        ?.filter((user: any) => user.role === "teacher")
+        .map((user: any) => ({
+          label: `${user.firstName} ${user.lastName}`,
+          value: Number(user.id),
+        })) || []
+    );
+  }, [userData?.data?.items]);
 
   const {
     control,
@@ -129,7 +128,7 @@ const teacherOptions = useMemo(() => {
             {/* Class & Subject */}
             <div className="flex gap-[14px]">
               {/* Class Select */}
-              <div className="w-1/2">
+              <div className="w-1/3">
                 <div className="pb-[14px]">
                   <label
                     className={`pb-1 font-medium ${
@@ -163,7 +162,7 @@ const teacherOptions = useMemo(() => {
               </div>
 
               {/* Subject Select */}
-              <div className="w-1/2">
+              <div className="w-1/3">
                 <div className="pb-[14px]">
                   <label
                     className={`pb-1 font-medium ${
@@ -195,39 +194,37 @@ const teacherOptions = useMemo(() => {
                   )}
                 </div>
               </div>
-            </div>
-
-            {/* Teacher Select */}
-            <div className="w-1/2">
-              <div className="pb-[14px]">
-                <label
-                  className={`pb-1 font-medium ${
-                    errors.userId ? "text-red-500" : "text-[#4D5464]"
-                  }`}
-                >
-                  Teacher *
-                </label>
-                <Controller
-                  name="userId"
-                  control={control}
-                  render={({ field }) => (
-                    <SelectField
-                      options={teacherOptions}
-                      placeholder="Select Teacher"
-                      value={
-                        teacherOptions.find(
-                          (opt) => opt.value === field.value
-                        ) || null
-                      }
-                      onChange={(selected) => field.onChange(selected?.value)}
-                    />
+              <div className="w-1/3">
+                <div className="pb-[14px]">
+                  <label
+                    className={`pb-1 font-medium ${
+                      errors.userId ? "text-red-500" : "text-[#4D5464]"
+                    }`}
+                  >
+                    Teacher *
+                  </label>
+                  <Controller
+                    name="userId"
+                    control={control}
+                    render={({ field }) => (
+                      <SelectField
+                        options={teacherOptions}
+                        placeholder="Select Teacher"
+                        value={
+                          teacherOptions.find(
+                            (opt) => opt.value === field.value
+                          ) || null
+                        }
+                        onChange={(selected) => field.onChange(selected?.value)}
+                      />
+                    )}
+                  />
+                  {errors.userId && (
+                    <p className="text-red-500 text-sm">
+                      {errors.userId.message}
+                    </p>
                   )}
-                />
-                {errors.userId && (
-                  <p className="text-red-500 text-sm">
-                    {errors.userId.message}
-                  </p>
-                )}
+                </div>
               </div>
             </div>
 

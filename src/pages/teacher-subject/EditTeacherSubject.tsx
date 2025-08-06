@@ -14,6 +14,7 @@ import {
 } from "../../store/teacher-subject/teacherSubjectApi";
 import { useGetSubjectListQuery } from "../../store/subject/subjectApi";
 import { useGetUserQuery } from "../../store/user/userApi";
+import LoadingSpinner from "../../components/ui/LoadingSpinner";
 
 type FormData = {
   classId: number;
@@ -88,14 +89,14 @@ const EditTeacherSubject: React.FC = () => {
 
       if (res.status === 200) {
         toast.success(res?.message || "Class subject updated successfully");
-        navigate("/teachersubjectlist");
+        navigate("/teacher-subject-list");
       } else {
         toast.error(res?.error || "Update failed");
       }
     } catch (error: any) {
       toast.error(
         error?.data?.message ??
-          "Something went wrong while updating the class subject"
+          "Something went wrong "
       );
     }
   };
@@ -103,10 +104,9 @@ const EditTeacherSubject: React.FC = () => {
   if (isLoading || !teacherSubjectData?.data) {
     return (
       <div className="flex items-center justify-center h-40">
-        <div className="flex flex-row gap-2 items-center">
-          <div className="w-6 h-6 border-2 border-gray-500 border-t-transparent rounded-full animate-spin"></div>
-          <p className="mt-2 text-sm text-gray-500">Loading...</p>
-        </div>
+         <div className="flex  items-center justify-center h-40">
+         <LoadingSpinner text="Loading..." size={20}/>
+      </div>
       </div>
     );
   }
@@ -126,7 +126,7 @@ const EditTeacherSubject: React.FC = () => {
           </Link>
           <img src={Images.right_arrow} alt="arrow" />
           <Link
-            to="/teachersubjectlist"
+            to="/teacher-subject-list"
             className="text-[14px] text-[#5C59E8] font-[500]"
           >
             Teacher Subject List
@@ -246,7 +246,7 @@ const EditTeacherSubject: React.FC = () => {
 
             {/* Buttons */}
             <div className="flex justify-end items-center mt-[29px] gap-[14px]">
-              <Link to="/teachersubjectlist">
+              <Link to="/teacher-subject-list">
                 <Button
                   className="bg-[#858D9D]"
                   variant="secondary"

@@ -78,7 +78,7 @@ export const createEventApi = createApi({
     }),
 
     // edit event
-    editEvent: builder.mutation({
+    editEvent: builder.mutation<EventListResponse, {id:string | undefined} & EventRequest>({
       query: ({ id, ...body }) => ({
         url: `/event/${id}`,
         method: "PATCH",

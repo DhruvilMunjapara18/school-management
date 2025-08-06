@@ -41,55 +41,58 @@ function App() {
             <Route path="/" element={<PrivateLayout />}>
               <Route index element={<DashBoardCard />} />
               <Route path="dashboard" element={<DashBoardCard />} />
-
               {/* class */}
-              <Route path="addclass" element={<AddClass />} />
-              <Route path="classlist" element={<ClassList />} />
+              <Route path="add-class" element={<AddClass />} />
+              <Route path="class-list" element={<ClassList />} />
               <Route path={`/class/:id`} element={<EditClass />} />
-
               {/* subject */}
-              <Route path="addsubject" element={<AddSubject />} />
-              <Route path="subjectlist" element={<SubjectList />} />
+              <Route path="add-subject" element={<AddSubject />} />
+              <Route path="subject-list" element={<SubjectList />} />
               <Route path={`/subject/:id`} element={<EditSubject />} />
-
               {/* teacher */}
-              <Route path="addteacher" element={<AddTeacher />} />
-              <Route path="teacherlist" element={<TeacherList />} />
+              <Route path="add-teacher" element={<AddTeacher />} />
+              <Route path="teacher-list" element={<TeacherList />} />
               <Route path={`/teacher/:id`} element={<EditTeacher />} />
-
               {/* student */}
-              <Route path="addstudent" element={<AddStudent />} />
-              <Route path="studentlist" element={<StudentList />} />
+              <Route path="add-student" element={<AddStudent />} />
+              <Route path="student-list" element={<StudentList />} />
               <Route path={`/student/:id`} element={<EditStudent />} />
-
               {/* class-teacher */}
-              <Route path="addclassteacher" element={<AddClassTeacher/>} />
-              <Route path="classteacherlist" element={<ClassTeacherList/>} />
-              <Route path={`/classteacher/:id`} element={<EditClassTeacher/>} />
-
-             {/* class-subject */}
-              <Route path="addclasssubject" element={<AddClassSubject/>} />
-              <Route path="classsubjectlist" element={<ClassSubjectList/>} />'
-              <Route path={`/classsubject/:id`} element={<EditClassSubject/>} />
-
+              <Route path="add-class-teacher" element={<AddClassTeacher />} />
+              <Route path="class-teacher-list" element={<ClassTeacherList />} />
+              <Route
+                path={`/class-teacher/:id`}
+                element={<EditClassTeacher />}
+              />
+              {/* class-subject */}
+              <Route path="add-class-subject" element={<AddClassSubject />} />
+              <Route path="class-subject-list" element={<ClassSubjectList />} />
+              '
+              <Route
+                path={`/class-subject/:id`}
+                element={<EditClassSubject />}
+              />
               {/* teacher-subject */}
-              <Route path="addteachersubject" element={<AddTeacherSubject/>} />
-              <Route path="teachersubjectlist" element={<TeacherSubjectList/>} />
-              <Route path={`/teachersubject/:id`} element={<EditTeacherSubject/>} />
-
+              <Route
+                path="add-teacher-subject"
+                element={<AddTeacherSubject />}
+              />
+              <Route
+                path="teacher-subject-list"
+                element={<TeacherSubjectList />}
+              />
+              <Route
+                path={`/teacher-subject/:id`}
+                element={<EditTeacherSubject />}
+              />
               {/* event */}
-              <Route path="addevent" element={<AddEvent/>} />
-              <Route path="eventlist" element={<EventList/>} />
-              <Route path={`/event/:id`} element={<EditEvent/>} />
-
-
-
-
+              <Route path="add-event" element={<AddEvent />} />
+              <Route path="event-list" element={<EventList />} />
+              <Route path={`/event/:id`} element={<EditEvent />} />
               {/* users */}
               <Route path="user-details" element={<UserDetails />} />
             </Route>
           </Route>
-
         </Routes>
       </Router>
       <ToastContainer
@@ -97,6 +100,13 @@ function App() {
         autoClose={3000}
         closeOnClick
         draggable
+      />
+      <ToastContainer
+        position="top-center"
+        autoClose={3000}
+        closeOnClick
+        draggable
+        toastClassName="w-full max-w-[90%] mx-auto rounded-md shadow text-white bg-[#333]"
       />
     </>
   );

@@ -6,8 +6,11 @@ import Table from "../../components/ui/table/Table";
 import Swal from "sweetalert2";
 import React, { useState } from "react";
 import useDebounce from "../../components/hook/useDebounce";
-import { teacherSubjectHeader} from "../../utils";
-import { useDeleteTeacherSubjectMutation, useGetTeacherSubjectQuery } from "../../store/teacher-subject/teacherSubjectApi";
+import { teacherSubjectHeader } from "../../utils";
+import {
+  useDeleteTeacherSubjectMutation,
+  useGetTeacherSubjectQuery,
+} from "../../store/teacher-subject/teacherSubjectApi";
 
 const TeacherSubjectList = () => {
   const navigate = useNavigate();
@@ -21,15 +24,13 @@ const TeacherSubjectList = () => {
     search: debounceSearchText,
   });
   console.log(data);
-  
 
   const [deleteTeacherSubject] = useDeleteTeacherSubjectMutation();
 
   const teacherSubject = data?.data?.items || [];
   console.log(teacherSubject);
-  
-  
-  const handleDelete = (id: number | string) => {
+
+  const handleDelete = (id: string) => {
     Swal.fire({
       title: "Are you sure?",
       text: "You are about to delete this teacher!",
@@ -57,8 +58,8 @@ const TeacherSubjectList = () => {
     setCurrentPage(1);
   };
 
-  const handleEdit = (id: string | number) => {
-    navigate(`/teachersubject/${id}`);
+  const handleEdit = (id: string) => {
+    navigate(`/teacher-subject/${id}`);
   };
 
   const handlePageChange = (page: number) => {
@@ -68,7 +69,9 @@ const TeacherSubjectList = () => {
   return (
     <div className="bg-[#F9F9FC] ">
       <div className="px-6 pt-8">
-        <h1 className="text-[24px] font-[500] text-[#333843]">Teacher Subject List</h1>
+        <h1 className="text-[24px] font-[500] text-[#333843]">
+          Teacher Subject List
+        </h1>
 
         {/* Breadcrumb  */}
         <div className="flex justify-between items-center">
@@ -88,7 +91,7 @@ const TeacherSubjectList = () => {
               Teacher Subject List
             </span>
           </div>
-          <Link to="/addteachersubject">
+          <Link to="/add-teacher-subject">
             <Button variant="primary" icon={Images.add_icon}>
               Add Teacher Subject
             </Button>
@@ -99,9 +102,9 @@ const TeacherSubjectList = () => {
         <div className="pt-6 flex justify-between items-center">
           <InputField
             type="text"
-            placeholder="Search Class Subject..."
+            placeholder="Search Teacher Subject..."
             name="search"
-            icon={Images.search_icon}                                                         
+            icon={Images.search_icon}
             value={searchText}
             onChange={handleOnChange}
           />

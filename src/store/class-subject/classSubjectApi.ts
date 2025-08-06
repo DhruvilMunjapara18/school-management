@@ -77,7 +77,7 @@ export const createClassSubjectApi = createApi({
     }),
 
     // delete class subject
-    deleteClassSubject: builder.mutation({
+    deleteClassSubject: builder.mutation<ClassSubjectResponse, string>({
       query: (id) => ({
         url: `/class-subject/${id}`,
         method: "DELETE",

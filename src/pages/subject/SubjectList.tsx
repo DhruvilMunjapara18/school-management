@@ -26,9 +26,9 @@ const SubjectList = () => {
   });
   const [deleteSUbject] = useDeleteSubjectMutation();
 
-  const classItem = data?.data?.items || [];
+  const subjectItem = data?.data?.items || [];
   
-  const handleDelete = (id: number | string) => {
+  const handleDelete = (id: string) => {
     Swal.fire({
       title: "Are you sure?",
       text: "You are about to delete this subject!",
@@ -56,7 +56,7 @@ const SubjectList = () => {
     setCurrentPage(1);
   };
 
-  const handleEdit = (id: string | number) => {
+  const handleEdit = (id: string) => {
     navigate(`/subject/${id}`);
   };
 
@@ -83,13 +83,13 @@ const SubjectList = () => {
               className="w-[6px] h-[10px]"
             />
             <Link
-              to="/subjectlist"
+              to="/subject-list"
               className="text-[14px] text-[#5C59E8] font-[500]"
             >
               Subject List
             </Link>
           </div>
-          <Link to="/addsubject">
+          <Link to="/add-subject">
             <Button variant="primary" icon={Images.add_icon}>
               Add Subject
             </Button>
@@ -119,7 +119,7 @@ const SubjectList = () => {
         {/* Table */}
         <div className="mt-6 border border-[#F0F1F3] rounded-md overflow-hidden">
           <Table
-            data={classItem}
+            data={subjectItem}
             onDelete={handleDelete}
             onEdit={handleEdit}
             isLoading={isLoading || isFetching}

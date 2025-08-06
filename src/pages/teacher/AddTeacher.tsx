@@ -45,9 +45,9 @@ const schema = yup.object().shape({
   gender: yup.string().trim().required("Gender is required."),
   dob: yup.string().required("DOB is required."),
   phoneNumber: yup
-  .string()
-  .required("Phone number is required.")
-  .matches(/^[0-9]{10}$/, "Phone number must be exactly 10 digits."),
+    .string()
+    .required("Phone number is required.")
+    .matches(/^[0-9]{10}$/, "Phone number must be exactly 10 digits."),
 });
 
 const genderOptions = [
@@ -61,7 +61,7 @@ const AddTeacher: React.FC = () => {
     register,
     handleSubmit,
     setError,
-    formState: { errors },
+    formState: { errors, isValid },
   } = useForm<FormData>({
     resolver: yupResolver(schema),
     mode: "onChange",
@@ -74,7 +74,7 @@ const AddTeacher: React.FC = () => {
       console.log(res);
       if (res.status === 201) {
         toast.success(res?.message);
-        navigate("/teacherlist");
+        navigate("/teacher-list");
       } else {
         toast.error(res?.error);
       }
@@ -120,15 +120,15 @@ const AddTeacher: React.FC = () => {
             Dashboard
           </Link>
           <img src={Images.right_arrow} alt="right arrow" />
-           <Link
-            to="/addsubject"
+          <Link
+            to="/teacher-list"
             className="text-[14px] text-[#5C59E8] font-[500]"
           >
             Teacher List
           </Link>
-           <img src={Images.right_arrow} alt="right arrow" />   
+          <img src={Images.right_arrow} alt="right arrow" />
           <Link
-            to="/addsubject"
+            to="/add-teacher"
             className="text-[14px] text-[#5C59E8] font-[500]"
           >
             Add Teacher
@@ -289,6 +289,7 @@ const AddTeacher: React.FC = () => {
                     {...register("dob")}
                     type="date"
                     placeholder="Enter dob"
+                    max={new Date().toISOString().split("T")[0]} 
                     name="dob"
                     onBlur={(e) => {
                       e.target.value = e.target.value.trim();
@@ -332,7 +333,7 @@ const AddTeacher: React.FC = () => {
 
             {/* Buttons */}
             <div className="flex justify-end items-center mt-[29px] gap-[14px]">
-              <Link to="/classlist">
+              <Link to="/teacher-list">
                 <Button
                   className="bg-[#858D9D]"
                   variant="secondary"
@@ -347,10 +348,10 @@ const AddTeacher: React.FC = () => {
                 icon={Images.add_icon}
                 type="submit"
                 disabled={isLoading}
-                className={`${
-                  isLoading
+                className={`text-white ${
+                  !isValid || isLoading
                     ? "bg-blue-400 cursor-not-allowed"
-                    : "bg-[#1366D9] text-white hover:bg-blue-700"
+                    : "bg-[#1366D9] hover:bg-blue-700"
                 }`}
               >
                 {isLoading ? "Submitting..." : "Add Teacher"}

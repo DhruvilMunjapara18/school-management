@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Images } from "../../assets";
 import Button from "../../components/ui/Button";
@@ -16,7 +16,6 @@ type FormData = {
   subjectId: number;
 };
 
-
 const schema = yup.object().shape({
   classId: yup.number().required("Class is required"),
   subjectId: yup.number().required("Subject is required"),
@@ -26,28 +25,33 @@ const AddClassSubject: React.FC = () => {
   const navigate = useNavigate();
 
   const { data: subjectData } = useGetSubjectListQuery({ page: 1 });
-  const { data: classData } = useGetClassListQuery({page:1});
+  const { data: classData } = useGetClassListQuery({ page: 1 });
 
   const [addClassSubject, { isLoading }] = useAddClassSubjectMutation();
 
+  const classOptions = useMemo(() => {
+    return (
+      classData?.data?.items?.map((cls: any) => ({
+        label: cls.name,
+        value: Number(cls.id),
+      })) || []
+    );
+  }, [classData?.data?.items]);
 
-  const classOptions =
-    classData?.data?.items?.map((cls: any) => ({
-      label: cls.name,
-      value: Number(cls.id),
-    })) || [];
-
-
-  const subjectOptions =
-    subjectData?.data?.items?.map((subject: any) => ({
+  
+  const subjectOptions = useMemo(() => {
+    return (
+      subjectData?.data?.items?.map((subject: any) => ({
         label: subject.name,
         value: Number(subject.id),
-      })) || [];
+      })) || []
+    );
+  }, [subjectData?.data?.items]);
 
   const {
     control,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isValid },
   } = useForm<FormData>({
     resolver: yupResolver(schema),
     mode: "onChange",
@@ -56,11 +60,11 @@ const AddClassSubject: React.FC = () => {
   const onSubmit = async (data: FormData) => {
     try {
       const res = await addClassSubject(data).unwrap();
-      console.log(res,"addclasstea");
-      
+      console.log(res, "addclasstea");
+
       if (res.status === 201) {
         toast.success(res?.message);
-        navigate("/classsubjectlist");
+        navigate("/class-subject-list");
       } else {
         toast.error(res?.error);
       }
@@ -87,7 +91,7 @@ const AddClassSubject: React.FC = () => {
           </Link>
           <img src={Images.right_arrow} alt="arrow" />
           <Link
-            to="/classteacherlist"
+            to="/class-subject-list"
             className="text-[14px] text-[#5C59E8] font-[500]"
           >
             Class Subject List
@@ -103,7 +107,9 @@ const AddClassSubject: React.FC = () => {
         <div className="px-6 py-6 bg-white">
           <form onSubmit={handleSubmit(onSubmit)}>
             <div className="mb-[14px] w-full">
-              <label className="font-medium text-2xl">Class Subject Details</label>
+              <label className="font-medium text-2xl">
+                Class Subject Details
+              </label>
             </div>
 
             <div className="flex gap-[14px]">
@@ -178,7 +184,7 @@ const AddClassSubject: React.FC = () => {
 
             {/* Buttons */}
             <div className="flex justify-end items-center mt-[29px] gap-[14px]">
-              <Link to="/classsubjectlist">
+              <Link to="/class-subject-list">
                 <Button
                   className="bg-[#858D9D]"
                   variant="secondary"
@@ -193,10 +199,10 @@ const AddClassSubject: React.FC = () => {
                 icon={Images.add_icon}
                 type="submit"
                 disabled={isLoading}
-                className={`${
-                  isLoading
+                className={`text-white ${
+                  !isValid || isLoading
                     ? "bg-blue-400 cursor-not-allowed"
-                    : "bg-[#1366D9] text-white hover:bg-blue-700"
+                    : "bg-[#1366D9] hover:bg-blue-700"
                 }`}
               >
                 {isLoading ? "Submitting..." : "Add Class Subject"}

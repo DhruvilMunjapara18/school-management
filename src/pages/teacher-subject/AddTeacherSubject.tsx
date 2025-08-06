@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Images } from "../../assets";
 import Button from "../../components/ui/Button";
@@ -33,30 +33,40 @@ const AddTeacherSubject: React.FC = () => {
 
   const [addTeacherSubject, { isLoading }] = useAddTeacherSubjectMutation();
 
-  const classOptions =
+ const classOptions = useMemo(() => {
+  return (
     classData?.data?.items?.map((cls: any) => ({
       label: cls.name,
       value: Number(cls.id),
-    })) || [];
+    })) || []
+  );
+}, [classData?.data?.items]);
 
-  const subjectOptions =
+ const subjectOptions = useMemo(() => {
+  return (
     subjectData?.data?.items?.map((subject: any) => ({
       label: subject.name,
       value: Number(subject.id),
-    })) || [];
+    })) || []
+  );
+}, [subjectData?.data?.items]);
 
-  const teacherOptions =
+
+const teacherOptions = useMemo(() => {
+  return (
     userData?.data?.items
       ?.filter((user: any) => user.role === "teacher")
       .map((user: any) => ({
         label: `${user.firstName} ${user.lastName}`,
         value: Number(user.id),
-      })) || [];
+      })) || []
+  );
+}, [userData?.data?.items]);
 
   const {
     control,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isValid },
   } = useForm<FormData>({
     resolver: yupResolver(schema),
     mode: "onChange",
@@ -67,7 +77,7 @@ const AddTeacherSubject: React.FC = () => {
       const res = await addTeacherSubject(data).unwrap();
       if (res.status === 201) {
         toast.success(res?.message || "Teacher assigned successfully");
-        navigate("/teachersubjectlist");
+        navigate("/teacher-subject-list");
       } else {
         toast.error(res?.error || "Failed to assign teacher");
       }
@@ -95,7 +105,7 @@ const AddTeacherSubject: React.FC = () => {
           </Link>
           <img src={Images.right_arrow} alt="arrow" />
           <Link
-            to="/classsubjectlist"
+            to="/class-subject-list"
             className="text-[14px] text-[#5C59E8] font-[500]"
           >
             Teacher Subject List
@@ -136,8 +146,9 @@ const AddTeacherSubject: React.FC = () => {
                         options={classOptions}
                         placeholder="Select Class"
                         value={
-                          classOptions.find((opt) => opt.value === field.value) ||
-                          null
+                          classOptions.find(
+                            (opt) => opt.value === field.value
+                          ) || null
                         }
                         onChange={(selected) => field.onChange(selected?.value)}
                       />
@@ -222,7 +233,7 @@ const AddTeacherSubject: React.FC = () => {
 
             {/* Buttons */}
             <div className="flex justify-end items-center mt-[29px] gap-[14px]">
-              <Link to="/teachersubjectlist">
+              <Link to="/teacher-subject-list">
                 <Button
                   className="bg-[#858D9D]"
                   variant="secondary"
@@ -237,10 +248,10 @@ const AddTeacherSubject: React.FC = () => {
                 icon={Images.add_icon}
                 type="submit"
                 disabled={isLoading}
-                className={`${
-                  isLoading
+                className={`text-white ${
+                  !isValid || isLoading
                     ? "bg-blue-400 cursor-not-allowed"
-                    : "bg-[#1366D9] text-white hover:bg-blue-700"
+                    : "bg-[#1366D9] hover:bg-blue-700"
                 }`}
               >
                 {isLoading ? "Submitting..." : "Add Teacher Subject"}

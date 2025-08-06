@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Images } from "../../assets";
 import Button from "../../components/ui/Button";
@@ -29,24 +29,31 @@ const AddClassTeacher: React.FC = () => {
 
   const [addClassTeacher, { isLoading }] = useAddClassTeacherMutation();
 
-  const classOptions =
-    classData?.data?.items?.map((cls: any) => ({
-      label: cls.name,
-      value: Number(cls.id),
-    })) || [];
+  const classOptions = useMemo(() => {
+    return (
+      classData?.data?.items?.map((cls: any) => ({
+        label: cls.name,
+        value: Number(cls.id),
+      })) || []
+    );
+  }, [classData?.data?.items]);
 
-  const teacherOptions =
-    userData?.data?.items
-      ?.filter((user: any) => user.role === "teacher")
-      ?.map((teacher: any) => ({
-        label: `${teacher.firstName} ${teacher.lastName}`,
-        value: teacher.id,
-      })) || [];
-
+  
+  const teacherOptions = useMemo(() => {
+    return (
+      userData?.data?.items
+        ?.filter((user: any) => user.role === "teacher")
+        ?.map((teacher: any) => ({
+          label: `${teacher.firstName} ${teacher.lastName}`,
+          value: teacher.id,
+        })) || []
+    );
+  }, [userData?.data?.items]);
+  
   const {
     control,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isValid },
   } = useForm<FormData>({
     resolver: yupResolver(schema),
     mode: "onChange",
@@ -59,7 +66,7 @@ const AddClassTeacher: React.FC = () => {
 
       if (res.status === 201) {
         toast.success(res?.message);
-        navigate("/classteacherlist");
+        navigate("/class-teacher-list");
       } else {
         toast.error(res?.error);
       }
@@ -86,7 +93,7 @@ const AddClassTeacher: React.FC = () => {
           </Link>
           <img src={Images.right_arrow} alt="arrow" />
           <Link
-            to="/classteacherlist"
+            to="/class-teacher-list"
             className="text-[14px] text-[#5C59E8] font-[500]"
           >
             Class Teacher List
@@ -180,7 +187,7 @@ const AddClassTeacher: React.FC = () => {
 
             {/* Buttons */}
             <div className="flex justify-end items-center mt-[29px] gap-[14px]">
-              <Link to="/classteacherlist">
+              <Link to="/class-teacher-list">
                 <Button
                   className="bg-[#858D9D]"
                   variant="secondary"
@@ -195,13 +202,13 @@ const AddClassTeacher: React.FC = () => {
                 icon={Images.add_icon}
                 type="submit"
                 disabled={isLoading}
-                className={`${
-                  isLoading
+                className={`text-white ${
+                  !isValid || isLoading
                     ? "bg-blue-400 cursor-not-allowed"
-                    : "bg-[#1366D9] text-white hover:bg-blue-700"
+                    : "bg-[#1366D9] hover:bg-blue-700"
                 }`}
               >
-                {isLoading ? "Submitting..." : "Add Teacher"}
+                {isLoading ? "Submitting..." : "Add Class Teacher"}
               </Button>
             </div>
           </form>

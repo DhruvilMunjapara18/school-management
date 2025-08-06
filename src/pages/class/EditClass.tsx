@@ -13,18 +13,19 @@ import {
 } from "../../store/class/classApi";
 import { toast } from "react-toastify";
 import { useEffect } from "react";
+import LoadingSpinner from "../../components/ui/LoadingSpinner";
 
 const academicYears = [
-  { value: "2020-2021", label: "2020 - 2021" },
-  { value: "2021-2022", label: "2021 - 2022" },
-  { value: "2022-2023", label: "2022 - 2023" },
-  { value: "2023-2024", label: "2023 - 2024" },
-  { value: "2024-2025", label: "2024 - 2025" },
-  { value: "2025-2026", label: "2025 - 2026" },
-  { value: "2026-2027", label: "2026 - 2027" },
+  { value: "2025-2026", label: "2026-2021" },
+  { value: "2026-2027", label: "2026-2027" },
   { value: "2027-2028", label: "2027 - 2028" },
   { value: "2028-2029", label: "2028 - 2029" },
-  { value: "2025-2030", label: "2025 - 2030" },
+  { value: "2029-2030", label: "2029 - 2030" },
+  { value: "2030-2031", label: "2030 - 2031" },
+  { value: "2031-2032", label: "2031 - 2032" },
+  { value: "2032-2033", label: "2032 - 2033" },
+  { value: "2033-2034", label: "2033 - 2034" },
+  { value: "2034-2035", label: "2034 - 2035" },
 ];
 
 interface FormData {
@@ -52,6 +53,12 @@ const EditClass: React.FC = () => {
   const { data: classData, isLoading } = useGetSingleClassQuery(String(id));
   const [editClass, { isLoading: isUpdating }] = useEditClassMutation();
 
+  const apiYear = classData?.data?.academicYear;
+  const academicYearOptions =
+    apiYear && !academicYears.some((y) => y.value === apiYear)
+      ? [{ value: apiYear, label: apiYear }, ...academicYears]
+      : academicYears;
+
   useEffect(() => {
     if (classData?.data) {
       setValue("name", classData?.data?.name);
@@ -69,14 +76,14 @@ const EditClass: React.FC = () => {
       if (res.status === 200) {
         console.log("data", res);
         toast.success("Class updated successfully");
-        navigate("/classlist");
+        navigate("/class-list");
       }
     } catch (error: any) {
       console.error(error);
       toast.error(
         error?.data?.data?.errors?.name[0] ??
           error?.data?.message ??
-          "Failed to update class"
+          "Something went wrong"
       );
     }
   };
@@ -84,10 +91,7 @@ const EditClass: React.FC = () => {
   if (isLoading || !classData?.data) {
     return (
       <div className="flex  items-center justify-center h-40">
-        <div className="flex flex-row  gap-2 items-center">
-          <div className="w-6 h-6 border-2  border-gray-500 border-t-transparent rounded-full animate-spin"></div>
-          <p className="mt-2 text-sm text-gray-500">Loading...</p>
-        </div>
+        <LoadingSpinner text="Loading..." size={20} />
       </div>
     );
   }
@@ -105,14 +109,14 @@ const EditClass: React.FC = () => {
           </Link>
           <img src={Images.right_arrow} alt="right arrow" />
           <Link
-            to="/classlist"
+            to="/class-list"
             className="text-[14px] text-[#5C59E8] font-[500]"
           >
             Class List
           </Link>
           <img src={Images.right_arrow} alt="right arrow" />
           <Link
-            to="/addclass"
+            to="/add-class"
             className="text-[14px] text-[#5C59E8] font-[500]"
           >
             Edit Class
@@ -167,7 +171,7 @@ const EditClass: React.FC = () => {
                     control={control}
                     render={({ field }) => (
                       <SelectField
-                        options={academicYears}
+                        options={academicYearOptions}
                         placeholder="Select year"
                         value={
                           academicYears.find(
@@ -189,7 +193,7 @@ const EditClass: React.FC = () => {
 
             {/* Buttons */}
             <div className="flex justify-end items-center mt-[29px] gap-[14px]">
-              <Link to="/classlist">
+              <Link to="/class-list">
                 <Button
                   className="bg-[#858D9D]"
                   variant="secondary"

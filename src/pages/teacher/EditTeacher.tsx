@@ -13,6 +13,7 @@ import {
   useGetSingleUserQuery,
 } from "../../store/user/userApi";
 import { useEffect } from "react";
+import LoadingSpinner from "../../components/ui/LoadingSpinner";
 
 type FormData = {
   firstName: string;
@@ -110,10 +111,9 @@ const EditTeacher: React.FC = () => {
    if (isLoading || !teacherData?.data) {
     return (
       <div className="flex  items-center justify-center h-40">
-        <div className="flex flex-row  gap-2 items-center">
-          <div className="w-6 h-6 border-2  border-gray-500 border-t-transparent rounded-full animate-spin"></div>
-          <p className="mt-2 text-sm text-gray-500">Loading...</p>
-        </div>
+        <div className="flex  items-center justify-center h-40">
+         <LoadingSpinner text="Loading..." size={20}/>
+      </div>
       </div>
     );
   }
@@ -131,14 +131,14 @@ const EditTeacher: React.FC = () => {
           </Link>
           <img src={Images.right_arrow} alt="right arrow" />
           <Link
-            to="/addsubject"
+            to="/teacher-list"
             className="text-[14px] text-[#5C59E8] font-[500]"
           >
             Teacher List
           </Link>
           <img src={Images.right_arrow} alt="right arrow" />
           <Link
-            to="/addsubject"
+            to="#"
             className="text-[14px] text-[#5C59E8] font-[500]"
           >
             Edit Teacher
@@ -288,7 +288,7 @@ const EditTeacher: React.FC = () => {
 
             {/* Buttons */}
             <div className="flex justify-end items-center mt-[29px] gap-[14px]">
-              <Link to="/teacherlist">
+              <Link to="/teacher-list">
                 <Button
                   className="bg-[#858D9D]"
                   variant="secondary"

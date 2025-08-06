@@ -61,7 +61,7 @@ export const userApi = createApi({
       keepUnusedDataFor:0
     }),
 
-    deleteUser: builder.mutation({
+    deleteUser: builder.mutation<UserResponse, string>({
       query: (id) => ({
         url: `/user/${id}`,
         method: "DELETE",

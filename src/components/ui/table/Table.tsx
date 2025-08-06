@@ -2,11 +2,12 @@ import React from "react";
 import moment from "moment";
 import { Images } from "../../../assets";
 import Pagination from "./Pagination";
+import LoadingSpinner from "../LoadingSpinner";
 
 interface ProductTableProps {
   data: any[];
-  onDelete: (id: string | number) => void;
-  onEdit: (id: string | number) => void;
+  onDelete: (id: string ) => void;
+  onEdit: (id: string) => void;
   isLoading: boolean;
   fallBackHeader: string[];
 
@@ -48,7 +49,8 @@ const Table: React.FC<ProductTableProps> = ({
     );
   };
 
-  const excludedKeys = ["profilePicture", "dob", "phoneNumber", "role"];
+  const excludedKeys = ["profilePicture", "dob", "phoneNumber", "role", "classId", "userId", "subjectId","subjectCode"];
+  
   const headerKeys = (
     data.length > 0 ? Object.keys(data[0]) : fallBackHeader
   ).filter((key) => !excludedKeys.includes(key));
@@ -64,7 +66,7 @@ const Table: React.FC<ProductTableProps> = ({
                   {key}
                 </th>
               ))}
-              <th className="px-6 py-4 text-left">Action</th>
+              <th className="px-6 py-4 ">Action</th>
             </tr>
           </thead>
           <tbody className="bg-white text-center">
@@ -73,11 +75,8 @@ const Table: React.FC<ProductTableProps> = ({
                 <td
                   colSpan={headerKeys.length + 1}
                   className="text-center py-10"
-                >
-                  <div className="flex justify-center items-center gap-2">
-                    <div className="w-5 h-5 border-2 border-gray-600 border-t-transparent rounded-full animate-spin"></div>
-                    <span className="text-sm text-gray-500">Loading...</span>
-                  </div>
+                > 
+                  <LoadingSpinner text="Loading..." size={20} />
                 </td>
               </tr>
             ) : data.length === 0 ? (

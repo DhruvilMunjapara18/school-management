@@ -28,7 +28,7 @@ const ClassList = () => {
 
   const classItem = data?.data?.items || [];
   
-  const handleDelete = (id: number | string) => {
+  const handleDelete = (id: string) => {
     Swal.fire({
       title: "Are you sure?",
       text: "You are about to delete this class!",
@@ -55,7 +55,7 @@ const ClassList = () => {
     setSearchText(trimValue);
     setCurrentPage(1);
   };
-  const handleEdit = (id: string | number) => {
+  const handleEdit = (id: string) => {
     navigate(`/class/${id}`);
   };
 
@@ -82,13 +82,13 @@ const ClassList = () => {
               className="w-[6px] h-[10px]"
             />
             <Link
-              to="/classlist"
+              to="/class-list"
               className="text-[14px] text-[#5C59E8] font-[500]"
             >
               Class List
             </Link>
           </div>
-          <Link to="/addclass">
+          <Link to="/add-class">
             <Button variant="primary" icon={Images.add_icon}>
               Add Class
             </Button>

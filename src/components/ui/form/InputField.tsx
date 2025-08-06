@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useState } from "react";
+import { Images } from "../../../assets";
 
 interface InputFieldProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string;
@@ -21,10 +22,13 @@ const InputField = React.forwardRef<HTMLInputElement, InputFieldProps>(
     },
     ref
   ) => {
+    const [showPassword, setShowPassword] = useState(false);
     const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
       e.target.value = e.target.value.trim();
       if (onBlur) onBlur(e);
     };
+
+    const inputType = type === "password" ? (showPassword ? "text" : "password") : type;
 
     return (
       <div className="focus-within:ring-blue-500">
@@ -40,7 +44,7 @@ const InputField = React.forwardRef<HTMLInputElement, InputFieldProps>(
           {icon && <img src={icon} alt="icon" />}
           <input
             ref={ref}
-            type={type}
+            type={inputType}
             name={name}
             onChange={onChange}
             onBlur={handleBlur}
@@ -49,6 +53,11 @@ const InputField = React.forwardRef<HTMLInputElement, InputFieldProps>(
             className={`w-full  border-0 outline-none  ${className}`}
             {...rest}
           />
+          {type == "password" && (
+             <span onClick={()=>setShowPassword((prev)=> !prev)} className="cursor-pointer text-gray-500 text-sm">
+                <img src={showPassword ? Images.eye_on : Images.eye_off} alt="" className="w-4 h-4 cursor-pointer"/>
+             </span>
+          )}
         </div>
       </div>
     );

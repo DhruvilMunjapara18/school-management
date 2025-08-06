@@ -68,7 +68,7 @@ const AddStudent: React.FC = () => {
     register,
     handleSubmit,
     setError,
-    formState: { errors },
+    formState: { errors, isValid },
   } = useForm<FormData>({
     resolver: yupResolver(schema),
     mode: "onChange",
@@ -76,12 +76,13 @@ const AddStudent: React.FC = () => {
   const [addStudent, { isLoading }] = useAddStudentMutation();
 
   const onSubmit = async (data: FormData) => {
+    console.log("Form Data:", data);
     try {
       const res = await addStudent(data).unwrap();
       console.log(res);
       if (res.status === 201) {
         toast.success(res?.message);
-        navigate("/studentlist");
+        navigate("/student-list");
       } else {
         toast.error(res?.error);
       }
@@ -128,14 +129,14 @@ const AddStudent: React.FC = () => {
           </Link>
           <img src={Images.right_arrow} alt="right arrow" />
           <Link
-            to="/addsubject"
+            to="/student-list"
             className="text-[14px] text-[#5C59E8] font-[500]"
           >
             Student List
           </Link>
           <img src={Images.right_arrow} alt="right arrow" />
           <Link
-            to="/addsubject"
+            to="/add-student"
             className="text-[14px] text-[#5C59E8] font-[500]"
           >
             Add Student
@@ -272,7 +273,7 @@ const AddStudent: React.FC = () => {
                   </label>
                   <InputField
                     {...register("phoneNumber")}
-                    type="tel"
+                    type="number"
                     placeholder="Enter phone number"
                   />
                   {errors.phoneNumber && (
@@ -331,7 +332,7 @@ const AddStudent: React.FC = () => {
                   )}
                 </div>
               </div>
-              {/* address*/}
+              {/* parentName*/}
               <div className="w-1/2">
                 <div className="pb-[14px]">
                   <label
@@ -342,10 +343,10 @@ const AddStudent: React.FC = () => {
                     ParentName*
                   </label>
                   <InputField
-                    {...register("address")}
+                    {...register("parentName")}
                     type="text"
                     placeholder="Enter parentName"
-                    name="dob"
+                    name="parentName"
                     onBlur={(e) => {
                       e.target.value = e.target.value.trim();
                     }}
@@ -358,7 +359,7 @@ const AddStudent: React.FC = () => {
                 </div>
               </div>
             </div>
-            {/* parentname */}
+            {/* address */}
             <div className="flex gap-[14px]">
               <div className="w-1/2">
                 <div className="pb-[14px]">
@@ -370,6 +371,7 @@ const AddStudent: React.FC = () => {
                     Address*
                   </label>
                   <TextareaField
+                    {...register("address")}
                     placeholder="Enter address..."
                     name="address"
                     cols={5}
@@ -412,7 +414,7 @@ const AddStudent: React.FC = () => {
 
             {/* Buttons */}
             <div className="flex justify-end items-center mt-[29px] gap-[14px]">
-              <Link to="/classlist">
+              <Link to="/student-list">
                 <Button
                   className="bg-[#858D9D]"
                   variant="secondary"
@@ -426,11 +428,11 @@ const AddStudent: React.FC = () => {
                 variant="primary"
                 icon={Images.add_icon}
                 type="submit"
-                disabled={isLoading}
-                className={`${
-                  isLoading
+                disabled={!isValid || isLoading}
+                className={`text-white ${
+                  !isValid || isLoading
                     ? "bg-blue-400 cursor-not-allowed"
-                    : "bg-[#1366D9] text-white hover:bg-blue-700"
+                    : "bg-[#1366D9] hover:bg-blue-700"
                 }`}
               >
                 {isLoading ? "Submitting..." : "Add Student"}

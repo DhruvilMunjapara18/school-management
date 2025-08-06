@@ -42,7 +42,7 @@ const AddEvent: React.FC = () => {
       console.log(res);
       if (res.status === 201) {
         toast.success(res?.message);
-        navigate("/eventlist");
+        navigate("/event-list");
       } else {
         toast.error(res?.error);
       }
@@ -69,14 +69,14 @@ const AddEvent: React.FC = () => {
           </Link>
           <img src={Images.right_arrow} alt="right arrow" />
           <Link
-            to="/subjectlist"
+            to="/event-list"
             className="text-[14px] text-[#5C59E8] font-[500]"
           >
             Event List
           </Link>
           <img src={Images.right_arrow} alt="right arrow" />
           <Link
-            to="/addsubject"
+            to="/add-event"
             className="text-[14px] text-[#5C59E8] font-[500]"
           >
             Add Event
@@ -207,7 +207,7 @@ const AddEvent: React.FC = () => {
 
             {/* Buttons */}
             <div className="flex justify-end items-center mt-[29px] gap-[14px]">
-              <Link to="/eventlist">
+              <Link to="/event-list">
                 <Button
                   className="bg-[#858D9D]"
                   variant="secondary"

@@ -23,7 +23,7 @@ const EventList = () => {
   });
   const [deleteEvent] = useDeleteEventMutation();
 
-  const classItem = data?.data?.items || [];
+  const eventItem = data?.data?.items || [];
   
   const handleDelete = (id: number | string) => {
     Swal.fire({
@@ -80,13 +80,13 @@ const EventList = () => {
               className="w-[6px] h-[10px]"
             />
             <Link
-              to="/subjectlist"
+              to="/event-list"
               className="text-[14px] text-[#5C59E8] font-[500]"
             >
               Event List
             </Link>
           </div>
-          <Link to="/addevent">
+          <Link to="/add-event">
             <Button variant="primary" icon={Images.add_icon}>
               Add Event
             </Button>
@@ -116,7 +116,7 @@ const EventList = () => {
         {/* Table */}
         <div className="mt-6 border border-[#F0F1F3] rounded-md overflow-hidden">
           <Table
-            data={classItem}
+            data={eventItem}
             onDelete={handleDelete}
             onEdit={handleEdit}
             isLoading={isLoading || isFetching}

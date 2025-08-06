@@ -59,7 +59,7 @@ export const createSubjectApi = createApi({
     }),
 
     // delete subject list
-    deleteSubject: builder.mutation({
+    deleteSubject: builder.mutation<SubjectResponse, string>({
       query: (id) => ({
         url: `/subject/${id}`,
         method: "DELETE",

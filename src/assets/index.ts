@@ -59,6 +59,10 @@ import classteacher_gray from './img/static/class-teacher-gray.svg';
 import classteacher_white from './img/static/class-teacher-white.svg';
 import event_white from './img/static/event_white.svg';
 import event_gray from './img/static/event_gray.svg';
+import teacher_subject_white from './img/static/teacher-subject-white.svg';
+import teacher_subject_gray from './img/static/teacher-subject-gray.svg'
+import eye_on from './img/static/eye-on.svg';
+import eye_off from './img/static/eye-off.svg'
 
 export const Images = {
   sidebar_logo,
@@ -121,5 +125,9 @@ export const Images = {
   classteacher_gray,
   classteacher_white,
   event_white,
-  event_gray
+  event_gray,
+  teacher_subject_gray,
+  teacher_subject_white,
+  eye_on,
+  eye_off
 };

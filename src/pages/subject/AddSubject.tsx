@@ -27,7 +27,7 @@ const AddSubject: React.FC = () => {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isValid },
   } = useForm<FormData>({
     resolver: yupResolver(schema),
     mode: "onChange",
@@ -43,7 +43,7 @@ const AddSubject: React.FC = () => {
       console.log(res);
       if (res.status === 201) {
         toast.success(res?.message);
-        navigate("/subjectlist");
+        navigate("/subject-list");
       } else {
         toast.error(res?.error);
       }
@@ -70,14 +70,14 @@ const AddSubject: React.FC = () => {
           </Link>
           <img src={Images.right_arrow} alt="right arrow" />
           <Link
-            to="/subjectlist"
+            to="/subject-list"
             className="text-[14px] text-[#5C59E8] font-[500]"
           >
             Subject List
           </Link>
           <img src={Images.right_arrow} alt="right arrow" />
           <Link
-            to="/addsubject"
+            to="/add-subject"
             className="text-[14px] text-[#5C59E8] font-[500]"
           >
             Add Subject
@@ -149,7 +149,7 @@ const AddSubject: React.FC = () => {
 
             {/* Buttons */}
             <div className="flex justify-end items-center mt-[29px] gap-[14px]">
-              <Link to="/classlist">
+              <Link to="/subject-list">
                 <Button
                   className="bg-[#858D9D]"
                   variant="secondary"
@@ -164,10 +164,10 @@ const AddSubject: React.FC = () => {
                 icon={Images.add_icon}
                 type="submit"
                 disabled={isLoading}
-                className={`${
-                  isLoading
+                className={`text-white ${
+                  !isValid || isLoading
                     ? "bg-blue-400 cursor-not-allowed"
-                    : "bg-[#1366D9] text-white hover:bg-blue-700"
+                    : "bg-[#1366D9] hover:bg-blue-700"
                 }`}
               >
                 {isLoading ? "Submitting..." : "Add Subject"}

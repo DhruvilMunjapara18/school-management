@@ -38,7 +38,7 @@ const AddClass: React.FC = () => {
     register,
     handleSubmit,
     control,
-    formState: { errors },
+    formState: { errors, isValid },
   } = useForm<FormData>({
     resolver: yupResolver(schema),
     mode: "onChange",
@@ -53,7 +53,7 @@ const AddClass: React.FC = () => {
       }).unwrap();
       if (res.status === 201) {
         toast.success(res?.message);
-        navigate("/classlist");
+        navigate("/class-list");
       } else {
         toast.error(res?.error);
       }
@@ -168,7 +168,7 @@ const AddClass: React.FC = () => {
 
             {/* Buttons */}
             <div className="flex justify-end items-center mt-[29px] gap-[14px]">
-              <Link to="/classlist">
+              <Link to="/class-list">
                 <Button
                   className="bg-[#858D9D]"
                   variant="secondary"
@@ -182,11 +182,11 @@ const AddClass: React.FC = () => {
                 variant="primary"
                 icon={Images.add_icon}
                 type="submit"
-                disabled={isLoading}
-                className={`${
-                  isLoading
+                disabled={!isValid || isLoading}
+                className={`text-white ${
+                  !isValid || isLoading
                     ? "bg-blue-400 cursor-not-allowed"
-                    : "bg-[#1366D9] text-white hover:bg-blue-700"
+                    : "bg-[#1366D9] hover:bg-blue-700"
                 }`}
               >
                 {isLoading ? "Submitting..." : "Add Class"}

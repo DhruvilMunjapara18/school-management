@@ -12,6 +12,7 @@ import {
   useEditSubjectMutation,
   useGetSingleSubjectQuery,
 } from "../../store/subject/subjectApi";
+import LoadingSpinner from "../../components/ui/LoadingSpinner";
 
 interface FormData {
   name: string;
@@ -54,14 +55,14 @@ const EditSubject: React.FC = () => {
       if (res.status === 200) {
         console.log("data", res);
         toast.success("Subjected updated successfully");
-        navigate("/subjectlist");
+        navigate("/subject-list");
       }
     } catch (error: any) {
       console.error(error);
       toast.error(
         error?.data?.data?.errors?.name[0] ??
           error?.data?.message ??
-          "Failed to update subject"
+          "Something went wrong"
       );
     }
   };
@@ -69,10 +70,7 @@ const EditSubject: React.FC = () => {
    if (isLoading || !subjectData?.data) {
     return (
       <div className="flex  items-center justify-center h-40">
-        <div className="flex flex-row  gap-2 items-center">
-          <div className="w-6 h-6 border-2  border-gray-500 border-t-transparent rounded-full animate-spin"></div>
-          <p className="mt-2 text-sm text-gray-500">Loading...</p>
-        </div>
+         <LoadingSpinner text="Loading..." size={20}/>
       </div>
     );
   }
@@ -90,7 +88,7 @@ const EditSubject: React.FC = () => {
           </Link>
           <img src={Images.right_arrow} alt="right arrow" />
           <Link
-            to="/subjectlist"
+            to="/subject-list"
             className="text-[14px] text-[#5C59E8] font-[500]"
           >
             Subject List
@@ -162,7 +160,7 @@ const EditSubject: React.FC = () => {
 
             {/* Buttons */}
             <div className="flex justify-end items-center mt-[29px] gap-[14px]">
-              <Link to="/classlist">
+              <Link to="/subject-list">
                 <Button
                   className="bg-[#858D9D]"
                   variant="secondary"

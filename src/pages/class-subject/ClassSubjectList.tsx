@@ -6,7 +6,7 @@ import Table from "../../components/ui/table/Table";
 import Swal from "sweetalert2";
 import React, { useState } from "react";
 import useDebounce from "../../components/hook/useDebounce";
-import { userHeader } from "../../utils";
+import { classSubjectHeader } from "../../utils";
 import { useDeleteClassSubjectMutation, useGetClassSubjectQuery } from "../../store/class-subject/classSubjectApi";
 
 const ClassSubjectList = () => {
@@ -25,9 +25,9 @@ const ClassSubjectList = () => {
 
   const [deleteClassSubject] = useDeleteClassSubjectMutation();
 
-  const classSUbjectItem = data?.data?.items || [];
+  const classSubjectItem = data?.data?.items || [];
   
-  const handleDelete = (id: number | string) => {
+  const handleDelete = (id: string) => {
     Swal.fire({
       title: "Are you sure?",
       text: "You are about to delete this teacher!",
@@ -56,7 +56,7 @@ const ClassSubjectList = () => {
   };
 
   const handleEdit = (id: string | number) => {
-    navigate(`/classsubject/${id}`);
+    navigate(`/class-subject/${id}`);
   };
 
   const handlePageChange = (page: number) => {
@@ -86,7 +86,7 @@ const ClassSubjectList = () => {
               Class Subject List
             </span>
           </div>
-          <Link to="/addclasssubject">
+          <Link to="/add-class-subject">
             <Button variant="primary" icon={Images.add_icon}>
               Add Class Subject
             </Button>
@@ -116,11 +116,11 @@ const ClassSubjectList = () => {
         {/* Table */}
         <div className="mt-6 border border-[#F0F1F3] rounded-md overflow-hidden">
           <Table
-            data={classSUbjectItem}
+            data={classSubjectItem}
             onDelete={handleDelete}
             onEdit={handleEdit}
             isLoading={isLoading || isFetching}
-            fallBackHeader={userHeader}
+            fallBackHeader={classSubjectHeader}
             currentPage={currentPage}
             totalPages={data?.data?.meta?.totalPages || 0}
             onPageChange={handlePageChange}

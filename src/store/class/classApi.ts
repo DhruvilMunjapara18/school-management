@@ -61,7 +61,7 @@ export const createClassApi = createApi({
     }),
 
     // delete class list
-    deleteClass: builder.mutation({
+    deleteClass: builder.mutation<ClassResponse, string>({
       query: (id) => ({
         url: `/class/${id}`,
         method: "DELETE",

@@ -8,8 +8,12 @@ import * as yup from "yup";
 import { toast } from "react-toastify";
 import SelectField from "../../components/ui/form/SelectField";
 import { useGetClassListQuery } from "../../store/class/classApi";
-import {  useEditClassSubjectMutation, useGetSingleClassSubjectQuery } from "../../store/class-subject/classSubjectApi";
+import {
+  useEditClassSubjectMutation,
+  useGetSingleClassSubjectQuery,
+} from "../../store/class-subject/classSubjectApi";
 import { useGetSubjectListQuery } from "../../store/subject/subjectApi";
+import LoadingSpinner from "../../components/ui/LoadingSpinner";
 
 type FormData = {
   classId: number;
@@ -27,10 +31,12 @@ const EditClassSubject: React.FC = () => {
 
   const { data: subjectData } = useGetSubjectListQuery({ page: 1 });
   const { data: classData } = useGetClassListQuery({ page: 1 });
-  const {data:classSubjectData, isLoading} = useGetSingleClassSubjectQuery(String(id))
+  const { data: classSubjectData, isLoading } = useGetSingleClassSubjectQuery(
+    String(id)
+  );
 
   const [editClassSubject, { isLoading: isUpdating }] =
-      useEditClassSubjectMutation();
+    useEditClassSubjectMutation();
 
   const classOptions =
     classData?.data?.items?.map((cls: any) => ({
@@ -55,42 +61,38 @@ const EditClassSubject: React.FC = () => {
   });
 
   useEffect(() => {
-      if (classSubjectData?.data) {
-        setValue("classId", classSubjectData.data.classId);
-        setValue("subjectId", classSubjectData.data.subjectId);
-      }
-    }, [classSubjectData, setValue]);
+    if (classSubjectData?.data) {
+      setValue("classId", classSubjectData.data.classId);
+      setValue("subjectId", classSubjectData.data.subjectId);
+    }
+  }, [classSubjectData, setValue]);
 
   const onSubmit = async (data: FormData) => {
     try {
       const res = await editClassSubject({
-         id: id || "",
-         classId: data.classId,
-         subjectId: data.subjectId
+        id: id || "",
+        classId: data.classId,
+        subjectId: data.subjectId,
       }).unwrap();
       console.log(res, "addclasstea");
 
       if (res.status === 200) {
         toast.success(res?.message);
-        navigate("/classsubjectlist");
+        navigate("/class-subject-list");
       } else {
         toast.error(res?.error);
       }
     } catch (error: any) {
-      toast.error(
-        error?.data?.message ??
-          "Something went wrong while adding the class teacher"
-      );
+      toast.error(error?.data?.message ?? "Something went wrong");
     }
   };
-   if (isLoading || !classSubjectData?.data) {
+  if (isLoading || !classSubjectData?.data) {
     return (
       <div className="flex  items-center justify-center h-40">
-        <div className="flex flex-row  gap-2 items-center">
-          <div className="w-6 h-6 border-2  border-gray-500 border-t-transparent rounded-full animate-spin"></div>
-          <p className="mt-2 text-sm text-gray-500">Loading...</p>
+        <div className="flex  items-center justify-center h-40">
+          <LoadingSpinner text="Loading..." size={20} />
         </div>
-      </div>  
+      </div>
     );
   }
 
@@ -109,7 +111,7 @@ const EditClassSubject: React.FC = () => {
           </Link>
           <img src={Images.right_arrow} alt="arrow" />
           <Link
-            to="/classteacherlist"
+            to="/class-subject-list"
             className="text-[14px] text-[#5C59E8] font-[500]"
           >
             Class Subject List
@@ -201,7 +203,7 @@ const EditClassSubject: React.FC = () => {
 
             {/* Buttons */}
             <div className="flex justify-end items-center mt-[29px] gap-[14px]">
-              <Link to="/classsubjectlist">
+              <Link to="/class-subject-list">
                 <Button
                   className="bg-[#858D9D]"
                   variant="secondary"

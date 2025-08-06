@@ -27,9 +27,9 @@ const ClassTeacherList = () => {
 
   const [deletClassTeacher] = useDeleteClassTeacherMutation();
 
-  const classItem = data?.data?.items || [];
+  const classTeacherItem = data?.data?.items || [];
   
-  const handleDelete = (id: number | string) => {
+  const handleDelete = (id:string) => {
     Swal.fire({
       title: "Are you sure?",
       text: "You are about to delete this teacher!",
@@ -57,8 +57,8 @@ const ClassTeacherList = () => {
     setCurrentPage(1);
   };
 
-  const handleEdit = (id: string | number) => {
-    navigate(`/classteacher/${id}`);
+  const handleEdit = (id: string ) => {
+    navigate(`/class-teacher/${id}`);
   };
 
   const handlePageChange = (page: number) => {
@@ -92,7 +92,7 @@ const ClassTeacherList = () => {
               Class Teacher List
             </span>
           </div>
-          <Link to="/addclassteacher">
+          <Link to="/add-class-teacher">
             <Button variant="primary" icon={Images.add_icon}>
               Add Class Teacher
             </Button>
@@ -122,7 +122,7 @@ const ClassTeacherList = () => {
         {/* Table */}
         <div className="mt-6 border border-[#F0F1F3] rounded-md overflow-hidden">
           <Table
-            data={classItem}
+            data={classTeacherItem}
             onDelete={handleDelete}
             onEdit={handleEdit}
             isLoading={isLoading || isFetching}

@@ -34,29 +34,37 @@ const Table: React.FC<ProductTableProps> = ({
   hasNextPage,
   hasPreviousPage,
 }) => {
-  const formatDate = (value: any): string => {
-    const date = moment(value);
-    return date.isValid() ? date.format("DD-MM-YY") : "";
+
+  const formatDate = (value: string | number): string => {
+    const date = moment(value, ["MM-DD-YY", moment.ISO_8601], true);
+    return date.isValid() ? date.format("DD-MM-YYYY") : String(value);
+  };
+
+
+  const isDateField = (value: any): boolean => {
+    return (
+      typeof value === "string" &&
+      moment(value, ["MM-DD-YY", moment.ISO_8601], true).isValid()
+    );
   };
 
   const excludedKeys = ["profilePicture", "dob", "phoneNumber", "role"];
-
   const headerKeys = (
     data.length > 0 ? Object.keys(data[0]) : fallBackHeader
   ).filter((key) => !excludedKeys.includes(key));
 
   return (
-    <div className="border border-[#F0F1F3] rounded-md">
-      <div className="overflow-x-auto">
+    <div className="border border-[#F0F1F3] rounded-md flex flex-col h-full">
+      <div className="overflow-x-auto flex-1">
         <table className="w-full text-sm">
-          <thead className="bg-[#F9F9FC] text-[#667085] sticky top-0 z-10">
+          <thead className="bg-[#F9F9FC] text-[#667085] sticky top-0 z-10 ">
             <tr>
               {headerKeys.map((key) => (
-                <th key={key} className="px-6 py-4 capitalize">
+                <th key={key} className="px-6 py-4 capitalize ">
                   {key}
                 </th>
               ))}
-              <th className="px-6 py-4">Action</th>
+              <th className="px-6 py-4 text-left">Action</th>
             </tr>
           </thead>
           <tbody className="bg-white text-center">
@@ -87,7 +95,8 @@ const Table: React.FC<ProductTableProps> = ({
                   {headerKeys.map((key) => {
                     const value = item[key];
 
-                    if (key === "status") {
+                    // Status field special styling
+                    if (key.toLowerCase() === "status") {
                       return (
                         <td
                           key={key}
@@ -106,37 +115,40 @@ const Table: React.FC<ProductTableProps> = ({
                       );
                     }
 
+                    // Date formatting check
                     return (
                       <td
                         key={key}
                         className="px-[22px] py-[30px] text-[#667085] font-[600] text-[14px]"
                       >
-                        {key === "createdAt" ? formatDate(value) : value}
+                        {isDateField(value) ? formatDate(value) : value}
                       </td>
                     );
                   })}
-                  <td className="px-[22px] py-[30px] text-center flex justify-center space-x-2">
-                    <button>
-                      <img
-                        src={Images.view_icon}
-                        alt="view"
-                        className="w-[17px] h-[11px] cursor-pointer"
-                      />
-                    </button>
-                    <button onClick={() => onEdit(item.id)}>
-                      <img
-                        src={Images.edit_icon}
-                        alt="edit"
-                        className="w-[15px] h-[15px] cursor-pointer"
-                      />
-                    </button>
-                    <button onClick={() => onDelete(item.id)}>
-                      <img
-                        src={Images.delete_icon}
-                        alt="delete"
-                        className="w-[14px] h-[16px] cursor-pointer"
-                      />
-                    </button>
+                  <td className="px-[22px] py-[30px] text-center">
+                    <div className="flex justify-center space-x-2">
+                      <button>
+                        <img
+                          src={Images.view_icon}
+                          alt="view"
+                          className="w-[17px] h-[11px] cursor-pointer"
+                        />
+                      </button>
+                      <button onClick={() => onEdit(item.id)}>
+                        <img
+                          src={Images.edit_icon}
+                          alt="edit"
+                          className="w-[15px] h-[15px] cursor-pointer"
+                        />
+                      </button>
+                      <button onClick={() => onDelete(item.id)}>
+                        <img
+                          src={Images.delete_icon}
+                          alt="delete"
+                          className="w-[14px] h-[16px] cursor-pointer"
+                        />
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))
@@ -144,9 +156,10 @@ const Table: React.FC<ProductTableProps> = ({
           </tbody>
         </table>
       </div>
-      {/* Pagination */}
+
+      {/* Pagination always full width */}
       {!isLoading && data.length > 0 && (
-        <div className="border-t border-[#F0F1F3] ">
+        <div className="border-t border-[#F0F1F3] w-full">
           <Pagination
             currentPage={currentPage}
             totalPages={totalPages}

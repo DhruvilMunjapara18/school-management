@@ -269,7 +269,7 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
                         {sidebarOpen && "Class-Subject"}
                       </NavLink>
                     </li>
-                     <li>
+                    <li>
                       <NavLink
                         to="/teachersubjectlist"
                         className={({ isActive }) =>
@@ -293,6 +293,33 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
                           width={18}
                         />
                         {sidebarOpen && "Teacher-Subject"}
+                      </NavLink>
+                    </li>
+
+                     <li>
+                      <NavLink
+                        to="/eventlist"
+                        className={({ isActive }) =>
+                          `flex items-center gap-2 text-[14px] py-[10px] rounded-md ${
+                            sidebarOpen ? "px-3" : "px-4"
+                          } ${
+                            isActive
+                              ? "bg-[#5C59E8] text-white"
+                              : "bg-[#F9f9FC] text-[#667085] "
+                          }`
+                        }
+                      >
+                        <img
+                          src={
+                            location.pathname.startsWith("/eventlist")
+                              ? Images.event_white
+                              : Images.event_gray
+                          }
+                          alt="analytics_logo"
+                          height={18}
+                          width={18}
+                        />
+                        {sidebarOpen && "Event"}
                       </NavLink>
                     </li>
                   </ul>

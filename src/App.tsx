@@ -27,6 +27,9 @@ import EditClassSubject from "./pages/class-subject/EditClassSubject";
 import AddTeacherSubject from "./pages/teacher-subject/AddTeacherSubject";
 import TeacherSubjectList from "./pages/teacher-subject/TeacherSubjectList";
 import EditTeacherSubject from "./pages/teacher-subject/EditTeacherSubject";
+import AddEvent from "./pages/event/AddEvent";
+import EventList from "./pages/event/EventList";
+import EditEvent from "./pages/event/EditEvent";
 
 function App() {
   return (
@@ -73,6 +76,14 @@ function App() {
               <Route path="addteachersubject" element={<AddTeacherSubject/>} />
               <Route path="teachersubjectlist" element={<TeacherSubjectList/>} />
               <Route path={`/teachersubject/:id`} element={<EditTeacherSubject/>} />
+
+              {/* event */}
+              <Route path="addevent" element={<AddEvent/>} />
+              <Route path="eventlist" element={<EventList/>} />
+              <Route path={`/event/:id`} element={<EditEvent/>} />
+
+
+
 
               {/* users */}
               <Route path="user-details" element={<UserDetails />} />

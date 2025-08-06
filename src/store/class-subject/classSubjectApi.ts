@@ -48,6 +48,7 @@ export const createClassSubjectApi = createApi({
   reducerPath: "createClassSubjectApi",
   baseQuery: authBaseQuery,
   endpoints: (builder) => ({
+    // add class subject
     addClassSubject: builder.mutation<ClassSubjectResponse, ClassSubjectRequest>({
       query: (Credential) => ({
         url: "/class-subject",
@@ -55,7 +56,8 @@ export const createClassSubjectApi = createApi({
         body: Credential,
       }),
     }),
-
+  
+     // get class subject
     getClassSubject: builder.query<ClassSUbjectListResponse, any>({
         query: (params)=>({
             url: "/class-subject",
@@ -64,7 +66,8 @@ export const createClassSubjectApi = createApi({
         }),
         keepUnusedDataFor: 0
     }),
-
+    
+    // edit class subject
     editClassSubject: builder.mutation<ClassSubjectResponse, {id:string} & ClassSubjectRequest>({
       query: ({ id, ...body }) => ({
         url: `/class-subject/${id}`,
@@ -73,6 +76,7 @@ export const createClassSubjectApi = createApi({
       }),
     }),
 
+    // delete class subject
     deleteClassSubject: builder.mutation({
       query: (id) => ({
         url: `/class-subject/${id}`,
@@ -80,6 +84,7 @@ export const createClassSubjectApi = createApi({
       }),
     }),
 
+     // get single class subject
     getSingleClassSubject: builder.query<ClassSubjectResponse, string>({
         query:(id)=>({
             url: `/class-subject/${id}`,

@@ -80,7 +80,7 @@ const AddTeacherSubject: React.FC = () => {
   };
 
   return (
-    <div className="px-6 pt-6 bg-[#F9F9FC]">
+    <div className="px-6 h-full pt-6 bg-[#F9F9FC]">
       {/* Header & Breadcrumb */}
       <div>
         <h1 className="text-[24px] font-[500] text-[#333843]">

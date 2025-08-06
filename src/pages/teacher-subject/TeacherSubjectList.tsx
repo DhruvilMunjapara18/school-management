@@ -6,7 +6,7 @@ import Table from "../../components/ui/table/Table";
 import Swal from "sweetalert2";
 import React, { useState } from "react";
 import useDebounce from "../../components/hook/useDebounce";
-import { userHeader } from "../../utils";
+import { teacherSubjectHeader} from "../../utils";
 import { useDeleteTeacherSubjectMutation, useGetTeacherSubjectQuery } from "../../store/teacher-subject/teacherSubjectApi";
 
 const TeacherSubjectList = () => {
@@ -122,7 +122,7 @@ const TeacherSubjectList = () => {
             onDelete={handleDelete}
             onEdit={handleEdit}
             isLoading={isLoading || isFetching}
-            fallBackHeader={userHeader}
+            fallBackHeader={teacherSubjectHeader}
             currentPage={currentPage}
             totalPages={data?.data?.meta?.totalPages || 0}
             onPageChange={handlePageChange}

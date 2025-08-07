@@ -6,10 +6,15 @@ import LoadingSpinner from "../LoadingSpinner";
 
 interface ProductTableProps {
   data: any[];
-  onDelete: (id: string ) => void;
-  onEdit: (id: string) => void;
+  onDelete?: (id: string) => void;
+  onEdit?: (id: string) => void;
   isLoading: boolean;
   fallBackHeader: string[];
+
+  // Icon flags (optional — if you want conditional rendering)
+  isEditIcon?: boolean;
+  isDeleteIcon?: boolean;
+  isViewIcon?: boolean;
 
   // Pagination Props
   currentPage: number;
@@ -27,6 +32,9 @@ const Table: React.FC<ProductTableProps> = ({
   onEdit,
   fallBackHeader,
   isLoading,
+  isDeleteIcon = true,
+  isEditIcon = true,
+  isViewIcon = true,
   currentPage,
   totalPages,
   pageSize,
@@ -35,12 +43,10 @@ const Table: React.FC<ProductTableProps> = ({
   hasNextPage,
   hasPreviousPage,
 }) => {
-
   const formatDate = (value: string | number): string => {
     const date = moment(value, ["MM-DD-YY", moment.ISO_8601], true);
     return date.isValid() ? date.format("DD-MM-YYYY") : String(value);
   };
-
 
   const isDateField = (value: any): boolean => {
     return (
@@ -49,8 +55,17 @@ const Table: React.FC<ProductTableProps> = ({
     );
   };
 
-  const excludedKeys = ["profilePicture", "dob", "phoneNumber", "role", "classId", "userId", "subjectId","subjectCode"];
-  
+  const excludedKeys = [
+    "profilePicture",
+    "dob",
+    "phoneNumber",
+    "role",
+    "classId",
+    "userId",
+    "subjectId",
+    "subjectCode",
+  ];
+
   const headerKeys = (
     data.length > 0 ? Object.keys(data[0]) : fallBackHeader
   ).filter((key) => !excludedKeys.includes(key));
@@ -59,23 +74,20 @@ const Table: React.FC<ProductTableProps> = ({
     <div className="border border-[#F0F1F3] rounded-md flex flex-col h-full">
       <div className="overflow-x-auto flex-1">
         <table className="w-full text-sm">
-          <thead className="bg-[#F9F9FC] text-[#667085] sticky top-0 z-10 ">
+          <thead className="bg-[#F9F9FC] text-[#667085] sticky top-0 z-10">
             <tr>
               {headerKeys.map((key) => (
-                <th key={key} className="px-6 py-4 capitalize ">
+                <th key={key} className="px-6 py-4 capitalize">
                   {key}
                 </th>
               ))}
-              <th className="px-6 py-4 ">Action</th>
+              <th className="px-6 py-4">Action</th>
             </tr>
           </thead>
           <tbody className="bg-white text-center">
             {isLoading ? (
               <tr>
-                <td
-                  colSpan={headerKeys.length + 1}
-                  className="text-center py-10"
-                > 
+                <td colSpan={headerKeys.length + 1} className="py-10">
                   <LoadingSpinner text="Loading..." size={20} />
                 </td>
               </tr>
@@ -83,7 +95,7 @@ const Table: React.FC<ProductTableProps> = ({
               <tr>
                 <td
                   colSpan={headerKeys.length + 1}
-                  className="text-center py-10 text-gray-500 text-sm"
+                  className="py-10 text-gray-500 text-sm"
                 >
                   No data found.
                 </td>
@@ -94,7 +106,7 @@ const Table: React.FC<ProductTableProps> = ({
                   {headerKeys.map((key) => {
                     const value = item[key];
 
-                    // Status field special styling
+                    // Special handling for status field
                     if (key.toLowerCase() === "status") {
                       return (
                         <td
@@ -114,39 +126,48 @@ const Table: React.FC<ProductTableProps> = ({
                       );
                     }
 
-                    // Date formatting check
                     return (
                       <td
                         key={key}
                         className="px-[22px] py-[30px] text-[#667085] font-[600] text-[14px]"
                       >
-                        {isDateField(value) ? formatDate(value) : value}
+                        {isDateField(value) ? formatDate(value) : value ?? "-"}
                       </td>
                     );
                   })}
+
+                  {/* Action Buttons */}
                   <td className="px-[22px] py-[30px] text-center">
                     <div className="flex justify-center space-x-2">
-                      <button>
-                        <img
-                          src={Images.view_icon}
-                          alt="view"
-                          className="w-[17px] h-[11px] cursor-pointer"
-                        />
-                      </button>
-                      <button onClick={() => onEdit(item.id)}>
-                        <img
-                          src={Images.edit_icon}
-                          alt="edit"
-                          className="w-[15px] h-[15px] cursor-pointer"
-                        />
-                      </button>
-                      <button onClick={() => onDelete(item.id)}>
-                        <img
-                          src={Images.delete_icon}
-                          alt="delete"
-                          className="w-[14px] h-[16px] cursor-pointer"
-                        />
-                      </button>
+                      {isViewIcon && (
+                        <button>
+                          <img
+                            src={Images.view_icon}
+                            alt="view"
+                            className="w-[17px] h-[11px] cursor-pointer"
+                          />
+                        </button>
+                      )}
+
+                      {isEditIcon && (
+                        <button onClick={() => onEdit?.(item.id)}>
+                          <img
+                            src={Images.edit_icon}
+                            alt="edit"
+                            className="w-[15px] h-[15px] cursor-pointer"
+                          />
+                        </button>
+                      )}
+
+                      {isDeleteIcon && (
+                        <button onClick={() => onDelete?.(item.id)}>
+                          <img
+                            src={Images.delete_icon}
+                            alt="delete"
+                            className="w-[14px] h-[16px] cursor-pointer"
+                          />
+                        </button>
+                      )}
                     </div>
                   </td>
                 </tr>
@@ -156,7 +177,7 @@ const Table: React.FC<ProductTableProps> = ({
         </table>
       </div>
 
-      {/* Pagination always full width */}
+      {/* Pagination */}
       {!isLoading && data.length > 0 && (
         <div className="border-t border-[#F0F1F3] w-full">
           <Pagination

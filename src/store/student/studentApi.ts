@@ -27,10 +27,17 @@ export const createStudentApi = createApi({
                  body: Credential
             }),
          }),
+         getAllStudent: builder.query({
+             query: (params)=>({
+                 url: "/student/all",
+                 method: "GET",
+                 params: params
+             })
+         })
         }),
         keepUnusedDataFor: 0,
 });
 
 
 
-export const {useAddStudentMutation} = createStudentApi;
+export const {useAddStudentMutation, useGetAllStudentQuery} = createStudentApi;

@@ -62,7 +62,9 @@ import event_gray from './img/static/event_gray.svg';
 import teacher_subject_white from './img/static/teacher-subject-white.svg';
 import teacher_subject_gray from './img/static/teacher-subject-gray.svg'
 import eye_on from './img/static/eye-on.svg';
-import eye_off from './img/static/eye-off.svg'
+import eye_off from './img/static/eye-off.svg';
+import enrollment_white from './img/static/enrollment-white.svg';
+import enrollment_gray from './img/static/enrollment-gray.svg';
 
 export const Images = {
   sidebar_logo,
@@ -129,5 +131,7 @@ export const Images = {
   teacher_subject_gray,
   teacher_subject_white,
   eye_on,
-  eye_off
+  eye_off,
+  enrollment_gray,
+  enrollment_white
 };

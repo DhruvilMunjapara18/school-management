@@ -19,6 +19,7 @@ const ClassSubjectList = () => {
   const { data, isLoading, refetch, isFetching } = useGetClassSubjectQuery({
     page: currentPage,
     search: debounceSearchText,
+    limit: 10
   });
   console.log(data);
   

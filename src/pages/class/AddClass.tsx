@@ -136,7 +136,7 @@ const AddClass: React.FC = () => {
                 <div className="pb-[14px]">
                   <label
                     className={`pb-1 font-medium ${
-                      errors.name ? "text-red-500" : "text-[#4D5464]"
+                      errors.academicYear ? "text-red-500" : "text-[#4D5464]"
                     }`}
                   >
                     Academic Year*

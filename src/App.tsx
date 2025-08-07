@@ -30,6 +30,11 @@ import EditTeacherSubject from "./pages/teacher-subject/EditTeacherSubject";
 import AddEvent from "./pages/event/AddEvent";
 import EventList from "./pages/event/EventList";
 import EditEvent from "./pages/event/EditEvent";
+import AddEnrollment from "./pages/enrollment/AddEnrollment";
+import EnrollmentList from "./pages/enrollment/EnrollmentList";
+import AddFeeStructure from "./pages/fee-structure/AddFeeStructure";
+import FeeStructureList from "./pages/fee-structure/FeeStructureList";
+import EditFeeStructure from "./pages/fee-structure/EditFeeStructure";
 
 function App() {
   return (
@@ -89,6 +94,21 @@ function App() {
               <Route path="add-event" element={<AddEvent />} />
               <Route path="event-list" element={<EventList />} />
               <Route path={`/event/:id`} element={<EditEvent />} />
+
+              {/* enrollment */}
+              <Route path="add-enrollment" element={<AddEnrollment />} />
+              <Route path="enrollment-list" element={<EnrollmentList />} />
+
+
+              {/* fee structure */}
+              <Route path="add-fee-structure" element={<AddFeeStructure />} />
+              <Route path="fee-structure-list" element={<FeeStructureList />} />
+              <Route path={`/fee-structure/:id`} element={<EditFeeStructure />} />
+               
+
+
+
+
               {/* users */}
               <Route path="user-details" element={<UserDetails />} />
             </Route>

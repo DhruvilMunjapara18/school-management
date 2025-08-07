@@ -34,7 +34,7 @@ const StudentList = () => {
   const handleDelete = (id: string) => {
     Swal.fire({
       title: "Are you sure?",
-      text: "You are about to delete this teacher!",
+      text: "You are about to delete this student!",
       icon: "warning",
       showCancelButton: true,
       confirmButtonColor: "#5C59E8",
@@ -44,10 +44,10 @@ const StudentList = () => {
       if (result.isConfirmed) {
         try {
           await deleteUser(id).unwrap();
-          Swal.fire("Deleted!", "The teacher has been deleted.", "success");
+          Swal.fire("Deleted!", "The student has been deleted.", "success");
           refetch();
         } catch (error) {
-          Swal.fire("Error", "Failed to delete the teacher.", "error");
+          Swal.fire("Error", "Failed to delete the student.", "error");
         }
       }
     });

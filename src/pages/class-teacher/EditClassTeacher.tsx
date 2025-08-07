@@ -84,19 +84,14 @@ const EditClassTeacher: React.FC = () => {
         toast.error(res?.error);
       }
     } catch (error: any) {
-      toast.error(
-        error?.data?.message ??
-          "Something went wrong"
-      );
+      toast.error(error?.data?.message ?? "Something went wrong");
     }
   };
 
   if (isLoading || !classTeacherData?.data) {
     return (
-      <div className="flex  items-center justify-center h-40">
-        <div className="flex  items-center justify-center h-40">
-         <LoadingSpinner text="Loading..." size={20}/>
-      </div>
+      <div className="flex  items-center justify-center h-screen">
+        <LoadingSpinner text="Loading..." size={20} />
       </div>
     );
   }
@@ -205,8 +200,7 @@ const EditClassTeacher: React.FC = () => {
             </div>
 
             {/* Buttons */}
-           
-           
+
             <div className="flex justify-end items-center mt-[29px] gap-[14px]">
               <Link to="/class-teacher-list">
                 <Button

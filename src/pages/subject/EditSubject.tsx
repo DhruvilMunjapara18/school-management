@@ -67,10 +67,10 @@ const EditSubject: React.FC = () => {
     }
   };
 
-   if (isLoading || !subjectData?.data) {
+  if (isLoading || !subjectData?.data) {
     return (
-      <div className="flex  items-center justify-center h-40">
-         <LoadingSpinner text="Loading..." size={20}/>
+      <div className="flex  items-center justify-center h-screen">
+        <LoadingSpinner text="Loading..." size={20} />
       </div>
     );
   }

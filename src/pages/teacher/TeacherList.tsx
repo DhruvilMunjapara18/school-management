@@ -65,6 +65,7 @@ const TeacherList = () => {
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
   };
+  
  
 
   return (

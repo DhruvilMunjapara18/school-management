@@ -32,7 +32,7 @@ const ClassTeacherList = () => {
   const handleDelete = (id:string) => {
     Swal.fire({
       title: "Are you sure?",
-      text: "You are about to delete this teacher!",
+      text: "You are about to delete this class teacher!",
       icon: "warning",
       showCancelButton: true,
       confirmButtonColor: "#5C59E8",
@@ -42,10 +42,10 @@ const ClassTeacherList = () => {
       if (result.isConfirmed) {
         try {
           await deletClassTeacher(id).unwrap();
-          Swal.fire("Deleted!", "The teacher has been deleted.", "success");
+          Swal.fire("Deleted!", "The class teacher has been deleted.", "success");
           refetch();
         } catch (error) {
-          Swal.fire("Error", "Failed to delete the teacher.", "error");
+          Swal.fire("Error", "Failed to delete the class teacher.", "error");
         }
       }
     });

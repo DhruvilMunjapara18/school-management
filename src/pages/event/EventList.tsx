@@ -28,7 +28,7 @@ const EventList = () => {
   const handleDelete = (id: number | string) => {
     Swal.fire({
       title: "Are you sure?",
-      text: "You are about to delete this subject!",
+      text: "You are about to delete this event!",
       icon: "warning",
       showCancelButton: true,
       confirmButtonColor: "#5C59E8",

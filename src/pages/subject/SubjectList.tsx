@@ -41,10 +41,10 @@ const SubjectList = () => {
       if (result.isConfirmed) {
         try {
           await deleteSUbject(id).unwrap();
-          Swal.fire("Deleted!", "The class has been deleted.", "success");
+          Swal.fire("Deleted!", "The subject has been deleted.", "success");
           refetch();
         } catch (error) {
-          Swal.fire("Error", "Failed to delete the class.", "error");
+          Swal.fire("Error", "Failed to delete the subject.", "error");
         }
       }
     });

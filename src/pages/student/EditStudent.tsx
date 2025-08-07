@@ -29,13 +29,13 @@ const schema = yup.object().shape({
     .required("First name is required.")
     .matches(/^[A-Za-z\s]+$/, "Last name must contain only letters and spaces"),
   lastName: yup.string().trim().required("Last name is required."),
- 
+
   gender: yup.string().trim().required("Gender is required."),
   dob: yup.string().required("DOB is required."),
- phoneNumber: yup
-  .string()
-  .required("Phone number is required.")
-  .matches(/^[0-9]{10}$/, "Phone number must be exactly 10 digits."),
+  phoneNumber: yup
+    .string()
+    .required("Phone number is required.")
+    .matches(/^[0-9]{10}$/, "Phone number must be exactly 10 digits."),
 });
 
 const genderOptions = [
@@ -108,12 +108,10 @@ const EditStudent: React.FC = () => {
     }
   };
 
-   if (isLoading || !studentData?.data) {
+  if (isLoading || !studentData?.data) {
     return (
-      <div className="flex  items-center justify-center h-40">
-        <div className="flex  items-center justify-center h-40">
-         <LoadingSpinner text="Loading..." size={20}/>
-      </div>
+      <div className="flex  items-center justify-center h-screen">
+        <LoadingSpinner text="Loading..." size={20} />
       </div>
     );
   }
@@ -137,10 +135,7 @@ const EditStudent: React.FC = () => {
             Student List
           </Link>
           <img src={Images.right_arrow} alt="right arrow" />
-          <Link
-            to="#"
-            className="text-[14px] text-[#5C59E8] font-[500]"
-          >
+          <Link to="#" className="text-[14px] text-[#5C59E8] font-[500]">
             Edit Student
           </Link>
         </div>

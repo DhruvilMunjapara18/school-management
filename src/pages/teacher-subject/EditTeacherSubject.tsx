@@ -10,7 +10,7 @@ import SelectField from "../../components/ui/form/SelectField";
 import { useGetClassListQuery } from "../../store/class/classApi";
 import {
   useEditTeacherSubjectMutation,
-  useGetSingleTeacherSubjectQuery
+  useGetSingleTeacherSubjectQuery,
 } from "../../store/teacher-subject/teacherSubjectApi";
 import { useGetSubjectListQuery } from "../../store/subject/subjectApi";
 import { useGetUserQuery } from "../../store/user/userApi";
@@ -94,19 +94,14 @@ const EditTeacherSubject: React.FC = () => {
         toast.error(res?.error || "Update failed");
       }
     } catch (error: any) {
-      toast.error(
-        error?.data?.message ??
-          "Something went wrong "
-      );
+      toast.error(error?.data?.message ?? "Something went wrong ");
     }
   };
 
   if (isLoading || !teacherSubjectData?.data) {
     return (
-      <div className="flex items-center justify-center h-40">
-         <div className="flex  items-center justify-center h-40">
-         <LoadingSpinner text="Loading..." size={20}/>
-      </div>
+      <div className="flex items-center justify-center h-screen">
+        <LoadingSpinner text="Loading..." size={20} />
       </div>
     );
   }
@@ -213,36 +208,33 @@ const EditTeacherSubject: React.FC = () => {
 
               {/* Teacher Select */}
             </div>
-              <div className="w-1/2">
-                <label
-                  className={`pb-1 font-medium ${
-                    errors.userId ? "text-red-500" : "text-[#4D5464]"
-                  }`}
-                >
-                  Teacher*
-                </label>
-                <Controller
-                  name="userId"
-                  control={control}
-                  render={({ field }) => (
-                    <SelectField
-                      options={teacherOptions}
-                      placeholder="Select Teacher"
-                      value={
-                        teacherOptions.find(
-                          (opt) => opt.value === field.value
-                        ) || null
-                      }
-                      onChange={(selected) => field.onChange(selected?.value)}
-                    />
-                  )}
-                />
-                {errors.userId && (
-                  <p className="text-red-500 text-sm">
-                    {errors.userId.message}
-                  </p>
+            <div className="w-1/2">
+              <label
+                className={`pb-1 font-medium ${
+                  errors.userId ? "text-red-500" : "text-[#4D5464]"
+                }`}
+              >
+                Teacher*
+              </label>
+              <Controller
+                name="userId"
+                control={control}
+                render={({ field }) => (
+                  <SelectField
+                    options={teacherOptions}
+                    placeholder="Select Teacher"
+                    value={
+                      teacherOptions.find((opt) => opt.value === field.value) ||
+                      null
+                    }
+                    onChange={(selected) => field.onChange(selected?.value)}
+                  />
                 )}
-              </div>
+              />
+              {errors.userId && (
+                <p className="text-red-500 text-sm">{errors.userId.message}</p>
+              )}
+            </div>
 
             {/* Buttons */}
             <div className="flex justify-end items-center mt-[29px] gap-[14px]">

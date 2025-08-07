@@ -91,10 +91,8 @@ const EditEvent: React.FC = () => {
 
   if (isLoading || !eventData?.data) {
     return (
-      <div className="flex  items-center justify-center h-40">
-        <div className="flex  items-center justify-center h-40">
-         <LoadingSpinner text="Loading..." size={20}/>
-      </div>
+      <div className="flex  items-center justify-center h-screen">
+        <LoadingSpinner text="Loading..." size={20} />
       </div>
     );
   }
@@ -118,10 +116,7 @@ const EditEvent: React.FC = () => {
             Event List
           </Link>
           <img src={Images.right_arrow} alt="right arrow" />
-          <Link
-            to="#"
-            className="text-[14px] text-[#5C59E8] font-[500]"
-          >
+          <Link to="#" className="text-[14px] text-[#5C59E8] font-[500]">
             Edit Event
           </Link>
         </div>

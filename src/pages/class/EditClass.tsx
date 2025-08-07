@@ -90,7 +90,7 @@ const EditClass: React.FC = () => {
 
   if (isLoading || !classData?.data) {
     return (
-      <div className="flex  items-center justify-center h-40">
+      <div className="flex  items-center justify-center h-screen">
         <LoadingSpinner text="Loading..." size={20} />
       </div>
     );

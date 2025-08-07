@@ -265,7 +265,7 @@ const AddTeacher: React.FC = () => {
                   </label>
                   <InputField
                     {...register("phoneNumber")}
-                    type="tel"
+                    type="number"
                     placeholder="Enter phone number"
                   />
                   {errors.phoneNumber && (
@@ -289,7 +289,7 @@ const AddTeacher: React.FC = () => {
                     {...register("dob")}
                     type="date"
                     placeholder="Enter dob"
-                    max={new Date().toISOString().split("T")[0]} 
+                    max={new Date().toISOString().split("T")[0]}
                     name="dob"
                     onBlur={(e) => {
                       e.target.value = e.target.value.trim();

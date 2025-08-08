@@ -37,6 +37,7 @@ const AddClass: React.FC = () => {
   const {
     register,
     handleSubmit,
+    setError,
     control,
     formState: { errors, isValid },
   } = useForm<FormData>({
@@ -58,9 +59,12 @@ const AddClass: React.FC = () => {
         toast.error(res?.error);
       }
 
-      console.log(res);
     } catch (error: any) {
-      console.error(error);
+       const apiErrors = error?.data?.data?.errors || {};
+      (Object.keys(apiErrors) as (keyof FormData)[]).forEach((field) => {
+        setError(field, { message: apiErrors[field]?.[0] });
+      });
+
       toast.error(
         error?.data?.data?.errors?.name[0] ??
           error?.data?.message ??

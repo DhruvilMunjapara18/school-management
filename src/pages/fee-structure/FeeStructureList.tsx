@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { Images } from "../../assets";
 import Button from "../../components/ui/Button";
 import InputField from "../../components/ui/form/InputField";
@@ -10,7 +10,7 @@ import {  feeStructureHeader } from "../../utils";
 import { useDeleteFeeStructureMutation, useGetFeeStructureQuery } from "../../store/fee-structure/feeStructureApi";
 
 const FeeStructureList = () => {
-  const navigate = useNavigate();
+
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [searchText, setSearchText] = useState<string>("");
 
@@ -21,7 +21,6 @@ const FeeStructureList = () => {
     search: debounceSearchText,
     limit: 10
   });
-  console.log(data);
   
 
   const [deleteFeeStructure] = useDeleteFeeStructureMutation();
@@ -56,9 +55,7 @@ const FeeStructureList = () => {
     setCurrentPage(1);
   };
 
-  const handleEdit = (id: string | number) => {
-    navigate(`/fee-structure/${id}`);
-  };
+
 
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
@@ -87,7 +84,7 @@ const FeeStructureList = () => {
               Fee Structure List
             </span>
           </div>
-          <Link to="/add-fee-structure">
+          <Link to="/fee-structure-list/add-fee-structure">
             <Button variant="primary" icon={Images.add_icon}>
               Add Fee Structure
             </Button>
@@ -119,7 +116,7 @@ const FeeStructureList = () => {
           <Table
             data={feeStructureItem}
             onDelete={handleDelete}
-            onEdit={handleEdit}
+            onEdit={`/fee-structure-list/fee-structure`}
             isLoading={isLoading || isFetching}
             fallBackHeader={feeStructureHeader}
             currentPage={currentPage}

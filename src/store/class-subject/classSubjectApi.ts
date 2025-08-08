@@ -85,7 +85,7 @@ export const createClassSubjectApi = createApi({
     }),
 
      // get single class subject
-    getSingleClassSubject: builder.query<ClassSubjectResponse, string>({
+    getSingleClassSubject: builder.query<ClassSubjectResponse,  number>({
         query:(id)=>({
             url: `/class-subject/${id}`,
             method: "GET"

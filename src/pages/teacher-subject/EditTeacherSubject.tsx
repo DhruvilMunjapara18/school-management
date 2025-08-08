@@ -37,7 +37,7 @@ const EditTeacherSubject: React.FC = () => {
   const { data: userData } = useGetUserQuery({ page: 1 });
 
   const { data: teacherSubjectData, isLoading } =
-    useGetSingleTeacherSubjectQuery(String(id));
+    useGetSingleTeacherSubjectQuery(Number(id));
 
   const [editTeacherSubject, { isLoading: isUpdating }] =
     useEditTeacherSubjectMutation();
@@ -66,6 +66,7 @@ const EditTeacherSubject: React.FC = () => {
     control,
     handleSubmit,
     setValue,
+    setError,
     formState: { errors },
   } = useForm<FormData>({
     resolver: yupResolver(schema),
@@ -78,7 +79,7 @@ const EditTeacherSubject: React.FC = () => {
       setValue("subjectId", Number(teacherSubjectData.data?.subjectId));
       setValue("userId", Number(teacherSubjectData.data?.userId));
     }
-  }, [teacherSubjectData, setValue]);
+  }, [teacherSubjectData]);
 
   const onSubmit = async (data: FormData) => {
     try {
@@ -94,7 +95,14 @@ const EditTeacherSubject: React.FC = () => {
         toast.error(res?.error || "Update failed");
       }
     } catch (error: any) {
-      toast.error(error?.data?.message ?? "Something went wrong ");
+      const apiErrors = error?.data?.data?.errors || {};
+      (Object.keys(apiErrors) as (keyof FormData)[]).forEach((field) => {
+        setError(field, { message: apiErrors[field]?.[0] });
+      });
+
+      toast.error(
+        error?.data?.message || error?.error || "Something went wrong"
+      );
     }
   };
 

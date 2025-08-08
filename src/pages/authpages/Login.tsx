@@ -51,7 +51,7 @@ const Login = () => {
       }
     } catch (err: any) {
       toast.error(err?.data?.message || "Login failed");
-      console.error("Login Error:", err);
+    
     }
   };
 

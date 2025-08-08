@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { Images } from "../../assets";
 import Button from "../../components/ui/Button";
 import InputField from "../../components/ui/form/InputField";
@@ -13,7 +13,6 @@ import {
 } from "../../store/teacher-subject/teacherSubjectApi";
 
 const TeacherSubjectList = () => {
-  const navigate = useNavigate();
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [searchText, setSearchText] = useState<string>("");
 
@@ -23,12 +22,11 @@ const TeacherSubjectList = () => {
     page: currentPage,
     search: debounceSearchText,
   });
-  console.log(data);
-
+  
   const [deleteTeacherSubject] = useDeleteTeacherSubjectMutation();
 
   const teacherSubject = data?.data?.items || [];
-  console.log(teacherSubject);
+
 
   const handleDelete = (id: string) => {
     Swal.fire({
@@ -58,9 +56,6 @@ const TeacherSubjectList = () => {
     setCurrentPage(1);
   };
 
-  const handleEdit = (id: string) => {
-    navigate(`/teacher-subject/${id}`);
-  };
 
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
@@ -91,7 +86,7 @@ const TeacherSubjectList = () => {
               Teacher Subject List
             </span>
           </div>
-          <Link to="/add-teacher-subject">
+          <Link to="/teacher-subject-list/add-teacher-subject">
             <Button variant="primary" icon={Images.add_icon}>
               Add Teacher Subject
             </Button>
@@ -123,7 +118,7 @@ const TeacherSubjectList = () => {
           <Table
             data={teacherSubject}
             onDelete={handleDelete}
-            onEdit={handleEdit}
+            onEdit={`/teacher-subject-list/teacher-subject`}
             isLoading={isLoading || isFetching}
             fallBackHeader={teacherSubjectHeader}
             currentPage={currentPage}

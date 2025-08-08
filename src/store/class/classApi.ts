@@ -81,7 +81,7 @@ export const createClassApi = createApi({
     }),
 
     // single get class
-    getSingleClass: builder.query<ClassResponse, string>({
+    getSingleClass: builder.query<ClassResponse, number>({
       query: (id) => ({
         url: `/class/${id}`,
         method: "GET",

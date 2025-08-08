@@ -3,11 +3,12 @@ import moment from "moment";
 import { Images } from "../../../assets";
 import Pagination from "./Pagination";
 import LoadingSpinner from "../LoadingSpinner";
+import { Link } from "react-router-dom";
 
 interface ProductTableProps {
   data: any[];
   onDelete?: (id: string) => void;
-  onEdit?: (id: string) => void;
+  onEdit?: string;
   isLoading: boolean;
   fallBackHeader: string[];
 
@@ -15,6 +16,8 @@ interface ProductTableProps {
   isEditIcon?: boolean;
   isDeleteIcon?: boolean;
   isViewIcon?: boolean;
+  showButton?: boolean;
+  onPayNow?: (rowData: any) => void;
 
   // Pagination Props
   currentPage: number;
@@ -35,10 +38,13 @@ const Table: React.FC<ProductTableProps> = ({
   isDeleteIcon = true,
   isEditIcon = true,
   isViewIcon = true,
+  showButton = false,
+  onPayNow,
   currentPage,
   totalPages,
   pageSize,
   totalItems,
+
   onPageChange,
   hasNextPage,
   hasPreviousPage,
@@ -150,13 +156,13 @@ const Table: React.FC<ProductTableProps> = ({
                       )}
 
                       {isEditIcon && (
-                        <button onClick={() => onEdit?.(item.id)}>
+                        <Link to={`${onEdit}/${item.id}`}>
                           <img
                             src={Images.edit_icon}
                             alt="edit"
                             className="w-[15px] h-[15px] cursor-pointer"
                           />
-                        </button>
+                        </Link>
                       )}
 
                       {isDeleteIcon && (
@@ -166,6 +172,17 @@ const Table: React.FC<ProductTableProps> = ({
                             alt="delete"
                             className="w-[14px] h-[16px] cursor-pointer"
                           />
+                        </button>
+                      )}
+
+                      {showButton && (
+                        <button
+                          className="py-2 px-2 bg-blue-600 text-white rounded "
+                          onClick={() =>{
+                            console.log("Fee Structure ID:", item?.feeStructureId);
+                            onPayNow?.(item?.feeStructureId)} }
+                        >
+                          Pay Now
                         </button>
                       )}
                     </div>

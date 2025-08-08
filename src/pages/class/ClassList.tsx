@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { Images } from "../../assets";
 import Button from "../../components/ui/Button";
 import InputField from "../../components/ui/form/InputField";
@@ -13,7 +13,7 @@ import useDebounce from "../../components/hook/useDebounce";
 import { classListHeader } from "../../utils";
 
 const ClassList = () => {
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [searchText, setSearchText] = useState<string>("");
 
@@ -55,9 +55,6 @@ const ClassList = () => {
     setSearchText(trimValue);
     setCurrentPage(1);
   };
-  const handleEdit = (id: string) => {
-    navigate(`/class/${id}`);
-  };
 
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
@@ -88,7 +85,7 @@ const ClassList = () => {
               Class List
             </Link>
           </div>
-          <Link to="/add-class">
+          <Link to="/class-list/add-class">
             <Button variant="primary" icon={Images.add_icon}>
               Add Class
             </Button>
@@ -120,7 +117,7 @@ const ClassList = () => {
           <Table
             data={classItem}
             onDelete={handleDelete}
-            onEdit={handleEdit}
+            onEdit='/class-list/class'
             isLoading={isLoading || isFetching}
             fallBackHeader={classListHeader}
             currentPage={currentPage}

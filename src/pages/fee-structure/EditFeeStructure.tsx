@@ -35,6 +35,7 @@ const EditFeeStructure: React.FC = () => {
     register,
     handleSubmit,
     setValue,
+    setError,
     control,
     formState: { errors },
   } = useForm<FormData>({
@@ -43,7 +44,9 @@ const EditFeeStructure: React.FC = () => {
   });
 
   const { data: classData } = useGetClassListQuery({ page: 1 });
-  const { data: feeData, isLoading } = useGetSingleFeeStructureQuery(String(id));
+  const { data: feeData, isLoading } = useGetSingleFeeStructureQuery(
+    Number(id)
+  );
   const [editFee, { isLoading: isUpdating }] = useEditFeeStructureMutation();
 
   const classOptions = useMemo(() => {
@@ -67,7 +70,7 @@ const EditFeeStructure: React.FC = () => {
     try {
       const res = await editFee({
         id: id || "",
-        classId: formData.classId, 
+        classId: formData.classId,
         amount: formData.amount,
         description: formData.description,
       }).unwrap();
@@ -77,12 +80,13 @@ const EditFeeStructure: React.FC = () => {
         navigate("/fee-structure-list");
       }
     } catch (error: any) {
+      const apiErrors = error?.data?.data?.errors || {};
+      (Object.keys(apiErrors) as (keyof FormData)[]).forEach((field) => {
+        setError(field, { message: apiErrors[field]?.[0] });
+      });
+
       toast.error(
-        error?.data?.data?.errors?.classId?.[0] ??
-        error?.data?.data?.errors?.amount?.[0] ??
-        error?.data?.data?.errors?.description?.[0] ??
-        error?.data?.message ??
-        "Something went wrong"
+        error?.data?.message || error?.error || "Something went wrong"
       );
     }
   };
@@ -97,7 +101,9 @@ const EditFeeStructure: React.FC = () => {
 
   return (
     <div className="px-6 pt-6 h-screen bg-[#F9F9FC]">
-      <h1 className="text-2xl font-medium text-[#333843]">Edit Fee Structure</h1>
+      <h1 className="text-2xl font-medium text-[#333843]">
+        Edit Fee Structure
+      </h1>
       <div className="breadcrumb flex gap-2 mt-1 text-sm text-[#5C59E8] font-medium">
         <Link to="/dashboard">Dashboard</Link>
         <img src={Images.right_arrow} alt="→" />
@@ -116,7 +122,11 @@ const EditFeeStructure: React.FC = () => {
             <div className="flex gap-4">
               {/* Class ID */}
               <div className="w-1/3">
-                <label className={`block mb-1 font-medium ${errors.classId ? "text-red-500" : "text-[#4D5464]"}`}>
+                <label
+                  className={`block mb-1 font-medium ${
+                    errors.classId ? "text-red-500" : "text-[#4D5464]"
+                  }`}
+                >
                   Class *
                 </label>
                 <Controller
@@ -126,17 +136,28 @@ const EditFeeStructure: React.FC = () => {
                     <SelectField
                       options={classOptions}
                       placeholder="Select Class"
-                      value={classOptions.find(opt => opt.value === field.value) || null}
-                      onChange={selected => field.onChange(selected?.value)}
+                      value={
+                        classOptions.find((opt) => opt.value === field.value) ||
+                        null
+                      }
+                      onChange={(selected) => field.onChange(selected?.value)}
                     />
                   )}
                 />
-                {errors.classId && <p className="text-red-500 text-sm mt-1">{errors.classId.message}</p>}
+                {errors.classId && (
+                  <p className="text-red-500 text-sm mt-1">
+                    {errors.classId.message}
+                  </p>
+                )}
               </div>
 
               {/* Amount */}
               <div className="w-1/3">
-                <label className={`block mb-1 font-medium ${errors.amount ? "text-red-500" : "text-[#4D5464]"}`}>
+                <label
+                  className={`block mb-1 font-medium ${
+                    errors.amount ? "text-red-500" : "text-[#4D5464]"
+                  }`}
+                >
                   Amount *
                 </label>
                 <InputField
@@ -144,12 +165,20 @@ const EditFeeStructure: React.FC = () => {
                   type="number"
                   placeholder="Enter amount"
                 />
-                {errors.amount && <p className="text-red-500 text-sm mt-1">{errors.amount.message}</p>}
+                {errors.amount && (
+                  <p className="text-red-500 text-sm mt-1">
+                    {errors.amount.message}
+                  </p>
+                )}
               </div>
 
               {/* Description */}
               <div className="w-1/3">
-                <label className={`block mb-1 font-medium ${errors.description ? "text-red-500" : "text-[#4D5464]"}`}>
+                <label
+                  className={`block mb-1 font-medium ${
+                    errors.description ? "text-red-500" : "text-[#4D5464]"
+                  }`}
+                >
                   Description *
                 </label>
                 <InputField
@@ -157,7 +186,11 @@ const EditFeeStructure: React.FC = () => {
                   type="text"
                   placeholder="Enter description"
                 />
-                {errors.description && <p className="text-red-500 text-sm mt-1">{errors.description.message}</p>}
+                {errors.description && (
+                  <p className="text-red-500 text-sm mt-1">
+                    {errors.description.message}
+                  </p>
+                )}
               </div>
             </div>
 
@@ -178,7 +211,11 @@ const EditFeeStructure: React.FC = () => {
                 icon={Images.add_icon}
                 type="submit"
                 disabled={isUpdating}
-                className={isUpdating ? "bg-blue-400 cursor-not-allowed" : "bg-[#1366D9] hover:bg-blue-700 text-white"}
+                className={
+                  isUpdating
+                    ? "bg-blue-400 cursor-not-allowed"
+                    : "bg-[#1366D9] hover:bg-blue-700 text-white"
+                }
               >
                 {isUpdating ? "Updating..." : "Update Fee Structure"}
               </Button>

@@ -65,6 +65,10 @@ import eye_on from './img/static/eye-on.svg';
 import eye_off from './img/static/eye-off.svg';
 import enrollment_white from './img/static/enrollment-white.svg';
 import enrollment_gray from './img/static/enrollment-gray.svg';
+import payment_white from './img/static/payment-white.svg';
+import payment_gray from './img/static/payment-gray.svg';
+import money_white from './img/static/money-white.svg';
+import money_gray from './img/static/money-gray.svg';
 
 export const Images = {
   sidebar_logo,
@@ -133,5 +137,9 @@ export const Images = {
   eye_on,
   eye_off,
   enrollment_gray,
-  enrollment_white
+  enrollment_white,
+  payment_gray,
+  payment_white,
+  money_gray,
+  money_white
 };

@@ -32,7 +32,7 @@ const EditClassSubject: React.FC = () => {
   const { data: subjectData } = useGetSubjectListQuery({ page: 1 });
   const { data: classData } = useGetClassListQuery({ page: 1 });
   const { data: classSubjectData, isLoading } = useGetSingleClassSubjectQuery(
-    String(id)
+   Number(id)
   );
 
   const [editClassSubject, { isLoading: isUpdating }] =
@@ -54,6 +54,7 @@ const EditClassSubject: React.FC = () => {
     control,
     handleSubmit,
     setValue,
+    setError,
     formState: { errors },
   } = useForm<FormData>({
     resolver: yupResolver(schema),
@@ -65,7 +66,7 @@ const EditClassSubject: React.FC = () => {
       setValue("classId", classSubjectData.data.classId);
       setValue("subjectId", classSubjectData.data.subjectId);
     }
-  }, [classSubjectData, setValue]);
+  }, [classSubjectData]);
 
   const onSubmit = async (data: FormData) => {
     try {
@@ -74,8 +75,6 @@ const EditClassSubject: React.FC = () => {
         classId: data.classId,
         subjectId: data.subjectId,
       }).unwrap();
-      console.log(res, "addclasstea");
-
       if (res.status === 200) {
         toast.success(res?.message);
         navigate("/class-subject-list");
@@ -83,7 +82,14 @@ const EditClassSubject: React.FC = () => {
         toast.error(res?.error);
       }
     } catch (error: any) {
-      toast.error(error?.data?.message ?? "Something went wrong");
+      const apiErrors = error?.data?.data?.errors || {};
+      (Object.keys(apiErrors) as (keyof FormData)[]).forEach((field) => {
+        setError(field, { message: apiErrors[field]?.[0] });
+      });
+
+      toast.error(
+        error?.data?.message || error?.error || "Something went wrong"
+      );
     }
   };
   if (isLoading || !classSubjectData?.data) {

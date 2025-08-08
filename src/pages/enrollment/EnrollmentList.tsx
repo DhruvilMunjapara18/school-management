@@ -18,7 +18,6 @@ const EnrollmentList = () => {
     page: currentPage,
     search: debounceSearchText,
   });
-  console.log(data);
 
   const enrollmentItem = data?.data?.items || [];
 
@@ -57,7 +56,7 @@ const EnrollmentList = () => {
               Class Enrollment List
             </span>
           </div>
-          <Link to="/add-enrollment">
+          <Link to="/enrollment-list/add-enrollment">
             <Button variant="primary" icon={Images.add_icon}>
               Add Enrollment
             </Button>

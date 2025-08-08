@@ -53,6 +53,7 @@ const AddClassTeacher: React.FC = () => {
   const {
     control,
     handleSubmit,
+    setError,
     formState: { errors, isValid },
   } = useForm<FormData>({
     resolver: yupResolver(schema),
@@ -62,7 +63,7 @@ const AddClassTeacher: React.FC = () => {
   const onSubmit = async (data: FormData) => {
     try {
       const res = await addClassTeacher(data).unwrap();
-      console.log(res, "addclassteacher");
+  
 
       if (res.status === 201) {
         toast.success(res?.message);
@@ -71,6 +72,11 @@ const AddClassTeacher: React.FC = () => {
         toast.error(res?.error);
       }
     } catch (error: any) {
+       const apiErrors = error?.data?.data?.errors || {};
+      (Object.keys(apiErrors) as (keyof FormData)[]).forEach((field) => {
+        setError(field, { message: apiErrors[field]?.[0] });
+      });
+
       toast.error(
         error?.data?.message ??
           "Something went wrong while adding the class teacher"

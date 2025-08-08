@@ -56,7 +56,7 @@ const EditStudent: React.FC = () => {
     resolver: yupResolver(schema),
     mode: "onChange",
   });
-  const { data: studentData, isLoading } = useGetSingleUserQuery(String(id));
+  const { data: studentData, isLoading } = useGetSingleUserQuery(Number(id));
   const [editUser, { isLoading: isUpdating }] = useEditUserMutation();
 
   useEffect(() => {
@@ -67,12 +67,11 @@ const EditStudent: React.FC = () => {
       setValue("dob", studentData?.data?.dob);
       setValue("phoneNumber", studentData?.data?.phoneNumber);
     }
-  }, [studentData, setValue]);
+  }, [studentData]);
 
   const onSubmit = async (formData: FormData) => {
     try {
       const res = await editUser({ id, ...formData }).unwrap();
-      console.log(res);
       if (res.status === 200) {
         toast.success(res?.message);
         navigate("/student-list");
@@ -80,30 +79,13 @@ const EditStudent: React.FC = () => {
         toast.error(res?.error);
       }
     } catch (error: any) {
-      setError("phoneNumber", {
-        message: error?.data?.data?.errors?.phoneNumber[0],
-      });
+        const apiErrors = error?.data?.data?.errors || {};
+        (Object.keys(apiErrors) as (keyof FormData)[]).forEach((field) => {
+          setError(field, { message: apiErrors[field]?.[0] });
+        });
 
-      setError("firstName", {
-        message: error?.data?.data?.errors?.firstName[0],
-      });
-      setError("lastName", {
-        message: error?.data?.data?.errors?.lastName[0],
-      });
-
-      setError("dob", {
-        message: error?.data?.data?.errors?.dob[0],
-      });
-
-      setError("gender", {
-        message: error?.data?.data?.errors?.gender[0],
-      });
-
-      console.error(error);
       toast.error(
-        error?.data?.data?.errors?.name[0] ??
-          error?.data?.message ??
-          "Something went wrong"
+        error?.data?.message || error?.error || "Something went wrong"
       );
     }
   };

@@ -27,6 +27,7 @@ const AddSubject: React.FC = () => {
   const {
     register,
     handleSubmit,
+    setError,
     formState: { errors, isValid },
   } = useForm<FormData>({
     resolver: yupResolver(schema),
@@ -40,7 +41,6 @@ const AddSubject: React.FC = () => {
         name: data.name,
         code: data.code,
       }).unwrap();
-      console.log(res);
       if (res.status === 201) {
         toast.success(res?.message);
         navigate("/subject-list");
@@ -48,7 +48,11 @@ const AddSubject: React.FC = () => {
         toast.error(res?.error);
       }
     } catch (error: any) {
-      console.error(error);
+       const apiErrors = error?.data?.data?.errors || {};
+      (Object.keys(apiErrors) as (keyof FormData)[]).forEach((field) => {
+        setError(field, { message: apiErrors[field]?.[0] });
+      });
+
       toast.error(
         error?.data?.data?.errors?.name[0] ??
           error?.data?.message ??
@@ -77,7 +81,7 @@ const AddSubject: React.FC = () => {
           </Link>
           <img src={Images.right_arrow} alt="right arrow" />
           <Link
-            to="/add-subject"
+            to="/subject-list/add-subject"
             className="text-[14px] text-[#5C59E8] font-[500]"
           >
             Add Subject

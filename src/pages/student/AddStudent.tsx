@@ -76,10 +76,8 @@ const AddStudent: React.FC = () => {
   const [addStudent, { isLoading }] = useAddStudentMutation();
 
   const onSubmit = async (data: FormData) => {
-    console.log("Form Data:", data);
     try {
       const res = await addStudent(data).unwrap();
-      console.log(res);
       if (res.status === 201) {
         toast.success(res?.message);
         navigate("/student-list");
@@ -87,27 +85,11 @@ const AddStudent: React.FC = () => {
         toast.error(res?.error);
       }
     } catch (error: any) {
-      setError("phoneNumber", {
-        message: error?.data?.data?.errors?.phoneNumber[0],
+     const apiErrors = error?.data?.data?.errors || {};
+      (Object.keys(apiErrors) as (keyof FormData)[]).forEach((field) => {
+        setError(field, { message: apiErrors[field]?.[0] });
       });
 
-      setError("firstName", {
-        message: error?.data?.data?.errors?.firstName[0],
-      });
-      setError("lastName", {
-        message: error?.data?.data?.errors?.lastName[0],
-      });
-      setError("email", {
-        message: error?.data?.data?.errors?.email[0],
-      });
-      setError("password", {
-        message: error?.data?.data?.errors?.password[0],
-      });
-      setError("dob", {
-        message: error?.data?.data?.errors?.dob[0],
-      });
-
-      console.error(error);
       toast.error(
         error?.data?.data?.errors?.name[0] ??
           error?.data?.message ??
@@ -136,7 +118,7 @@ const AddStudent: React.FC = () => {
           </Link>
           <img src={Images.right_arrow} alt="right arrow" />
           <Link
-            to="/add-student"
+            to="/student-list/add-student"
             className="text-[14px] text-[#5C59E8] font-[500]"
           >
             Add Student
@@ -269,7 +251,7 @@ const AddStudent: React.FC = () => {
                       errors.phoneNumber ? "text-red-500" : "text-[#4D5464]"
                     }`}
                   >
-                    PhoneNumber*
+                    Phone Number*
                   </label>
                   <InputField
                     {...register("phoneNumber")}
@@ -318,7 +300,7 @@ const AddStudent: React.FC = () => {
                       errors.admissionNo ? "text-red-500" : "text-[#4D5464]"
                     }`}
                   >
-                    AddmissionNo*
+                    Addmission No*
                   </label>
                   <InputField
                     {...register("admissionNo")}
@@ -340,7 +322,7 @@ const AddStudent: React.FC = () => {
                       errors.parentName ? "text-red-500" : "text-[#4D5464]"
                     }`}
                   >
-                    ParentName*
+                    Parent Name*
                   </label>
                   <InputField
                     {...register("parentName")}

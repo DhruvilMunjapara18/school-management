@@ -42,7 +42,7 @@ const EditEvent: React.FC = () => {
     resolver: yupResolver(schema),
     mode: "onChange",
   });
-  const { data: eventData, isLoading } = useGetSingleEventQuery(String(id));
+  const { data: eventData, isLoading } = useGetSingleEventQuery(Number(id));
   const [editEvent, { isLoading: isUpdating }] = useEditEventMutation();
 
   useEffect(() => {
@@ -52,12 +52,11 @@ const EditEvent: React.FC = () => {
       setValue("date", eventData?.data?.date);
       setValue("audience", eventData?.data?.audience);
     }
-  }, [eventData, setValue]);
+  }, [eventData]);
 
   const onSubmit = async (formData: FormData) => {
     try {
       const res = await editEvent({ id, ...formData }).unwrap();
-      console.log(res);
       if (res.status === 200) {
         toast.success(res?.message);
         navigate("/event-list");
@@ -65,26 +64,13 @@ const EditEvent: React.FC = () => {
         toast.error(res?.error);
       }
     } catch (error: any) {
-      setError("title", {
-        message: error?.data?.data?.errors?.title[0],
+      const apiErrors = error?.data?.data?.errors || {};
+      (Object.keys(apiErrors) as (keyof FormData)[]).forEach((field) => {
+        setError(field, { message: apiErrors[field]?.[0] });
       });
 
-      setError("description", {
-        message: error?.data?.data?.errors?.description[0],
-      });
-      setError("date", {
-        message: error?.data?.data?.errors?.date[0],
-      });
-
-      setError("audience", {
-        message: error?.data?.data?.errors?.audience[0],
-      });
-
-      console.error(error);
       toast.error(
-        error?.data?.data?.errors?.name[0] ??
-          error?.data?.message ??
-          "Something went wrong"
+        error?.data?.message || error?.error || "Something went wrong"
       );
     }
   };

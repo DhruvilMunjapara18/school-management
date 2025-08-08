@@ -80,7 +80,7 @@ export const createTeacherSubjectApi = createApi({
         method: "DELETE",
       }),
     }),
-      getSingleTeacherSubject: builder.query<TeacherSubjectResponse, string>({
+      getSingleTeacherSubject: builder.query<TeacherSubjectResponse, number>({
              query:(id)=>({
                  url: `/teacher-subject/${id}`,
                  method: "GET"

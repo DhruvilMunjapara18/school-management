@@ -12,7 +12,6 @@ const Header: React.FC<HeaderProps> = ({ toggleicon }) => {
   const navigate = useNavigate();
 
   const userDetails = JSON.parse(localStorage.getItem("user") || "{}");
-  console.log(userDetails.user);
   const handleLogout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");

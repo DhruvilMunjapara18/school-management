@@ -78,7 +78,7 @@ export const createFeeStructureApi = createApi({
                 body
              }),
         }),
-        getSingleFeeStructure: builder.query<FeeStructureResponse, string>({
+        getSingleFeeStructure: builder.query<FeeStructureResponse, number>({
              query: (id)=>({
                 url: `/fee-structure/${id}`,
                 method: "GET"

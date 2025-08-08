@@ -41,6 +41,7 @@ const AddFeeStructure: React.FC = () => {
     control,
     register,
     handleSubmit,
+    setError,
     formState: { errors, isValid },
   } = useForm<FormData>({
     resolver: yupResolver(schema),
@@ -57,6 +58,11 @@ const AddFeeStructure: React.FC = () => {
         toast.error(res.error || "Failed to create feestructure");
       }
     } catch (error: any) {
+       const apiErrors = error?.data?.data?.errors || {};
+      (Object.keys(apiErrors) as (keyof FormData)[]).forEach((field) => {
+        setError(field, { message: apiErrors[field]?.[0] });
+      });
+
       toast.error(
         error?.data?.message ?? "Something went wrong while adding enrollment"
       );
@@ -186,7 +192,7 @@ const AddFeeStructure: React.FC = () => {
 
             {/* Action Buttons */}
             <div className="flex justify-end items-center mt-[29px] gap-[14px]">
-              <Link to="/teacher-subject-list">
+              <Link to="/fee-structure-list">
                 <Button
                   className="bg-[#858D9D]"
                   variant="secondary"

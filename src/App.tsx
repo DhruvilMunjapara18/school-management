@@ -35,6 +35,10 @@ import EnrollmentList from "./pages/enrollment/EnrollmentList";
 import AddFeeStructure from "./pages/fee-structure/AddFeeStructure";
 import FeeStructureList from "./pages/fee-structure/FeeStructureList";
 import EditFeeStructure from "./pages/fee-structure/EditFeeStructure";
+import AddStudentFees from "./pages/student-fees/AddStudentFees";
+import EditStudentFees from "./pages/student-fees/EditStudentFees";
+import StudentFeesList from "./pages/student-fees/StudentFeesList";
+import PayStudentFeeList from "./pages/pay-student-fee/PayStudentFeeList";
 
 function App() {
   return (
@@ -45,41 +49,65 @@ function App() {
           <Route element={<PrivateRoute />}>
             <Route path="/" element={<PrivateLayout />}>
               <Route index element={<DashBoardCard />} />
-              <Route path="dashboard" element={<DashBoardCard />} />
+              <Route path="/dashboard" element={<DashBoardCard />} />
               {/* class */}
-              <Route path="add-class" element={<AddClass />} />
-              <Route path="class-list" element={<ClassList />} />
-              <Route path={`/class/:id`} element={<EditClass />} />
+              <Route path="/class-list/add-class" element={<AddClass />} />
+              <Route path="/class-list" element={<ClassList />} />
+              <Route path={`class-list/class/:id`} element={<EditClass />} />
               {/* subject */}
-              <Route path="add-subject" element={<AddSubject />} />
-              <Route path="subject-list" element={<SubjectList />} />
-              <Route path={`/subject/:id`} element={<EditSubject />} />
+              <Route
+                path="/subject-list/add-subject"
+                element={<AddSubject />}
+              />
+              <Route path="/subject-list" element={<SubjectList />} />
+              <Route
+                path={`subject-list/subject/:id`}
+                element={<EditSubject />}
+              />
               {/* teacher */}
-              <Route path="add-teacher" element={<AddTeacher />} />
+              <Route
+                path="/teacher-list/add-teacher"
+                element={<AddTeacher />}
+              />
               <Route path="teacher-list" element={<TeacherList />} />
-              <Route path={`/teacher/:id`} element={<EditTeacher />} />
+              <Route
+                path={`teacher-list/teacher/:id`}
+                element={<EditTeacher />}
+              />
               {/* student */}
-              <Route path="add-student" element={<AddStudent />} />
+              <Route
+                path="/student-list/add-student"
+                element={<AddStudent />}
+              />
               <Route path="student-list" element={<StudentList />} />
-              <Route path={`/student/:id`} element={<EditStudent />} />
+              <Route
+                path={`/student-list/student/:id`}
+                element={<EditStudent />}
+              />
               {/* class-teacher */}
-              <Route path="add-class-teacher" element={<AddClassTeacher />} />
+              <Route
+                path="/class-teacher-list/add-class-teacher"
+                element={<AddClassTeacher />}
+              />
               <Route path="class-teacher-list" element={<ClassTeacherList />} />
               <Route
-                path={`/class-teacher/:id`}
+                path={`/class-teacher-list/class-teacher/:id`}
                 element={<EditClassTeacher />}
               />
               {/* class-subject */}
-              <Route path="add-class-subject" element={<AddClassSubject />} />
+              <Route
+                path="/class-subject-list/add-class-subject"
+                element={<AddClassSubject />}
+              />
               <Route path="class-subject-list" element={<ClassSubjectList />} />
               '
               <Route
-                path={`/class-subject/:id`}
+                path={`/class-subject-list/class-subject/:id`}
                 element={<EditClassSubject />}
               />
               {/* teacher-subject */}
               <Route
-                path="add-teacher-subject"
+                path="/teacher-subject-list/add-teacher-subject"
                 element={<AddTeacherSubject />}
               />
               <Route
@@ -87,28 +115,44 @@ function App() {
                 element={<TeacherSubjectList />}
               />
               <Route
-                path={`/teacher-subject/:id`}
+                path={`/teacher-subject-list/teacher-subject/:id`}
                 element={<EditTeacherSubject />}
               />
               {/* event */}
-              <Route path="add-event" element={<AddEvent />} />
+              <Route path="/event-list/add-event" element={<AddEvent />} />
               <Route path="event-list" element={<EventList />} />
-              <Route path={`/event/:id`} element={<EditEvent />} />
-
+              <Route path={`/event-list/event/:id`} element={<EditEvent />} />
               {/* enrollment */}
-              <Route path="add-enrollment" element={<AddEnrollment />} />
+              <Route
+                path="/enrollment-list/add-enrollment"
+                element={<AddEnrollment />}
+              />
               <Route path="enrollment-list" element={<EnrollmentList />} />
-
-
               {/* fee structure */}
-              <Route path="add-fee-structure" element={<AddFeeStructure />} />
+              <Route
+                path="/fee-structure-list/add-fee-structure"
+                element={<AddFeeStructure />}
+              />
               <Route path="fee-structure-list" element={<FeeStructureList />} />
-              <Route path={`/fee-structure/:id`} element={<EditFeeStructure />} />
-               
-
-
-
-
+              <Route
+                path={`/fee-structure-list/fee-structure/:id`}
+                element={<EditFeeStructure />}
+              />
+              {/* student fees */}
+              <Route
+                path="/student-fee-list/add-student-fee"
+                element={<AddStudentFees />}
+              />
+              <Route path="student-fee-list" element={<StudentFeesList />} />
+              <Route
+                path={`/student-fee-list/student-fee/:id`}
+                element={<EditStudentFees />}
+              />
+              {/* pay student fee */}
+              <Route
+                path="/pay-student-fee-list"
+                element={<PayStudentFeeList />}
+              />
               {/* users */}
               <Route path="user-details" element={<UserDetails />} />
             </Route>

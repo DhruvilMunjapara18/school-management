@@ -11,6 +11,8 @@ import { createTeacherSubjectApi } from './teacher-subject/teacherSubjectApi';
 import { createEventApi } from './event/eventApi';
 import { createEnrollmentApi } from './enrollment/enrollmentApi';
 import { createFeeStructureApi } from './fee-structure/feeStructureApi';
+import { createStudentFeesApi } from './student-fees/studentFeesApi';
+import { createPayFeeStudentApi } from './payFee-Student/payFeeStudentApi';
 
 export const store = configureStore({
   reducer: {
@@ -25,11 +27,13 @@ export const store = configureStore({
       [createTeacherSubjectApi.reducerPath]: createTeacherSubjectApi.reducer,
       [createEventApi.reducerPath]: createEventApi.reducer,
       [createEnrollmentApi.reducerPath]: createEnrollmentApi.reducer,
-      [createFeeStructureApi.reducerPath]: createFeeStructureApi.reducer
+      [createFeeStructureApi.reducerPath]: createFeeStructureApi.reducer,
+      [createStudentFeesApi.reducerPath]: createStudentFeesApi.reducer,
+      [createPayFeeStudentApi.reducerPath]: createPayFeeStudentApi.reducer
     
   },
   middleware: (getDefaultMiddleware) => 
-    getDefaultMiddleware().concat(authApi.middleware).concat(createClassApi.middleware).concat(createSubjectApi.middleware).concat(createTeacherApi.middleware).concat(userApi.middleware).concat(createStudentApi.middleware).concat(createClassTeacherApi.middleware).concat(createClassSubjectApi.middleware).concat(createTeacherSubjectApi.middleware).concat(createEventApi.middleware).concat(createEnrollmentApi.middleware).concat(createFeeStructureApi.middleware)
+    getDefaultMiddleware().concat(authApi.middleware).concat(createClassApi.middleware).concat(createSubjectApi.middleware).concat(createTeacherApi.middleware).concat(userApi.middleware).concat(createStudentApi.middleware).concat(createClassTeacherApi.middleware).concat(createClassSubjectApi.middleware).concat(createTeacherSubjectApi.middleware).concat(createEventApi.middleware).concat(createEnrollmentApi.middleware).concat(createFeeStructureApi.middleware).concat(createStudentFeesApi.middleware).concat(createPayFeeStudentApi.middleware)
 })
 
 export type RootState = ReturnType<typeof store.getState>;

@@ -79,7 +79,7 @@ export const userApi = createApi({
       }),
     }),
 
-    getSingleUser: builder.query({
+    getSingleUser: builder.query<UserResponse, number>({
       query: (id) => ({
         url: `/user/${id}`,
         method: "GET",

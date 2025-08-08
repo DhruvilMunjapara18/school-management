@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { Images } from "../../assets";
 import Button from "../../components/ui/Button";
 import InputField from "../../components/ui/form/InputField";
@@ -13,7 +13,6 @@ import {
 import { subjectListHeader } from "../../utils";
 
 const SubjectList = () => {
-  const navigate = useNavigate();
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [searchText, setSearchText] = useState<string>("");
 
@@ -56,9 +55,7 @@ const SubjectList = () => {
     setCurrentPage(1);
   };
 
-  const handleEdit = (id: string) => {
-    navigate(`/subject/${id}`);
-  };
+  
 
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
@@ -89,7 +86,7 @@ const SubjectList = () => {
               Subject List
             </Link>
           </div>
-          <Link to="/add-subject">
+          <Link to="/subject-list/add-subject">
             <Button variant="primary" icon={Images.add_icon}>
               Add Subject
             </Button>
@@ -121,7 +118,7 @@ const SubjectList = () => {
           <Table
             data={subjectItem}
             onDelete={handleDelete}
-            onEdit={handleEdit}
+            onEdit={`/subject-list/subject`}
             isLoading={isLoading || isFetching}
             fallBackHeader={subjectListHeader}
             currentPage={currentPage}

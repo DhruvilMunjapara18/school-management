@@ -30,12 +30,13 @@ const EditSubject: React.FC = () => {
     register,
     handleSubmit,
     setValue,
+    setError,
     formState: { errors },
   } = useForm<FormData>({
     resolver: yupResolver(schema),
     mode: "onChange",
   });
-  const { data: subjectData, isLoading } = useGetSingleSubjectQuery(String(id));
+  const { data: subjectData, isLoading } = useGetSingleSubjectQuery(Number(id));
   const [editSubject, { isLoading: isUpdating }] = useEditSubjectMutation();
 
   useEffect(() => {
@@ -43,7 +44,7 @@ const EditSubject: React.FC = () => {
       setValue("name", subjectData?.data?.name);
       setValue("code", subjectData?.data?.code);
     }
-  }, [subjectData, setValue]);
+  }, [subjectData]);
 
   const onSubmit = async (formData: FormData) => {
     try {
@@ -53,16 +54,17 @@ const EditSubject: React.FC = () => {
         code: formData?.code,
       }).unwrap();
       if (res.status === 200) {
-        console.log("data", res);
         toast.success("Subjected updated successfully");
         navigate("/subject-list");
       }
     } catch (error: any) {
-      console.error(error);
+      const apiErrors = error?.data?.data?.errors || {};
+      (Object.keys(apiErrors) as (keyof FormData)[]).forEach((field) => {
+        setError(field, { message: apiErrors[field]?.[0] });
+      });
+
       toast.error(
-        error?.data?.data?.errors?.name[0] ??
-          error?.data?.message ??
-          "Something went wrong"
+        error?.data?.message || error?.error || "Something went wrong"
       );
     }
   };

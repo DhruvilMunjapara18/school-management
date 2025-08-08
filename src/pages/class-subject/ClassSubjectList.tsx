@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { Images } from "../../assets";
 import Button from "../../components/ui/Button";
 import InputField from "../../components/ui/form/InputField";
@@ -10,7 +10,6 @@ import { classSubjectHeader } from "../../utils";
 import { useDeleteClassSubjectMutation, useGetClassSubjectQuery } from "../../store/class-subject/classSubjectApi";
 
 const ClassSubjectList = () => {
-  const navigate = useNavigate();
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [searchText, setSearchText] = useState<string>("");
 
@@ -21,7 +20,7 @@ const ClassSubjectList = () => {
     search: debounceSearchText,
     limit: 10
   });
-  console.log(data);
+
   
 
   const [deleteClassSubject] = useDeleteClassSubjectMutation();
@@ -56,9 +55,6 @@ const ClassSubjectList = () => {
     setCurrentPage(1);
   };
 
-  const handleEdit = (id: string | number) => {
-    navigate(`/class-subject/${id}`);
-  };
 
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
@@ -87,7 +83,7 @@ const ClassSubjectList = () => {
               Class Subject List
             </span>
           </div>
-          <Link to="/add-class-subject">
+          <Link to="/class-subject-list/add-class-subject">
             <Button variant="primary" icon={Images.add_icon}>
               Add Class Subject
             </Button>
@@ -119,7 +115,7 @@ const ClassSubjectList = () => {
           <Table
             data={classSubjectItem}
             onDelete={handleDelete}
-            onEdit={handleEdit}
+            onEdit={`/class-subject-list/class-subject`}
             isLoading={isLoading || isFetching}
             fallBackHeader={classSubjectHeader}
             currentPage={currentPage}

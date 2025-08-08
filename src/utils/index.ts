@@ -19,3 +19,4 @@ export const classSubjectHeader = ["id",  "className", "academicYear", "subjectN
 export const teacherSubjectHeader = ["id", "subjectName", "subjectCode", "className", "classAcademicYear", "TeacherfirstName", "TeacherLastName", "status", "createdAt"]
 export const eventHeader = ["id" , "title", "description", "date" , "audience", "status", "createdAt"]
 export const feeStructureHeader = ["id", "description", "className", "Amount", "status", "createdAt"]
+export const studentFeeHeader= ["id","feeStatus", "status", "createAt", "studentId", "name", "feeStructureId", "amount", "description", "action"]

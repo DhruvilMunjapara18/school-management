@@ -32,7 +32,7 @@ const EditClassTeacher: React.FC = () => {
   const { data: userData } = useGetUserQuery({ page: 1 });
   const { data: classData } = useGetClassListQuery({ page: 1 });
   const { data: classTeacherData, isLoading } = useGetSingleClassTeacherQuery(
-    String(id)
+    Number(id)
   );
 
   const [editClassTeacher, { isLoading: isUpdating }] =
@@ -42,6 +42,7 @@ const EditClassTeacher: React.FC = () => {
     control,
     handleSubmit,
     setValue,
+    setError,
     formState: { errors },
   } = useForm<FormData>({
     resolver: yupResolver(schema),
@@ -53,7 +54,7 @@ const EditClassTeacher: React.FC = () => {
       setValue("classId", Number(classTeacherData.data?.classId));
       setValue("userId", Number(classTeacherData.data?.userId));
     }
-  }, [classTeacherData, setValue]);
+  }, [classTeacherData]);
 
   const classOptions =
     classData?.data?.items?.map((cls: any) => ({
@@ -84,7 +85,14 @@ const EditClassTeacher: React.FC = () => {
         toast.error(res?.error);
       }
     } catch (error: any) {
-      toast.error(error?.data?.message ?? "Something went wrong");
+      const apiErrors = error?.data?.data?.errors || {};
+      (Object.keys(apiErrors) as (keyof FormData)[]).forEach((field) => {
+        setError(field, { message: apiErrors[field]?.[0] });
+      });
+
+      toast.error(
+        error?.data?.message || error?.error || "Something went wrong"
+      );
     }
   };
 

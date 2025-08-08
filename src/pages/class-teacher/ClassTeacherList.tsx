@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { Images } from "../../assets";
 import Button from "../../components/ui/Button";
 import InputField from "../../components/ui/form/InputField";
@@ -13,7 +13,7 @@ import {
 } from "../../store/class-teacher/classTeacherApi";
 
 const ClassTeacherList = () => {
-  const navigate = useNavigate();
+
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [searchText, setSearchText] = useState<string>("");
 
@@ -57,9 +57,6 @@ const ClassTeacherList = () => {
     setCurrentPage(1);
   };
 
-  const handleEdit = (id: string ) => {
-    navigate(`/class-teacher/${id}`);
-  };
 
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
@@ -92,7 +89,7 @@ const ClassTeacherList = () => {
               Class Teacher List
             </span>
           </div>
-          <Link to="/add-class-teacher">
+          <Link to="/class-teacher-list/add-class-teacher">
             <Button variant="primary" icon={Images.add_icon}>
               Add Class Teacher
             </Button>
@@ -124,7 +121,7 @@ const ClassTeacherList = () => {
           <Table
             data={classTeacherItem}
             onDelete={handleDelete}
-            onEdit={handleEdit}
+            onEdit={`/class-teacher-list/class-teacher`}
             isLoading={isLoading || isFetching}
             fallBackHeader={classSubjectHeader}
             currentPage={currentPage}

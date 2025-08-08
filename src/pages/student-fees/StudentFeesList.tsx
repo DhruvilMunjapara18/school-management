@@ -1,0 +1,134 @@
+import { Link } from "react-router-dom";
+import { Images } from "../../assets";
+import Button from "../../components/ui/Button";
+import InputField from "../../components/ui/form/InputField";
+import Table from "../../components/ui/table/Table";
+import Swal from "sweetalert2";
+import React, { useState } from "react";
+import useDebounce from "../../components/hook/useDebounce";
+import { studentFeeHeader } from "../../utils";
+import { useDeleteStudentFeesMutation, useGetStudentFeesQuery } from "../../store/student-fees/studentFeesApi";
+
+const StudentFeeList= () => {
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const [searchText, setSearchText] = useState<string>("");
+
+  const debounceSearchText = useDebounce(searchText, 500);
+
+  const { data, isLoading, refetch, isFetching } = useGetStudentFeesQuery({
+    page: currentPage,
+    search: debounceSearchText,
+    limit: 10
+  
+  });
+
+  const [deleteStudentFee] = useDeleteStudentFeesMutation();
+
+  const studentItem = data?.data?.items || [];
+
+  const handleDelete = (id: string) => {
+    Swal.fire({
+      title: "Are you sure?",
+      text: "You are about to delete this student!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#5C59E8",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Yes, delete it!",
+    }).then(async (result) => {
+      if (result.isConfirmed) {
+        try {
+          await deleteStudentFee(id).unwrap();
+          Swal.fire("Deleted!", "The student has been deleted.", "success");
+          refetch();
+        } catch (error) {
+          Swal.fire("Error", "Failed to delete the student.", "error");
+        }
+      }
+    });
+  };
+
+  const handleOnChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const trimValue = e.target.value.trim();
+    setSearchText(trimValue);
+    setCurrentPage(1);
+  };
+
+
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+  };
+
+  return (
+    <div className="bg-[#F9F9FC] min-h-screen">
+      <div className="px-6 pt-8">
+        <h1 className="text-[24px] font-[500] text-[#333843]">Student Fee List</h1>
+
+        {/* Breadcrumb  */}
+        <div className="flex justify-between items-center">
+          <div className="breadcrumb flex items-center gap-2">
+            <Link
+              to="/dashboard"
+              className="text-[14px] text-[#5C59E8] font-[500]"
+            >
+              Dashboard
+            </Link>
+            <img
+              src={Images.right_arrow}
+              alt="arrow"
+              className="w-[6px] h-[10px]"
+            />
+            <span className="text-[14px] text-[#5C59E8] font-[500]">
+              Student Fee List
+            </span>
+          </div>
+          <Link to="/student-fee-list/add-student-fee">
+            <Button variant="primary" icon={Images.add_icon}>
+              Add Student Fee
+            </Button>
+          </Link>
+        </div>
+
+        {/* Search */}
+        <div className="pt-6 flex justify-between items-center">
+          <InputField
+            type="text"
+            placeholder="Search Student Fee..."
+            name="search"
+            icon={Images.search_icon}
+            value={searchText}
+            onChange={handleOnChange}
+          />
+          <div className="flex gap-2">
+            <Button variant="calender" icon={Images.calender_icon}>
+              Select Dates
+            </Button>
+            <Button variant="calender" icon={Images.filter_icon}>
+              Filters
+            </Button>
+          </div>
+        </div>
+
+        {/* Table */}
+        <div className="mt-6 border border-[#F0F1F3] rounded-md overflow-hidden">
+          <Table
+            data={studentItem}
+            onDelete={handleDelete}
+            onEdit={`/student-fee-list/student-fee`}
+            isLoading={isLoading || isFetching}
+            fallBackHeader={studentFeeHeader}
+            currentPage={currentPage}
+            totalPages={data?.data?.meta?.totalPages || 0}
+            onPageChange={handlePageChange}
+            pageSize={data?.data?.meta?.limit || 10}
+            totalItems={data?.data?.meta?.total || 0}
+            hasNextPage={data?.data?.meta?.hasNextPage || false}
+            hasPreviousPage={data?.data?.meta?.hasPreviousPage || false}
+          />
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default StudentFeeList;

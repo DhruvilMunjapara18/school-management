@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { Images } from "../../assets";
 import Button from "../../components/ui/Button";
 import InputField from "../../components/ui/form/InputField";
@@ -13,7 +13,7 @@ import {
 } from "../../store/user/userApi";
 
 const TeacherList = () => {
-  const navigate = useNavigate();
+
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [searchText, setSearchText] = useState<string>("");
 
@@ -58,9 +58,9 @@ const TeacherList = () => {
     setCurrentPage(1);
   };
 
-  const handleEdit = (id: string) => {
-    navigate(`/teacher/${id}`);
-  };
+  
+
+ 
 
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
@@ -91,7 +91,7 @@ const TeacherList = () => {
               Teacher List
             </span>
           </div>
-          <Link to="/add-teacher">
+          <Link to="/teacher-list/add-teacher">
             <Button variant="primary" icon={Images.add_icon}>
               Add Teacher
             </Button>
@@ -123,7 +123,7 @@ const TeacherList = () => {
           <Table
             data={teacherItem}
             onDelete={handleDelete}
-            onEdit={handleEdit}
+            onEdit={`/teacher-list/teacher`}
             isLoading={isLoading || isFetching}
             fallBackHeader={userHeader}
             currentPage={currentPage}

@@ -71,7 +71,6 @@ const AddTeacher: React.FC = () => {
   const onSubmit = async (data: FormData) => {
     try {
       const res = await addTeacher(data).unwrap();
-      console.log(res);
       if (res.status === 201) {
         toast.success(res?.message);
         navigate("/teacher-list");
@@ -79,27 +78,11 @@ const AddTeacher: React.FC = () => {
         toast.error(res?.error);
       }
     } catch (error: any) {
-      setError("phoneNumber", {
-        message: error?.data?.data?.errors?.phoneNumber[0],
+      const apiErrors = error?.data?.data?.errors || {};
+      (Object.keys(apiErrors) as (keyof FormData)[]).forEach((field) => {
+        setError(field, { message: apiErrors[field]?.[0] });
       });
 
-      setError("firstName", {
-        message: error?.data?.data?.errors?.firstName[0],
-      });
-      setError("lastName", {
-        message: error?.data?.data?.errors?.lastName[0],
-      });
-      setError("email", {
-        message: error?.data?.data?.errors?.email[0],
-      });
-      setError("password", {
-        message: error?.data?.data?.errors?.password[0],
-      });
-      setError("dob", {
-        message: error?.data?.data?.errors?.dob[0],
-      });
-
-      console.error(error);
       toast.error(
         error?.data?.data?.errors?.name[0] ??
           error?.data?.message ??
@@ -128,7 +111,7 @@ const AddTeacher: React.FC = () => {
           </Link>
           <img src={Images.right_arrow} alt="right arrow" />
           <Link
-            to="/add-teacher"
+            to="teacher-list/add-teacher"
             className="text-[14px] text-[#5C59E8] font-[500]"
           >
             Add Teacher

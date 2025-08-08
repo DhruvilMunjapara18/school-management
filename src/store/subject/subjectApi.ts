@@ -80,7 +80,7 @@ export const createSubjectApi = createApi({
 
     // single get subject
 
-    getSingleSubject: builder.query<SubjectResponse, string>({
+    getSingleSubject: builder.query<SubjectResponse, number>({
       query: (id) => ({
         url: `/subject/${id}`,
         method: "GET",

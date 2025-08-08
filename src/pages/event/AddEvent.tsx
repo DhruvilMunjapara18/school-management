@@ -29,6 +29,7 @@ const AddEvent: React.FC = () => {
   const {
     register,
     handleSubmit,
+    setError,
     formState: { errors },
   } = useForm<FormData>({
     resolver: yupResolver(schema),
@@ -39,7 +40,6 @@ const AddEvent: React.FC = () => {
   const onSubmit = async (data: FormData) => {
     try {
       const res = await addEvent(data).unwrap();
-      console.log(res);
       if (res.status === 201) {
         toast.success(res?.message);
         navigate("/event-list");
@@ -47,7 +47,11 @@ const AddEvent: React.FC = () => {
         toast.error(res?.error);
       }
     } catch (error: any) {
-      console.error(error);
+       const apiErrors = error?.data?.data?.errors || {};
+      (Object.keys(apiErrors) as (keyof FormData)[]).forEach((field) => {
+        setError(field, { message: apiErrors[field]?.[0] });
+      });
+
       toast.error(
         error?.data?.data?.errors?.name[0] ??
           error?.data?.message ??

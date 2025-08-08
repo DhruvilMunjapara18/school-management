@@ -44,13 +44,14 @@ const EditClass: React.FC = () => {
     register,
     handleSubmit,
     setValue,
+    setError,
     control,
     formState: { errors },
   } = useForm<FormData>({
     resolver: yupResolver(schema),
     mode: "onChange",
   });
-  const { data: classData, isLoading } = useGetSingleClassQuery(String(id));
+  const { data: classData, isLoading } = useGetSingleClassQuery(Number(id));
   const [editClass, { isLoading: isUpdating }] = useEditClassMutation();
 
   const apiYear = classData?.data?.academicYear;
@@ -64,7 +65,7 @@ const EditClass: React.FC = () => {
       setValue("name", classData?.data?.name);
       setValue("academicYear", classData?.data?.academicYear);
     }
-  }, [classData, setValue]);
+  }, [classData]);
 
   const onSubmit = async (formData: FormData) => {
     try {
@@ -74,16 +75,17 @@ const EditClass: React.FC = () => {
         academicYear: formData.academicYear,
       }).unwrap();
       if (res.status === 200) {
-        console.log("data", res);
         toast.success("Class updated successfully");
         navigate("/class-list");
       }
     } catch (error: any) {
-      console.error(error);
+      const apiErrors = error?.data?.data?.errors || {};
+      (Object.keys(apiErrors) as (keyof FormData)[]).forEach((field) => {
+        setError(field, { message: apiErrors[field]?.[0] });
+      });
+
       toast.error(
-        error?.data?.data?.errors?.name[0] ??
-          error?.data?.message ??
-          "Something went wrong"
+        error?.data?.message || error?.error || "Something went wrong"
       );
     }
   };
@@ -174,7 +176,7 @@ const EditClass: React.FC = () => {
                         options={academicYearOptions}
                         placeholder="Select year"
                         value={
-                          academicYears.find(
+                          academicYearOptions.find(
                             (opt) => opt.value === field.value
                           ) || null
                         }

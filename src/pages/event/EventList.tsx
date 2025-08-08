@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { Images } from "../../assets";
 import Button from "../../components/ui/Button";
 import InputField from "../../components/ui/form/InputField";
@@ -10,7 +10,6 @@ import { eventHeader } from "../../utils";
 import { useDeleteEventMutation, useGetEventQuery } from "../../store/event/eventApi";
 
 const EventList = () => {
-  const navigate = useNavigate();
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [searchText, setSearchText] = useState<string>("");
 
@@ -53,10 +52,7 @@ const EventList = () => {
     setCurrentPage(1);
   };
 
-  const handleEdit = (id: string | number) => {
-    navigate(`/event/${id}`);
-  };
-
+  
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
   };
@@ -86,7 +82,7 @@ const EventList = () => {
               Event List
             </Link>
           </div>
-          <Link to="/add-event">
+          <Link to="/event-list/add-event">
             <Button variant="primary" icon={Images.add_icon}>
               Add Event
             </Button>
@@ -118,7 +114,7 @@ const EventList = () => {
           <Table
             data={eventItem}
             onDelete={handleDelete}
-            onEdit={handleEdit}
+            onEdit={`/event-list/event`}
             isLoading={isLoading || isFetching}
             fallBackHeader={eventHeader}
             currentPage={currentPage}

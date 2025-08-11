@@ -9,11 +9,17 @@ import {
 import Button from "../ui/Button";
 
 const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY);
-interface CheckOutProps{
-  onClose: ()=>void;
+interface CheckOutProps {
+  onClose: () => void;
 }
 
-const CheckoutForm:React.FC<CheckOutProps> = ({ onClose }) => {
+interface PaymentModalProps {
+  open: boolean;
+  onClose: () => void;
+  rowData: any;
+}
+
+const CheckoutForm: React.FC<CheckOutProps> = ({ onClose }) => {
   const stripe = useStripe();
   const elements = useElements();
   const [loading, setLoading] = useState(false);
@@ -82,13 +88,7 @@ const CheckoutForm:React.FC<CheckOutProps> = ({ onClose }) => {
   );
 };
 
-export default function PaymentModal({
-  open,
-  onClose,
-}: {
-  open: boolean;
-  onClose: () => void;
-}) {
+const PaymentModal: React.FC<PaymentModalProps> = ({ open, onClose }) => {
   if (!open) return null;
 
   return (
@@ -98,4 +98,6 @@ export default function PaymentModal({
       </Elements>
     </div>
   );
-}
+};
+
+export default PaymentModal;

@@ -115,6 +115,7 @@ const PayStudentFeeList = () => {
             <PaymentModal
               onClose={() => setOpenModal(false)}
               open={openModal}
+              rowData= {selectedRow}
             />
           )}
         </div>

@@ -64,10 +64,18 @@ export const createEnrollmentApi = createApi({
                  url: "/enrollment",
                  method: "GET",
                  params: params
-            })
+            }),
+        }),
+        changeEnrollmentStatus: builder.mutation({
+            query: ({id, ...body})=>({
+                 url: `/enrollment/${id}`,
+                 method: "PATCH",
+                 body
+            }) 
         })
+
     })
 })
 
 
-export const {useAddEnrollmentMutation, useGetEnrollmentQuery} = createEnrollmentApi
+export const {useAddEnrollmentMutation, useGetEnrollmentQuery, useChangeEnrollmentStatusMutation} = createEnrollmentApi

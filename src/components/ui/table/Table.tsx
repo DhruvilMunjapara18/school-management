@@ -12,12 +12,13 @@ interface ProductTableProps {
   isLoading: boolean;
   fallBackHeader: string[];
 
-  // Icon flags (optional — if you want conditional rendering)
   isEditIcon?: boolean;
   isDeleteIcon?: boolean;
   isViewIcon?: boolean;
   showButton?: boolean;
   onPayNow?: (rowData: any) => void;
+  showToggle?: boolean;
+  onToggleStatus?: (id: string, currentStatus: boolean) => void;
 
   // Pagination Props
   currentPage: number;
@@ -39,7 +40,9 @@ const Table: React.FC<ProductTableProps> = ({
   isEditIcon = true,
   isViewIcon = true,
   showButton = false,
+  showToggle = false,
   onPayNow,
+  onToggleStatus,
   currentPage,
   totalPages,
   pageSize,
@@ -70,6 +73,7 @@ const Table: React.FC<ProductTableProps> = ({
     "userId",
     "subjectId",
     "subjectCode",
+    "studentId",
   ];
 
   const headerKeys = (
@@ -77,10 +81,10 @@ const Table: React.FC<ProductTableProps> = ({
   ).filter((key) => !excludedKeys.includes(key));
 
   return (
-    <div className="border border-[#F0F1F3] rounded-md flex flex-col h-full">
+    <div className="border mt-6 mb-4 border-[#F0F1F3] rounded-md   flex flex-col ">
       <div className="overflow-x-auto flex-1">
         <table className="w-full text-sm">
-          <thead className="bg-[#F9F9FC] text-[#667085] sticky top-0 z-10">
+          <thead className="bg-[#F9F9FC]  text-[#667085] sticky top-0 z-10">
             <tr>
               {headerKeys.map((key) => (
                 <th key={key} className="px-6 py-4 capitalize">
@@ -112,22 +116,49 @@ const Table: React.FC<ProductTableProps> = ({
                   {headerKeys.map((key) => {
                     const value = item[key];
 
-                    // Special handling for status field
                     if (key.toLowerCase() === "status") {
                       return (
                         <td
                           key={key}
                           className="px-[22px] py-[30px] text-[#667085] font-[600] text-[14px]"
                         >
-                          <span
-                            className={`px-3 py-1 rounded-full text-[14px] font-medium ${
-                              value
-                                ? "bg-green-100 text-green-700"
-                                : "bg-red-100 text-red-700"
-                            }`}
-                          >
-                            {value ? "Active" : "Inactive"}
-                          </span>
+                          <div className="flex items-center gap-3 justify-center">
+                            {/* Status Label */}
+                            <span
+                              className={`px-3 py-1 rounded-full text-[14px] font-medium ${
+                                value
+                                  ? "bg-green-100 text-green-700"
+                                  : "bg-red-100 text-red-700"
+                              }`}
+                            >
+                              {value ? "Active" : "Inactive"}
+                            </span>
+
+                            {/* Toggle Switch */}
+                            {showToggle && (
+                              <label className="relative inline-flex items-center cursor-pointer">
+                                <input
+                                  type="checkbox"
+                                  checked={Boolean(value)}
+                                  onChange={() =>
+                                    onToggleStatus?.(
+                                      item.id,
+                                      Boolean(item.status)
+                                    )
+                                  }
+                                  className="sr-only peer"
+                                />
+                                <div
+                                  className="w-11 h-6 bg-gray-200 peer-focus:outline-none 
+                peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer 
+                peer-checked:after:translate-x-full peer-checked:after:border-white 
+                after:content-[''] after:absolute after:top-[2px] after:left-[2px] 
+                after:bg-white after:border-gray-300 after:border after:rounded-full 
+                after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"
+                                ></div>
+                              </label>
+                            )}
+                          </div>
                         </td>
                       );
                     }
@@ -150,7 +181,7 @@ const Table: React.FC<ProductTableProps> = ({
                           <img
                             src={Images.view_icon}
                             alt="view"
-                            className="w-[17px] h-[11px] cursor-pointer"
+                            className=" cursor-pointer"
                           />
                         </button>
                       )}
@@ -160,7 +191,7 @@ const Table: React.FC<ProductTableProps> = ({
                           <img
                             src={Images.edit_icon}
                             alt="edit"
-                            className="w-[15px] h-[15px] cursor-pointer"
+                            className=" cursor-pointer"
                           />
                         </Link>
                       )}
@@ -170,19 +201,23 @@ const Table: React.FC<ProductTableProps> = ({
                           <img
                             src={Images.delete_icon}
                             alt="delete"
-                            className="w-[14px] h-[16px] cursor-pointer"
+                            className=" cursor-pointer"
                           />
                         </button>
                       )}
 
                       {showButton && (
                         <button
-                          className="py-2 px-2 bg-blue-600 text-white rounded "
-                          onClick={() =>{
-                            console.log("Fee Structure ID:", item?.feeStructureId);
-                            onPayNow?.(item?.feeStructureId)} }
+                          className={`py-2 px-2 cursor-pointer text-white rounded ${
+                            item.feeStatus === "paid"
+                              ? "bg-green-600 hover:bg-green-500"
+                              : "bg-red-600 hover:bg-red-500"
+                          }`}
+                          onClick={() => {
+                            onPayNow?.(item?.id);
+                          }}
                         >
-                          Pay Now
+                          {item.feeStatus === "paid" ? "Paid" : "Pay Now"}
                         </button>
                       )}
                     </div>

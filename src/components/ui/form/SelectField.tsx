@@ -1,5 +1,5 @@
-import React from 'react';
-import Select from 'react-select';
+import React from "react";
+import Select from "react-select";
 
 interface OptionType {
   label: string | number;
@@ -24,17 +24,17 @@ const SelectField: React.FC<SelectFieldProps> = ({
   name,
 }) => {
   return (
-    <div className='w-full'>
+    <div className="w-full">
       {label && (
-        <label className='block text-sm font-medium text-gray-700 mb-1'>
+        <label className="block text-sm font-medium text-gray-700 mb-1">
           {label}
         </label>
       )}
       <Select
         name={name}
         options={options}
-        className='react-select-container'
-        classNamePrefix='react-select'
+        className="react-select-container"
+        classNamePrefix="react-select"
         placeholder={placeholder}
         value={value}
         onChange={onChange}

@@ -11,8 +11,8 @@ const PrivateLayout: React.FC = () => {
         <Sidebar sidebarOpen={sidebarOpen} />
         <div className="w-full flex flex-col overflow-auto">
           <Header toggleicon={() => setSideBarOpen(!sidebarOpen)} />
-          <main className=" flex-1 overflow-y-auto">
-            <Outlet />
+          <main className=" flex-1 overflow-y-auto  bg-[#F9F9FC] ">
+            <Outlet /> 
           </main>
         </div>
       </div>

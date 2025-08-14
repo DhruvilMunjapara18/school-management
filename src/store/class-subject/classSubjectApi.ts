@@ -49,26 +49,32 @@ export const createClassSubjectApi = createApi({
   baseQuery: authBaseQuery,
   endpoints: (builder) => ({
     // add class subject
-    addClassSubject: builder.mutation<ClassSubjectResponse, ClassSubjectRequest>({
+    addClassSubject: builder.mutation<
+      ClassSubjectResponse,
+      ClassSubjectRequest
+    >({
       query: (Credential) => ({
         url: "/class-subject",
         method: "POST",
         body: Credential,
       }),
     }),
-  
-     // get class subject
+
+    // get class subject
     getClassSubject: builder.query<ClassSUbjectListResponse, any>({
-        query: (params)=>({
-            url: "/class-subject",
-            method: "GET",
-            params: params
-        }),
-        keepUnusedDataFor: 0
+      query: (params) => ({
+        url: "/class-subject",
+        method: "GET",
+        params: params,
+      }),
+      keepUnusedDataFor: 0,
     }),
-    
+
     // edit class subject
-    editClassSubject: builder.mutation<ClassSubjectResponse, {id:string} & ClassSubjectRequest>({
+    editClassSubject: builder.mutation<
+      ClassSubjectResponse,
+      { id: string } & ClassSubjectRequest
+    >({
       query: ({ id, ...body }) => ({
         url: `/class-subject/${id}`,
         method: "PATCH",
@@ -84,13 +90,13 @@ export const createClassSubjectApi = createApi({
       }),
     }),
 
-     // get single class subject
-    getSingleClassSubject: builder.query<ClassSubjectResponse,  number>({
-        query:(id)=>({
-            url: `/class-subject/${id}`,
-            method: "GET"
-        })
-    })
+    // get single class subject
+    getSingleClassSubject: builder.query<ClassSubjectResponse, number>({
+      query: (id) => ({
+        url: `/class-subject/${id}`,
+        method: "GET",
+      }),
+    }),
   }),
 });
 
@@ -99,5 +105,5 @@ export const {
   useGetClassSubjectQuery,
   useEditClassSubjectMutation,
   useDeleteClassSubjectMutation,
-  useGetSingleClassSubjectQuery
+  useGetSingleClassSubjectQuery,
 } = createClassSubjectApi;

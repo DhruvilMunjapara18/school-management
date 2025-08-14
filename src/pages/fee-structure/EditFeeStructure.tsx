@@ -54,9 +54,12 @@ const EditFeeStructure: React.FC = () => {
       classData?.data?.items?.map((cls: any) => ({
         label: cls.name,
         value: Number(cls.id),
+
       })) || []
+
     );
   }, [classData]);
+  
 
   useEffect(() => {
     if (feeData?.data) {

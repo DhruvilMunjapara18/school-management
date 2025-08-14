@@ -152,7 +152,7 @@ const EditTeacherSubject: React.FC = () => {
 
             <div className="flex gap-[14px] w-full">
               {/* Class Select */}
-              <div className="w-1/2">
+              <div className="w-1/3">
                 <label
                   className={`pb-1 font-medium ${
                     errors.classId ? "text-red-500" : "text-[#4D5464]"
@@ -183,7 +183,7 @@ const EditTeacherSubject: React.FC = () => {
               </div>
 
               {/* Subject Select */}
-              <div className="w-1/2">
+              <div className="w-1/3">
                 <label
                   className={`pb-1 font-medium ${
                     errors.subjectId ? "text-red-500" : "text-[#4D5464]"
@@ -214,34 +214,37 @@ const EditTeacherSubject: React.FC = () => {
                 )}
               </div>
 
-              {/* Teacher Select */}
-            </div>
-            <div className="w-1/2">
-              <label
-                className={`pb-1 font-medium ${
-                  errors.userId ? "text-red-500" : "text-[#4D5464]"
-                }`}
-              >
-                Teacher*
-              </label>
-              <Controller
-                name="userId"
-                control={control}
-                render={({ field }) => (
-                  <SelectField
-                    options={teacherOptions}
-                    placeholder="Select Teacher"
-                    value={
-                      teacherOptions.find((opt) => opt.value === field.value) ||
-                      null
-                    }
-                    onChange={(selected) => field.onChange(selected?.value)}
-                  />
+              {/* teacher */}
+              <div className="w-1/3 ">
+                <label
+                  className={`pb-1 font-medium ${
+                    errors.userId ? "text-red-500" : "text-[#4D5464]"
+                  }`}
+                >
+                  Teacher*
+                </label>
+                <Controller
+                  name="userId"
+                  control={control}
+                  render={({ field }) => (
+                    <SelectField
+                      options={teacherOptions}
+                      placeholder="Select Teacher"
+                      value={
+                        teacherOptions.find(
+                          (opt) => opt.value === field.value
+                        ) || null
+                      }
+                      onChange={(selected) => field.onChange(selected?.value)}
+                    />
+                  )}
+                />
+                {errors.userId && (
+                  <p className="text-red-500 text-sm">
+                    {errors.userId.message}
+                  </p>
                 )}
-              />
-              {errors.userId && (
-                <p className="text-red-500 text-sm">{errors.userId.message}</p>
-              )}
+              </div>
             </div>
 
             {/* Buttons */}

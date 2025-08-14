@@ -27,7 +27,7 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
 
   return (
     <>
-      <div
+      <aside
         className={`flex flex-col justify-between sticky border border-gray-200 left-0 top-0 z-99 h-[100svh] gap-2 overflow-y-auto py-4 px-2 ${
           sidebarOpen ? "w-[300px]" : "w-20"
         }`}
@@ -51,14 +51,14 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
 
           {/* Menu */}
           <div className="flex flex-col w-full ">
-            <nav className=" mt-5.5">
+            <nav className=" mt-5">
               <ul className="  flex flex-col gap-2 justify-between  ">
                 <li>
                   <NavLink
                     to="/dashboard"
                     className={({ isActive }) =>
                       `flex flex-row gap-2 text-[14px] py-[10px] rounded-md items-center ${
-                        sidebarOpen ? "px-3" : "px-4"
+                        sidebarOpen ? "px-4" : "px-5"
                       } ${
                         isActive
                           ? "bg-[#5C59E8] text-white"
@@ -102,7 +102,7 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
                         to="/class-list"
                         className={({ isActive }) =>
                           `flex items-center justify-between text-[14px] py-[10px] pr-2 rounded-md ${
-                            sidebarOpen ? "px-3" : "px-4"
+                            sidebarOpen ? "px-4" : "px-5"
                           } ${
                             isActive
                               ? "bg-[#5C59E8] text-white"
@@ -130,7 +130,7 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
                         to="/user-details"
                         className={({ isActive }) =>
                           `flex items-center gap-2 text-[14px] py-[10px] rounded-md ${
-                            sidebarOpen ? "px-3" : "px-4"
+                            sidebarOpen ? "px-4" : "px-5"
                           } ${
                             isActive
                               ? "bg-[#5C59E8] text-white"
@@ -156,7 +156,7 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
                         to="/teacher-list"
                         className={({ isActive }) =>
                           `flex items-center gap-2 text-[14px] py-[10px] rounded-md ${
-                            sidebarOpen ? "px-3" : "px-4"
+                            sidebarOpen ? "px-4" : "px-5"
                           } ${
                             isActive
                               ? "bg-[#5C59E8] text-white"
@@ -182,7 +182,7 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
                         to="/student-list"
                         className={({ isActive }) =>
                           `flex items-center gap-2 text-[14px] py-[10px] rounded-md ${
-                            sidebarOpen ? "px-3" : "px-4"
+                            sidebarOpen ? "px-4" : "px-5"
                           } ${
                             isActive
                               ? "bg-[#5C59E8] text-white"
@@ -208,7 +208,7 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
                         to="/class-teacher-list"
                         className={({ isActive }) =>
                           `flex items-center gap-2 text-[14px] py-[10px] rounded-md ${
-                            sidebarOpen ? "px-3" : "px-4"
+                            sidebarOpen ? "px-4" : "px-5"
                           } ${
                             isActive
                               ? "bg-[#5C59E8] text-white"
@@ -234,7 +234,7 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
                         to="/class-subject-list"
                         className={({ isActive }) =>
                           `flex items-center gap-2 text-[14px] py-[10px] rounded-md ${
-                            sidebarOpen ? "px-3" : "px-4"
+                            sidebarOpen ? "px-4" : "px-5"
                           } ${
                             isActive
                               ? "bg-[#5C59E8] text-white"
@@ -260,7 +260,7 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
                         to="/teacher-subject-list"
                         className={({ isActive }) =>
                           `flex items-center gap-2 text-[14px] py-[10px] rounded-md ${
-                            sidebarOpen ? "px-3" : "px-4"
+                            sidebarOpen ? "px-4" : "px-5"
                           } ${
                             isActive
                               ? "bg-[#5C59E8] text-white"
@@ -288,7 +288,7 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
                         to="/event-list"
                         className={({ isActive }) =>
                           `flex items-center gap-2 text-[14px] py-[10px] rounded-md ${
-                            sidebarOpen ? "px-3" : "px-4"
+                            sidebarOpen ? "px-4" : "px-5"
                           } ${
                             isActive
                               ? "bg-[#5C59E8] text-white"
@@ -314,7 +314,7 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
                         to="/enrollment-list"
                         className={({ isActive }) =>
                           `flex items-center gap-2 text-[14px] py-[10px] rounded-md ${
-                            sidebarOpen ? "px-3" : "px-4"
+                            sidebarOpen ? "px-4" : "px-5"
                           } ${
                             isActive
                               ? "bg-[#5C59E8] text-white"
@@ -340,7 +340,7 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
                         to="/fee-structure-list"
                         className={({ isActive }) =>
                           `flex items-center gap-2 text-[14px] py-[10px] rounded-md ${
-                            sidebarOpen ? "px-3" : "px-4"
+                            sidebarOpen ? "px-4" : "px-5"
                           } ${
                             isActive
                               ? "bg-[#5C59E8] text-white"
@@ -366,7 +366,7 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
                         to="/student-fee-list"
                         className={({ isActive }) =>
                           `flex items-center gap-2 text-[14px] py-[10px] rounded-md ${
-                            sidebarOpen ? "px-3" : "px-4"
+                            sidebarOpen ? "px-4" : "px-5"
                           } ${
                             isActive
                               ? "bg-[#5C59E8] text-white"
@@ -397,7 +397,7 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
                         to="/pay-student-fee-list"
                         className={({ isActive }) =>
                           `flex items-center gap-2 text-[14px] py-[10px] rounded-md ${
-                            sidebarOpen ? "px-3" : "px-4"
+                            sidebarOpen ? "px-4" : "px-5"
                           } ${
                             isActive
                               ? "bg-[#5C59E8] text-white"
@@ -471,7 +471,7 @@ const Sidebar: React.FC<SidebarProps> = ({ sidebarOpen }) => {
             </NavLink>
           </ul>
         </div>
-      </div>
+      </aside>
     </>
   );
 };

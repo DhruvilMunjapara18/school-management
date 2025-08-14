@@ -19,8 +19,8 @@ const Header: React.FC<HeaderProps> = ({ toggleicon }) => {
     navigate("/login");
   };
   return (
-    <header className="  w-full ">
-      <div className="bg-white px-6 py-4 flex justify-between sticky top-0 z-999 shadow-sm  border-gray-400 ">
+    <header className="  w-full sticky top-0 z-999 bg-white shadow-sm border-gray-400 ">
+      <div className="px-6 py-4 flex justify-between">
         {/* Left */}
         <div className="cursor-pointer flex items-center" onClick={toggleicon}>
           <img src={Images.humburger} alt="hamburger" className="w-6 h-6" />

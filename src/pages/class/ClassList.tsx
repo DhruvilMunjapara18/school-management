@@ -22,12 +22,12 @@ const ClassList = () => {
   const { data, isLoading, refetch, isFetching } = useGetClassListQuery({
     page: currentPage,
     search: debounceSearchText,
-    limit:10
+    limit: 10,
   });
   const [deleteClass] = useDeleteClassMutation();
 
   const classItem = data?.data?.items || [];
-  
+
   const handleDelete = (id: string) => {
     Swal.fire({
       title: "Are you sure?",
@@ -51,8 +51,7 @@ const ClassList = () => {
   };
 
   const handleOnChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const trimValue = e.target.value.trim();
-    setSearchText(trimValue);
+    setSearchText(e.target.value.trim());
     setCurrentPage(1);
   };
 
@@ -61,75 +60,72 @@ const ClassList = () => {
   };
 
   return (
-    <div className="bg-[#F9F9FC] ">
-      <div className="px-6 pt-8">
-        <h1 className="text-[24px] font-[500] text-[#333843]">Class</h1>
-        {/* Breadcrumb  */}
-        <div className="flex justify-between items-center">
-          <div className="breadcrumb flex items-center gap-2">
-            <Link
-              to="/dashboard"
-              className="text-[14px] text-[#5C59E8] font-[500]"
-            >
-              Dashboard
-            </Link>
-            <img
-              src={Images.right_arrow}
-              alt="arrow"
-              className="w-[6px] h-[10px]"
-            />
-            <Link
-              to="/class-list"
-              className="text-[14px] text-[#5C59E8] font-[500]"
-            >
-              Class List
-            </Link>
-          </div>
-          <Link to="/class-list/add-class">
-            <Button variant="primary" icon={Images.add_icon}>
-              Add Class
-            </Button>
+    <div className="px-6 pt-8">
+      <h1 className="text-[24px] font-[500] text-[#333843]">Class</h1>
+      {/* Breadcrumb  */}
+      <div className="flex justify-between items-center">
+        <div className="breadcrumb flex items-center gap-2">
+          <Link
+            to="/dashboard"
+            className="text-[14px] text-[#5C59E8] font-[500]"
+          >
+            Dashboard
+          </Link>
+          <img
+            src={Images.right_arrow}
+            alt="arrow"
+            className="w-[6px] h-[10px]"
+          />
+          <Link
+            to="/class-list"
+            className="text-[14px] text-[#5C59E8] font-[500]"
+          >
+            Class List
           </Link>
         </div>
+        <Link to="/class-list/add-class">
+          <Button variant="primary" icon={Images.add_icon}>
+            Add Class
+          </Button>
+        </Link>
+      </div>
 
-        {/* Search  */}
-        <div className="pt-6 flex justify-between items-center">
-          <InputField
-            type="text"
-            placeholder="Search class..."
-            name="search"
-            icon={Images.search_icon}
-            value={searchText}
-            onChange={handleOnChange}
-          />
-          <div className="flex gap-2">
-            <Button variant="calender" icon={Images.calender_icon}>
-              Select Dates
-            </Button>
-            <Button variant="calender" icon={Images.filter_icon}>
-              Filters
-            </Button>
-          </div>
-        </div>
-
-        {/* Table */}
-        <div className="mt-6 border border-[#F0F1F3] rounded-md overflow-hidden">
-          <Table
-            data={classItem}
-            onDelete={handleDelete}
-            onEdit='/class-list/class'
-            isLoading={isLoading || isFetching}
-            fallBackHeader={classListHeader}
-            currentPage={currentPage}
-            totalPages={data?.data?.meta?.totalPages || 0}
-            onPageChange={handlePageChange}
-            pageSize={data?.data?.meta?.limit || 10}
-            totalItems={data?.data?.meta?.total || 0}
-            hasNextPage={data?.data?.meta?.hasNextPage || false}
-            hasPreviousPage={data?.data?.meta?.hasPreviousPage || false}
-          />
+      {/* Search  */}
+      <div className="pt-6 flex justify-between items-center">
+        <InputField
+          type="text"
+          placeholder="Search class..."
+          name="search"
+          icon={Images.search_icon}
+          value={searchText}
+          onChange={handleOnChange}
+        />
+        <div className="flex gap-2">
+          <Button variant="calender" icon={Images.calender_icon}>
+            Select Dates
+          </Button>
+          <Button variant="calender" icon={Images.filter_icon}>
+            Filters
+          </Button>
         </div>
       </div>
+
+      {/* Table */}
+
+      <Table
+        data={classItem}
+        onDelete={handleDelete}
+        onEdit="/class-list/class"
+        isLoading={isLoading || isFetching}
+        fallBackHeader={classListHeader}
+        currentPage={currentPage}
+        totalPages={data?.data?.meta?.totalPages || 0}
+        onPageChange={handlePageChange}
+        pageSize={data?.data?.meta?.limit || 10}
+        totalItems={data?.data?.meta?.total || 0}
+        hasNextPage={data?.data?.meta?.hasNextPage || false}
+        hasPreviousPage={data?.data?.meta?.hasPreviousPage || false}
+      />
     </div>
   );
 };

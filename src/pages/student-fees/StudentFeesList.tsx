@@ -124,7 +124,7 @@ const StudentFeeList = () => {
         pageSize={data?.data?.meta?.limit || 10}
         totalItems={data?.data?.meta?.total || 0}
         hasNextPage={data?.data?.meta?.hasNextPage || false}
-        hasPreviousPage={data?.data?.meta?.hasPreviousPage || false}
+        hasPreviousPage={data?.data?.meta?.hasPreviousPage || false} 
       />
     </div>
   );

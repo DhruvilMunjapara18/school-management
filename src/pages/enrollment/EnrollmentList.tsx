@@ -6,7 +6,10 @@ import Table from "../../components/ui/table/Table";
 import React, { useState } from "react";
 import useDebounce from "../../components/hook/useDebounce";
 import { classSubjectHeader } from "../../utils";
-import { useChangeEnrollmentStatusMutation, useGetEnrollmentQuery } from "../../store/enrollment/enrollmentApi";
+import {
+  useChangeEnrollmentStatusMutation,
+  useGetEnrollmentQuery,
+} from "../../store/enrollment/enrollmentApi";
 import { toast } from "react-toastify";
 
 const EnrollmentList = () => {
@@ -17,10 +20,14 @@ const EnrollmentList = () => {
 
   const debounceSearchText = useDebounce(searchText, 500);
 
-  const { data, isLoading, isFetching, refetch } = useGetEnrollmentQuery({
-    page: currentPage,
-    search: debounceSearchText,
-  }, {refetchOnMountOrArgChange: true});
+  const { data, isLoading, isFetching, refetch } = useGetEnrollmentQuery(
+    {
+      page: currentPage,
+      search: debounceSearchText,
+      limit: 10
+    },
+    { refetchOnMountOrArgChange: true }
+  );
 
   const enrollmentItem = data?.data?.items || [];
 
@@ -40,7 +47,7 @@ const EnrollmentList = () => {
 
       if (res.status === 200) {
         toast.success(res?.message || "Status changed successfully!");
-        refetch(); 
+        refetch();
       }
     } catch (error: any) {
       toast.error(error?.data?.message || "Failed to change status");
@@ -49,9 +56,7 @@ const EnrollmentList = () => {
 
   return (
     <div className="px-6 pt-8">
-      <h1 className="text-[24px] font-[500] text-[#333843]">
-        Enrollment List
-      </h1>
+      <h1 className="text-[24px] font-[500] text-[#333843]">Enrollment List</h1>
 
       {/* Breadcrumb  */}
       <div className="flex justify-between items-center">

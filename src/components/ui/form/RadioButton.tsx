@@ -7,7 +7,7 @@ interface RadioButtonProps extends React.InputHTMLAttributes<HTMLInputElement> {
 const RadioButton = React.forwardRef<HTMLInputElement, RadioButtonProps>(
   ({ label, name, value, checked, onChange, ...rest }, ref) => {
     return (
-      <label className="inline-flex items-center space-x-2 text-sm text-[#4D5464]">
+      <label className="inline-flex items-center gap-2 text-sm text-[#4D5464]">
         <input
           ref={ref}
           type="radio"

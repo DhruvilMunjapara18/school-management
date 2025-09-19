@@ -29,7 +29,7 @@ const Button: React.FC<ButtonProps> = ({
     "px-4 py-2 text-sm font-medium rounded-md focus:outline-none transition-all flex items-center justify-center gap-2";
 
   const variantStyles = {
-   primary: 'bg-[#5C59E8] text-[#ffffff] ',
+    primary: "bg-[#5C59E8] text-[#ffffff] ",
     secondary:
       "bg-[#DEDEFA] text-gray-700 hover:bg-gray-200 border border-gray-300 cursor-pointer",
     danger: "bg-red-600 text-white hover:bg-red-700 cursor-pointer",

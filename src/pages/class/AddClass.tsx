@@ -54,6 +54,7 @@ const AddClass: React.FC = () => {
       }).unwrap();
       if (res.status === 201) {
         toast.success(res?.message);
+        
         navigate("/class-list");
       } else {
         toast.error(res?.error);
@@ -74,7 +75,7 @@ const AddClass: React.FC = () => {
   };
 
   return (
-    <div className="px-6 pt-6 h-full bg-[#F9F9FC]">
+    <div className="px-6 pt-6  bg-[#F9F9FC]">
       <div>
         <h1 className="text-[24px] font-[500] text-[#333843]">Add Class</h1>
         <div className="breadcrumb flex gap-2">

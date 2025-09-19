@@ -173,9 +173,8 @@ const Table: React.FC<ProductTableProps> = ({
                     );
                   })}
 
-                  {/* Action Buttons */}
                   <td className="px-[22px] py-[30px] text-center">
-                    <div className="flex justify-center space-x-2">
+                    <div className="flex justify-center gap-2">
                       {isViewIcon && (
                         <button>
                           <img
@@ -206,20 +205,24 @@ const Table: React.FC<ProductTableProps> = ({
                         </button>
                       )}
 
-                      {showButton && (
-                        <button
-                          className={`py-2 px-2 cursor-pointer text-white rounded ${
-                            item.feeStatus === "paid"
-                              ? "bg-green-600 hover:bg-green-500"
-                              : "bg-red-600 hover:bg-red-500"
-                          }`}
-                          onClick={() => {
-                            onPayNow?.(item?.id);
-                          }}
-                        >
-                          {item.feeStatus === "paid" ? "Paid" : "Pay Now"}
-                        </button>
-                      )}
+                      {showButton &&
+                        (item.feeStatus === "paid" ? (
+                          <button
+                            className="py-2 px-2 cursor-not-allowed text-white rounded bg-green-600"
+                            disabled={item?.feeStatus === "paid"}
+                          >
+                            Paid
+                          </button>
+                        ) : (
+                          <button
+                            className="py-2 px-2 cursor-pointer text-white rounded bg-red-600 hover:bg-red-500"
+                            onClick={() => {
+                              onPayNow?.(item?.id);
+                            }}
+                          >
+                            Pay Now
+                          </button>
+                        ))}
                     </div>
                   </td>
                 </tr>

@@ -65,11 +65,11 @@ const PayStudentFeeList = () => {
             Pay Student Fee List
           </span>
         </div>
-        {/* <Link to="#">
+        <Link to="#">
           <Button variant="primary" icon={Images.add_icon}>
             Add Pay Fee
           </Button>
-        </Link> */}
+        </Link>
       </div>
 
       {/* Search */}

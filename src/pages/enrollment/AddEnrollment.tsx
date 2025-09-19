@@ -226,7 +226,7 @@ const AddEnrollment: React.FC = () => {
 
             {/* Action Buttons */}
             <div className="flex justify-end items-center mt-[29px] gap-[14px]">
-              <Link to="/teacher-subject-list">
+              <Link to="/enrollment-list">
                 <Button
                   className="bg-[#858D9D]"
                   variant="secondary"

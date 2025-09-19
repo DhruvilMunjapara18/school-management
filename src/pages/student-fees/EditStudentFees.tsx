@@ -59,7 +59,7 @@ const EditStudentFees: React.FC = () => {
       studentData?.data?.items.map((user: any) => ({
         label: `${user.firstName} ${user.lastName} `,
         value: Number(user.studentId),
-      })) || []
+      })) || []      
     );
   }, [studentData]);
 

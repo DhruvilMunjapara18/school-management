@@ -13,16 +13,16 @@ export interface StudentFee {
   description: string;
 }
 
-export interface StudentFeeRequest{
+export interface StudentFeeRequest {
   studentId: number;
   feeStructureId: number;
 }
 
-export interface StudentFeeResponse{
-   status: number;
-   message: string;
-   data:StudentFee;
-   error: string;
+export interface StudentFeeResponse {
+  status: number;
+  message: string;
+  data: StudentFee;
+  error: string;
 }
 export interface Meta {
   total: number;
@@ -36,14 +36,12 @@ export interface Meta {
 export interface StudentFeeListResponse {
   status: number;
   message: string;
-  error? : string;
+  error?: string;
   data: {
     items: StudentFee[];
     meta: Meta;
   };
 }
-
-
 
 export const createStudentFeesApi = createApi({
   reducerPath: "createStudentFees",
@@ -70,7 +68,10 @@ export const createStudentFeesApi = createApi({
         method: "DELETE",
       }),
     }),
-    editStudentFees: builder.mutation<StudentFeeResponse, {id:string | undefined} & StudentFeeRequest>({
+    editStudentFees: builder.mutation<
+      StudentFeeResponse,
+      { id: string | undefined } & StudentFeeRequest
+    >({
       query: ({ id, ...body }) => ({
         url: `/student-fee/${id}`,
         method: "PATCH",
@@ -78,7 +79,7 @@ export const createStudentFeesApi = createApi({
       }),
     }),
     getSingleStudentFees: builder.query<StudentFeeResponse, number>({
-      query: (id:number) => ({
+      query: (id: number) => ({
         url: `/student-fee/${id}`,
         method: "GET",
       }),
@@ -86,4 +87,10 @@ export const createStudentFeesApi = createApi({
   }),
 });
 
-export const {useAddStudentFeesMutation, useGetStudentFeesQuery, useEditStudentFeesMutation, useDeleteStudentFeesMutation, useGetSingleStudentFeesQuery}= createStudentFeesApi
+export const {
+  useAddStudentFeesMutation,
+  useGetStudentFeesQuery,
+  useEditStudentFeesMutation,
+  useDeleteStudentFeesMutation,
+  useGetSingleStudentFeesQuery,
+} = createStudentFeesApi;

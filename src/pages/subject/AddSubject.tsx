@@ -48,7 +48,7 @@ const AddSubject: React.FC = () => {
         toast.error(res?.error);
       }
     } catch (error: any) {
-       const apiErrors = error?.data?.data?.errors || {};
+      const apiErrors = error?.data?.data?.errors || {};
       (Object.keys(apiErrors) as (keyof FormData)[]).forEach((field) => {
         setError(field, { message: apiErrors[field]?.[0] });
       });

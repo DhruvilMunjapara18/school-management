@@ -38,7 +38,6 @@ const AddClassTeacher: React.FC = () => {
     );
   }, [classData?.data?.items]);
 
-  
   const teacherOptions = useMemo(() => {
     return (
       userData?.data?.items
@@ -49,7 +48,7 @@ const AddClassTeacher: React.FC = () => {
         })) || []
     );
   }, [userData?.data?.items]);
-  
+
   const {
     control,
     handleSubmit,
@@ -63,7 +62,6 @@ const AddClassTeacher: React.FC = () => {
   const onSubmit = async (data: FormData) => {
     try {
       const res = await addClassTeacher(data).unwrap();
-  
 
       if (res.status === 201) {
         toast.success(res?.message);
@@ -72,7 +70,7 @@ const AddClassTeacher: React.FC = () => {
         toast.error(res?.error);
       }
     } catch (error: any) {
-       const apiErrors = error?.data?.data?.errors || {};
+      const apiErrors = error?.data?.data?.errors || {};
       (Object.keys(apiErrors) as (keyof FormData)[]).forEach((field) => {
         setError(field, { message: apiErrors[field]?.[0] });
       });

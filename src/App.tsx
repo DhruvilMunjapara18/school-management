@@ -89,7 +89,10 @@ function App() {
                 path="/class-teacher-list/add-class-teacher"
                 element={<AddClassTeacher />}
               />
-              <Route path="/class-teacher-list" element={<ClassTeacherList />} />
+              <Route
+                path="/class-teacher-list"
+                element={<ClassTeacherList />}
+              />
               <Route
                 path={`/class-teacher-list/class-teacher/:id`}
                 element={<EditClassTeacher />}
@@ -99,8 +102,11 @@ function App() {
                 path="/class-subject-list/add-class-subject"
                 element={<AddClassSubject />}
               />
-              <Route path="/class-subject-list" element={<ClassSubjectList />} />
-              '
+              <Route
+                path="/class-subject-list"
+                element={<ClassSubjectList />}
+              />
+
               <Route
                 path={`/class-subject-list/class-subject/:id`}
                 element={<EditClassSubject />}
@@ -133,7 +139,10 @@ function App() {
                 path="/fee-structure-list/add-fee-structure"
                 element={<AddFeeStructure />}
               />
-              <Route path="/fee-structure-list" element={<FeeStructureList />} />
+              <Route
+                path="/fee-structure-list"
+                element={<FeeStructureList />}
+              />
               <Route
                 path={`/fee-structure-list/fee-structure/:id`}
                 element={<EditFeeStructure />}
